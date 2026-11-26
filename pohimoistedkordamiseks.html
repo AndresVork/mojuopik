@@ -290,7 +290,7 @@ window.Quarto = {
   <ul>
   <li><a href="#potentsiaalse-tulemuse-mudel-pom" id="toc-potentsiaalse-tulemuse-mudel-pom" class="nav-link active" data-scroll-target="#potentsiaalse-tulemuse-mudel-pom"><span class="header-section-number">C.1</span> Potentsiaalse tulemuse mudel (POM)</a></li>
   <li><a href="#graafiline-mõju-modelleerimine-dag" id="toc-graafiline-mõju-modelleerimine-dag" class="nav-link" data-scroll-target="#graafiline-mõju-modelleerimine-dag"><span class="header-section-number">C.2</span> Graafiline mõju modelleerimine (DAG)</a></li>
-  <li><a href="#mõju-hindamise-meetodid" id="toc-mõju-hindamise-meetodid" class="nav-link" data-scroll-target="#mõju-hindamise-meetodid"><span class="header-section-number">C.3</span> Mõju hindamise meetodid</a></li>
+  <li><a href="#mõju-hindamise-meetoditest" id="toc-mõju-hindamise-meetoditest" class="nav-link" data-scroll-target="#mõju-hindamise-meetoditest"><span class="header-section-number">C.3</span> Mõju hindamise meetoditest</a></li>
   <li><a href="#juurdekasvude-erinevus-did" id="toc-juurdekasvude-erinevus-did" class="nav-link" data-scroll-target="#juurdekasvude-erinevus-did"><span class="header-section-number">C.4</span> Juurdekasvude erinevus (DiD)</a></li>
   <li><a href="#regressiooni-katkemise-disain" id="toc-regressiooni-katkemise-disain" class="nav-link" data-scroll-target="#regressiooni-katkemise-disain"><span class="header-section-number">C.5</span> Regressiooni katkemise disain</a></li>
   <li><a href="#sobitamine" id="toc-sobitamine" class="nav-link" data-scroll-target="#sobitamine"><span class="header-section-number">C.6</span> Sobitamine</a></li>
@@ -319,7 +319,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Muudetud</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">14/10/2026</p>
+      <p class="date-modified">26/11/2026</p>
     </div>
   </div>
     
@@ -336,8 +336,8 @@ window.Quarto = {
 <h2 data-number="C.1" class="anchored" data-anchor-id="potentsiaalse-tulemuse-mudel-pom"><span class="header-section-number">C.1</span> Potentsiaalse tulemuse mudel (POM)</h2>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 23%">
-<col style="width: 76%">
+<col style="width: 19%">
+<col style="width: 80%">
 </colgroup>
 <tbody>
 <tr class="odd">
@@ -349,8 +349,8 @@ window.Quarto = {
 <td>Mõju on defineeritud kui kahe oleku (sekkumine <span class="math inline">\(D=1\)</span> ja võrdlusseisund <span class="math inline">\(D=0\)</span>) tulemuse <strong>võrdlus</strong>. See on see, mida püütakse hinnata.</td>
 </tr>
 <tr class="odd">
-<td><strong>Potentsiaalne tulemus</strong> (<span class="math inline">\(Y_{i1}, Y_{i0}\)</span>)</td>
-<td>Tulemus, mis <strong>võiks</strong> realiseeruda isikule <span class="math inline">\(i\)</span>. <span class="math inline">\(Y_{i1}\)</span> on tulemus (nt palk), kui isik osales meetmes (<span class="math inline">\(D=1\)</span>, osalusseisund); <span class="math inline">\(Y_{i0}\)</span> on tulemus, kui isik ei osalenud meetmes (<span class="math inline">\(D=0\)</span>, võrdlusseisund). Me saame vaadelda vaid ühte neist.</td>
+<td><strong>Potentsiaalne tulemus</strong> (<span class="math inline">\(Y^1_{i}, Y^0_{i}\)</span>)</td>
+<td>Tulemus, mis <strong>võiks</strong> realiseeruda isikule <span class="math inline">\(i\)</span>. <span class="math inline">\(Y^1_{i}\)</span> on tulemus (nt palk), kui isik osaleks meetmes (<span class="math inline">\(D=1\)</span>, osalusseisund); <span class="math inline">\(Y^0_{i}\)</span> on tulemus, kui isik ei osaleks meetmes (<span class="math inline">\(D=0\)</span>, võrdlusseisund). Me saame vaadelda vaid ühte neist vastavalt sellele, kas inimene osales või ei osalenud. Aga soovime hinnata nende vahet. |</td>
 </tr>
 <tr class="even">
 <td><strong>Keskmine mõju (ATE)</strong> (Average Treatment Effect)</td>
@@ -358,12 +358,12 @@ window.Quarto = {
 </tr>
 <tr class="odd">
 <td><strong>Keskmine mõju osalejatele (ATT)</strong> (Average Treatment Effect for the Treated)</td>
-<td>Programmi keskmine mõju nendele, kes tegelikult osalesid. Tavaliselt erineb ATE-st, kuna mõju (<span class="math inline">\(\delta_i\)</span>) on inimeste jaoks erinev.</td>
+<td>Programmi keskmine mõju nendele, kes tegelikult osalesid. Tavaliselt erineb ATE-st, kuna mõju (<span class="math inline">\(\delta_i\)</span>) on inimeste jaoks erinev ja osalejad ning mitteosalejad on erinevate karakteristikutega.</td>
 </tr>
 <tr class="even">
 <td><strong>Keskmine mõju osalejatele (ATT)</strong> (Average Treatment Effect for the Treated)</td>
 <td><p>Programmi keskmine mõju nendele, kes tegelikult ei osalenud.</p>
-<p>(See on hüpoteetiline mõju. Me leiame selle nende põhjal, kes tegelikult osalesid)</p></td>
+<p>(See on hüpoteetiline mõju. Me leiame selle nende põhjal, kes tegelikult osalesid.)</p></td>
 </tr>
 <tr class="odd">
 <td><strong>Osalusrühm / Osalusgrupp</strong> (Treatment Group)</td>
@@ -376,11 +376,13 @@ Kontrollgrupp</strong> (Control Group)</td>
 </tr>
 <tr class="odd">
 <td><strong>Lihtne keskmiste erinevus (SDO)</strong> (Simple Difference of Outcomes)</td>
-<td>Vaadeldud osalusgrupi ja võrdlusgrupi keskmiste tulemuste lihtne erinevus. See annab üldjuhul <strong>nihkega</strong> tulemuse: <span class="math inline">\(\text{SDO} = \text{ATE} + \text{Valikunihe} + \text{Nihe heterogeense mõju tõttu}\)</span></td>
+<td><p>Vaadeldud osalusgrupi ja võrdlusgrupi keskmiste tulemuste lihtne erinevus. See annab üldjuhul <strong>nihkega</strong> tulemuse:</p>
+<p><span class="math inline">\(\text{SDO} = \text{ATE} + \text{Valikunihe} + \text{Nihe heterogeense mõju tõttu}\)</span> |</p>
+<p><span class="math inline">\(\text{SDO} = \text{ATT} + \text{Valikunihe}\)</span></p></td>
 </tr>
 <tr class="even">
 <td><strong>Valikunihe</strong> (Selection Bias)</td>
-<td>Viga hinnangus, mis tekib, kuna osalenud (<span class="math inline">\(D=1\)</span>) ja mitteosalenud (<span class="math inline">\(D=0\)</span>) inimesed või ettevõtted erinevad üksteisest (nt võimekuse või motivatsiooni poolest). Valikunihke elimineerimine või selle vähendamine on mõju hindamisel üks peamine ülesanne.</td>
+<td>Viga hinnangus, mis tekib, kuna osalenud (<span class="math inline">\(D=1\)</span>) ja mitteosalenud (<span class="math inline">\(D=0\)</span>) inimesed või ettevõtted erinevad üksteisest (nt võimekuse või motivatsiooni poolest). Nende tulemus ilma meetmeta oleks erinev. Valikunihke elimineerimine või selle vähendamine on mõju hindamisel üks peamine ülesanne.</td>
 </tr>
 <tr class="odd">
 <td><strong>SUTVA eeldus</strong> (Stable Unit Treatment Value Assumption)</td>
@@ -419,7 +421,7 @@ Kontrollgrupp</strong> (Control Group)</td>
 <td>Põhjuslik tee meetme (<span class="math inline">\(D\)</span>) ja tulemuse (<span class="math inline">\(Y\)</span>) vahel, mis kulgeb läbi segaja(te). See teeb tuleb sulgeda, kas regressioonimudeli, sobitamise, eksperimendi või muu viisi abil. .</td>
 </tr>
 <tr class="odd">
-<td><strong>Omitted Variable Bias</strong> (Nihe välja jäetud muutuja tõttu)</td>
+<td>Nihe välja jäetud muutuja tõttu (Omitted Variable Bias)</td>
 <td>Nihkega hinnang, mis tekib, kui oluline segaja (<span class="math inline">\(X\)</span>) jäetakse analüüsist välja.</td>
 </tr>
 <tr class="even">
@@ -429,8 +431,8 @@ Kontrollgrupp</strong> (Control Group)</td>
 </tbody>
 </table>
 </section>
-<section id="mõju-hindamise-meetodid" class="level2" data-number="C.3">
-<h2 data-number="C.3" class="anchored" data-anchor-id="mõju-hindamise-meetodid"><span class="header-section-number">C.3</span> Mõju hindamise meetodid</h2>
+<section id="mõju-hindamise-meetoditest" class="level2" data-number="C.3">
+<h2 data-number="C.3" class="anchored" data-anchor-id="mõju-hindamise-meetoditest"><span class="header-section-number">C.3</span> Mõju hindamise meetoditest</h2>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 19%">
@@ -443,15 +445,15 @@ Kontrollgrupp</strong> (Control Group)</td>
 </tr>
 <tr class="even">
 <td><strong>Homogeenne efekt</strong> (Homogeneous Effect)</td>
-<td>Regressioonimudeli eeldus (kui ristkorrutised puuduvad), et põhjuslik mõju (<span class="math inline">\(\delta\)</span>) on kõigi jaoks ühesugune. Sellisel juhul <span class="math inline">\(\text{ATE} = \text{ATT} = \text{ATU}\)</span>.</td>
+<td>Eeldus, et põhjuslik mõju (<span class="math inline">\(\delta\)</span>) on kõigi jaoks ühesugune. Sellisel juhul <span class="math inline">\(\text{ATE} = \text{ATT} = \text{ATU}\)</span>.</td>
 </tr>
 <tr class="odd">
 <td><strong>Heterogeenne mõju</strong> (Heterogeneous Effect)</td>
-<td>Eeldus, et põhjuslik mõju erineb isikuti või alamrühmade kaupa. Seda saab modelleerida, lisades regressioonivõrrandisse ristkorrutised (nt <span class="math inline">\(D_i \cdot X_i\)</span>)</td>
+<td>Eeldus, et põhjuslik mõju erineb isikuti või alamrühmade kaupa. Seda saab näiteks modelleerida regressioonimudelis lisades regressioonivõrrandisse ristkorrutised (nt <span class="math inline">\(D_i \cdot X_i\)</span>)</td>
 </tr>
 <tr class="even">
 <td><strong>Instrument-muutuja</strong> (Instrumental Variable, Z)</td>
-<td>Regressioonianalüüsis kasutatav muutuja, mis on seotud meetmega (<span class="math inline">\(D\)</span>), aga seos tulemusega (<span class="math inline">\(Y\)</span>) tekib ainult <span class="math inline">\(D\)</span> kaudu<sup>34</sup>. Aitab vähendada mittejälgitavate segajate (u) mõju.</td>
+<td>Regressioonianalüüsis kasutatav muutuja, mis on seotud meetmega (<span class="math inline">\(D\)</span>), aga seos tulemusega (<span class="math inline">\(Y\)</span>) tekib ainult <span class="math inline">\(D\)</span> kaudu. Aitab vähendada mittejälgitavate segajate (u) mõju.</td>
 </tr>
 <tr class="odd">
 <td><strong>Sobitamine</strong> (Matching)</td>
@@ -487,7 +489,7 @@ Kontrollgrupp</strong> (Control Group)</td>
 </tr>
 <tr class="even">
 <td><strong>Juurdekasvude erinevus (DiD)</strong></td>
-<td>Meetod paneelandmete (või korduvate ristandmete) abil põhjusliku mõju hindamiseks. Eeldab, et meil on osalusgrupp (saab meetme) ja võrdlusgrupp (ei saa) ning andmed nii enne kui ka pärast meetme rakendamist.</td>
+<td>Meetod paneelandmete (või korduvate ristandmete) abil põhjusliku mõju hindamiseks. Eeldab, et meil on osalusgrupp (kes saab meetme) ja võrdlusgrupp (ei saa meedet) ning nende andmed nii enne kui ka pärast meetme rakendamist.</td>
 </tr>
 <tr class="odd">
 <td><strong>Paralleelsete trendide eeldus</strong> (Parallel Trends Assumption)</td>
@@ -500,6 +502,14 @@ Kontrollgrupp</strong> (Control Group)</td>
 <tr class="odd">
 <td><strong>Kolmekordne erinevus (Triple Difference)</strong></td>
 <td>DiD-meetodi edasiarendus. Võrdleb DiD hinnangut (nt mõjutatud rühma ja kontrollrühma vahel) teise DiD hinnanguga (nt sarnase, kuid vähem mõjutatud rühma vahel). Kasutatakse potentsiaalsete väliste segajate eemaldamiseks.</td>
+</tr>
+<tr class="even">
+<td><strong>Sündmusuuring</strong> (Event Study)</td>
+<td>Mõju hindamise meetod paneelandmetega, kus analüüs keskendub meetme alguse ajahetkele.</td>
+</tr>
+<tr class="odd">
+<td><strong>Astmeline meede</strong> (Staggered treatment)</td>
+<td>Olukord, kus meede rakendub eri ajahetkedel eri objektidele . Ajas kasvava või kahaneva mõju korral annab tavaline DiD sel juhul nihkega hinnangu. Peab kasutama paindlikumaid lähenemisi (Sun-Abraham, Callaway-Sant’Anna).</td>
 </tr>
 </tbody>
 </table>
@@ -531,20 +541,25 @@ Kontrollgrupp</strong> (Control Group)</td>
 </tr>
 <tr class="odd">
 <td><strong>Lokaalne keskmine mõju</strong> (Local Average Treatment Effect, LATE)</td>
-<td>RDD-ga saadud hinnang näitab meetme põhjuslikku mõju ainult lävendi piiril olevatele isikutele, mitte kogu elanikkonnale.</td>
+<td>RDD-ga saadud hinnang näitab meetme põhjuslikku mõju ainult lävendi piiril olevatele objektidele, mitte kõigile.</td>
 </tr>
 <tr class="even">
-<td><strong>Täpne RDD (Sharp RDD)</strong></td>
-<td>RDD vorm, kus lävendi ületamine <strong>määrab täielikult</strong> meetmes osalemise (st <span class="math inline">\(P(D=1 \vert X) = 1\)</span> lävendist paremal, ja <span class="math inline">\(P(D=1 \vert X) = 0\)</span> lävendist vasakul).</td>
+<td><strong>Täpne /järsku RDD</strong> (Sharp RDD)</td>
+<td>RDD vorm, kus lävendi ületamine määrab täielikult meetmes osalemise (st <span class="math inline">\(P(D=1 \vert X) = 1\)</span> lävendist paremal, ja <span class="math inline">\(P(D=1 \vert X) = 0\)</span> lävendist vasakul).</td>
 </tr>
 <tr class="odd">
-<td><strong>Hägune RDD (Fuzzy RDD)</strong></td>
+<td><strong>Hägune RDD</strong> (Fuzzy RDD)</td>
 <td>RDD vorm, kus lävendi ületamine muudab järsult tõenäosust meetmes osaleda, kuid ei määra seda täielikult (st <span class="math inline">\(0 &lt; P(D=1 \vert X) &lt; 1\)</span>).<br>
-(Sarnane instrument-muutuja meetodile).</td>
+(Sarnaneb instrument-muutuja meetodile).</td>
 </tr>
 <tr class="even">
 <td><strong>Pidevuse eeldus</strong> (Continuity Assumption)</td>
-<td>Oluline eeldus RDD puhul. Nõuab, et potentsiaalsed tulemused (<span class="math inline">\(Y_0, Y_1\)</span>) oleks pidevad lävendi juures. Tähendab, et lävendi lähedal ei tohi olla muid järske muutusi (nt manipuleerimist) peale meetme (<span class="math inline">\(D\)</span>) osalemise muutuse.</td>
+<td>Peamine eeldus RDD puhul. Nõuab, et potentsiaalsed tulemused (<span class="math inline">\(Y^0, Y^1\)</span>) oleks pidevad lävendi juures. Tähendab, et lävendi lähedal ei tohi olla muid järske muutusi (nt manipuleerimist) peale meetme (<span class="math inline">\(D\)</span>) osalemise muutuse.</td>
+</tr>
+<tr class="odd">
+<td><strong>Platseebo test</strong> (placebo test)</td>
+<td><p>Protseduur, kus vaadatakse, ega mõju ei teki teiste kunstlike lõikepunktide juures (kus seda ei peaks tekkima).</p>
+<p>(See on üldine mõiste taolise lähenemise kohta. Kasutame näiteks ka sünteetilise võrdlusobjekti (SCM) korral).</p></td>
 </tr>
 </tbody>
 </table>
@@ -568,35 +583,39 @@ Kontrollgrupp</strong> (Control Group)</td>
 </tr>
 <tr class="odd">
 <td><strong>Tingimuslik sõltumatuse eeldus (CIA)</strong> (Conditional Independence Assumption)</td>
-<td>Sobitamise põhi-eeldus: <span class="math inline">\(Y_0\)</span> ja <span class="math inline">\(Y_1\)</span> on sõltumatud <span class="math inline">\(D\)</span>-st tingimusel, et on arvesse võetud kõik jälgitavad segajad <span class="math inline">\(X\)</span>. See tähendab, et sobitamine tegeleb vaid valikunihkega, mis tuleb jälgitavatest tunnustest.</td>
+<td>Sobitamise põhi-eeldus: <span class="math inline">\(Y^0\)</span> ja <span class="math inline">\(Y^1\)</span> on sõltumatud <span class="math inline">\(D\)</span>-st tingimusel, et on arvesse võetud kõik jälgitavad segajad <span class="math inline">\(X\)</span>. See tähendab, et sobitamine tegeleb vaid valikunihkega, mis tuleb jälgitavatest tunnustest.</td>
 </tr>
 <tr class="even">
 <td><strong>Ühine tugi</strong> (Common Support)</td>
 <td>Eeldus, mis peab kehtima: Iga osalusrühmas oleva isiku jälgitavate tunnuste <span class="math inline">\(X\)</span> väärtuste (või tõenäosusskoori) läheduses peab olema piisavalt vaatlusi ka võrdlusrühmas.</td>
 </tr>
 <tr class="odd">
-<td><strong>Tõenäosuse skoor (PS)</strong> (Propensity Score, <span class="math inline">\(P(X)\)</span>)</td>
+<td><strong>Tõenäosusskoor (PS)</strong> (Propensity Score, <span class="math inline">\(P(X)\)</span>)</td>
 <td>Tõenäosus, et isik kuulub osalusrühma, arvestades tema jälgitavaid tunnuseid <span class="math inline">\(X\)</span>. See on tavaliselt logit- või probit regressioonimudeli abil hinnatud väärtus: <span class="math inline">\(P(D_i = 1 \mid X_i)\)</span>.</td>
 </tr>
 <tr class="even">
-<td><strong>Sobitamine tõenäosuse skoori alusel (PSM)</strong> (Propensity Score Matching)</td>
-<td>Sagedasti kasutatud sobitamismeetod, mis kasutab mitme muutuja <span class="math inline">\(X\)</span> asemel ühte mõõdikut: tõenäosuse skoori meetmes osaleda. Osalusrühma isikutele sobitatakse võrdlusrühma isikud, kelle <span class="math inline">\(P(X)\)</span> väärtused on väga lähedal.</td>
+<td><strong>Sobitamine tõenäosusskoori alusel (PSM)</strong> (Propensity Score Matching)</td>
+<td>Sobitamismeetod, mis kasutab mitme muutuja <span class="math inline">\(X\)</span> asemel ühte mõõdikut: tõenäosusskoori meetmes osaleda. Osalusrühma isikutele sobitatakse võrdlusrühma isikud, kelle <span class="math inline">\(P(X)\)</span> väärtused on väga lähedal.</td>
 </tr>
 <tr class="odd">
-<td><strong>Lähima naabri sobitamine</strong> (Nearest Neighbor Matching)</td>
-<td>Meetod, kus igale osalusrühma vaatlusele leitakse kõige lähima kaugusega (nt <span class="math inline">\(P(X)\)</span> alusel või Mahalanobise kauguse alusel) vaste võrdlusrühmast. Kasutada saab tagasipanekuga (või ilma).</td>
+<td>Mahalanobise kauguse alusel sobitamine</td>
+<td>Sobitamismeetod, mis kasutab objektide vaheliseks kauguse mõõduks Mahalanobise kaugust, mille erijuht on Eukleidiline kaugus.</td>
 </tr>
 <tr class="even">
+<td><strong>Lähima naabri sobitamine</strong> (Nearest Neighbor Matching)</td>
+<td>Meetod, kus igale osalusrühma vaatlusele leitakse kõige lähima kaugusega (nt <span class="math inline">\(P(X)\)</span> alusel või Mahalanobise kauguse alusel) vaste võrdlusrühmast. Kasutada saab tagasipanekuga (või ilma), üks-ühele või üks-mitmele sobitamist.</td>
+</tr>
+<tr class="odd">
 <td><strong>Kaliiber</strong> (Caliper)</td>
 <td>Määratud maksimaalne lubatud kaugus (<span class="math inline">\(P(X)\)</span> erinevus) paari sobitamisel. Aitab tagada kvaliteetsemad vasted, isegi kui see vähendab sobitatud isikute arvu.</td>
 </tr>
-<tr class="odd">
-<td><strong>Tasakaalu test</strong> (Balance Test)</td>
-<td>Oluline samm sobitamise järel. Kontrollitakse, kas jälgitavate tunnuste <span class="math inline">\(X\)</span> keskmised väärtused on sobitatud osalus- ja võrdlusrühmas piisavalt sarnased (statistiliselt oluliselt ei erine).</td>
-</tr>
 <tr class="even">
-<td><strong>Otste lõikamine</strong> (Trimming)</td>
-<td>Sobitamise-eelne või -järgne tegevus, millega eemaldatakse analüüsist vaatlused, millel puudub ühine tugi (nt liiga väike või liiga suur <span class="math inline">\(P(X)\)</span> väärtus).</td>
+<td><strong>Tasakaalu test</strong> (Balance Test)</td>
+<td>Oluline samm sobitamise järel. Kontrollitakse, kas jälgitavate tunnuste <span class="math inline">\(X\)</span> keskmised väärtused (ja vahel ka dispersioonid) on sobitatud osalus- ja võrdlusrühmas piisavalt sarnased.</td>
+</tr>
+<tr class="odd">
+<td><strong>Piiramine</strong> (Otste lõikamine) (Trimming)</td>
+<td>Sobitamise-eelne tegevus, millega eemaldatakse analüüsist vaatlused, millel puudub ühine tugi (nt liiga väike või liiga suur <span class="math inline">\(P(X)\)</span> väärtus).</td>
 </tr>
 </tbody>
 </table>
@@ -605,8 +624,8 @@ Kontrollgrupp</strong> (Control Group)</td>
 <h2 data-number="C.7" class="anchored" data-anchor-id="instrumentmuutuja-meetod-iv"><span class="header-section-number">C.7</span> Instrumentmuutuja meetod (IV)</h2>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 31%">
-<col style="width: 68%">
+<col style="width: 28%">
+<col style="width: 71%">
 </colgroup>
 <tbody>
 <tr class="odd">
@@ -615,11 +634,11 @@ Kontrollgrupp</strong> (Control Group)</td>
 </tr>
 <tr class="even">
 <td><strong>Instrumentmuutuja (Z)</strong> (Instrumental Variable, IV)</td>
-<td>Muutuja, mida kasutatakse regressioonimudelis, et saada nihketa hinnang meetme (<span class="math inline">\(D\)</span>) mõjule tulemusele (<span class="math inline">\(Y\)</span>). Peab vastama kahele tingimusele (vt allpool).</td>
+<td>Muutuja, mida kasutatakse regressioonimudelis, et saada mõjus (<em>consistent</em>) hinnang meetme (<span class="math inline">\(D\)</span>) mõju kohta tulemusele (<span class="math inline">\(Y\)</span>). Peab vastama kahele tingimusele (vt allpool).</td>
 </tr>
 <tr class="odd">
 <td><strong>Endogeensus / Nihe</strong> (Endogeneity / Bias)</td>
-<td>Probleem, kus meetme muutuja (<span class="math inline">\(D\)</span>) on korreleeritud regressioonimudeli vealiikmega (<span class="math inline">\(u\)</span>). See tekib valikunihke või kahesuunalise põhjuslikkuse tõttu ning viib OLS-i puhul nihkega hinnanguni.</td>
+<td>Probleem, kus meetme muutuja (<span class="math inline">\(D\)</span>) on korreleeritud regressioonimudeli vealiikmega (<span class="math inline">\(u\)</span>). See tekib valikunihke (oluliselt muutujad väljas) või kahesuunalise põhjuslikkuse tõttu ning viib OLS-i puhul nihkega hinnanguni.</td>
 </tr>
 <tr class="even">
 <td><strong>IV Tingimus 1: Relevantsus</strong> (Relevance)</td>
@@ -627,32 +646,42 @@ Kontrollgrupp</strong> (Control Group)</td>
 </tr>
 <tr class="odd">
 <td><strong>IV Tingimus 2: Väline kehtivus / Eksogeensus</strong> (Exclusion Restriction / Exogeneity)</td>
-<td>Teine ja mittetestitav eeldus: Instrumentmuutuja (<span class="math inline">\(Z\)</span>) tohib mõjutada tulemust (<span class="math inline">\(Y\)</span>) ainult meetme muutuja <strong>(</strong><span class="math inline">\(D\)</span>) kaudu. St, <span class="math inline">\(Z\)</span> ei tohi olla korreleeritud vealiikmega (<span class="math inline">\(u\)</span>).</td>
+<td>Teine ja mittetestitav eeldus: instrumentmuutuja (<span class="math inline">\(Z\)</span>) tohib mõjutada tulemust (<span class="math inline">\(Y\)</span>) ainult meetme muutuja (<span class="math inline">\(D\)</span>) kaudu. St, <span class="math inline">\(Z\)</span> ei tohi olla korreleeritud vealiikmega (<span class="math inline">\(u\)</span>).</td>
 </tr>
 <tr class="even">
 <td><strong>Kaheetapiline vähimruutude meetod (2SLS)</strong> (Two-Stage Least Squares)</td>
-<td>IV-meetodi rakendamise viis. 1. etapp: regresseeritakse <span class="math inline">\(D\)</span> <span class="math inline">\(Z\)</span>-i ja <span class="math inline">\(X\)</span>-ide suhtes. 2. etapp: regresseeritakse <span class="math inline">\(Y\)</span> <span class="math inline">\(D\)</span> <em>ennustatud väärtuse</em> ja <span class="math inline">\(X\)</span>-ide suhtes.</td>
+<td>IV-meetodi rakendamise viis. 1. etapp: leitakse, kuidas seos <span class="math inline">\(D\)</span> sõltub muutujatest <span class="math inline">\(Z\)</span> ja <span class="math inline">\(X\)</span>. 2. etapp: leitakse seos <span class="math inline">\(Y\)</span> , <span class="math inline">\(\hat D\)</span> ja <span class="math inline">\(X\)</span> vahel.</td>
 </tr>
 <tr class="odd">
+<td><strong>Kontrollfunktsiooni meetod</strong> (<em>control function</em>)</td>
+<td>IV-meetodi rakendamise viis, kus teises etapis leitakse seos <span class="math inline">\(Y\)</span> , <span class="math inline">\(D\)</span> , <span class="math inline">\(X\)</span> ja <span class="math inline">\(\hat u\)</span> vahel.</td>
+</tr>
+<tr class="even">
 <td><strong>Lokaalne keskmine mõju (LATE)</strong> (Local Average Treatment Effect)</td>
 <td><p>IV-meetodi puhul saadud põhjuslik mõju hinnang. See mõju kehtib vaid allujatele (<em>compliers</em>) – neile, kelle osalemisotsus (<span class="math inline">\(D\)</span>) oli mõjutatud instrumentmuutujast (<span class="math inline">\(Z\)</span>).</p>
 <p>Kui eeldame, et mõju on kõigi jaoks ühesugune (homogeenne), siis rühmade eristus ei ole vajalik.</p></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><strong>Nõrk instrument</strong> (Weak Instrument)</td>
 <td>Olukord, kus instrumentmuutuja (<span class="math inline">\(Z\)</span>) ei ole piisavalt tugevalt seotud meetme muutujaga (<span class="math inline">\(D\)</span>). Viib nihkega (OLS-i poole kaldu) ja ebatäpsete IV-hinnanguteni.</td>
 </tr>
+<tr class="even">
+<td><strong>Hausmani-Wu test</strong> (Hausman-Wu Test)</td>
+<td>Test, millega kontrollitakse endogeensuse olemasolu meetme muutuja (<span class="math inline">\(D\)</span>) ja vealiikme (<span class="math inline">\(u\)</span>) vahel. Kui test on oluline, näitab see, et <span class="math inline">\(D\)</span> on endogeenne ja IV-meetodi kasutamine on vajalik.<br>
+Testitakse kontrollfunktsioonis oleva jääkliikme <span class="math inline">\(\hat u\)</span> statistilist olulisust</td>
+</tr>
 <tr class="odd">
-<td><strong>Hausman-Wu test</strong> (Hausman-Wu Test)</td>
-<td>Test, millega kontrollitakse endogeensuse olemasolu meetme muutuja (<span class="math inline">\(D\)</span>) ja vealiikme (<span class="math inline">\(u\)</span>) vahel. Kui test on oluline, näitab see, et <span class="math inline">\(D\)</span> on endogeenne ja IV-meetodi kasutamine on vajalik.</td>
+<td><strong>Hausmani test</strong></td>
+<td>Test, millega kontrollitakse, kas OLS ja 2SLS hinnangud on võrdsed. Kui ei ole, siis peaks kasutama instrument-muutujat.<br>
+(Hausmani testi kasutame ka mujal, nt paneelandmete juures).</td>
 </tr>
 <tr class="even">
 <td><strong>Sargani test</strong> (Sargan Test)</td>
-<td>Test, millega kontrollitakse eksogeensuse eelduse paikapidavust (Exclusion Restriction), kui meil on rohkem instrumente kui endogeenseid muutujaid (üleidentifitseeritud juht).</td>
+<td>Test, millega kontrollitakse eksogeensuse eelduse paikapidavust (<em>Exclusion Restriction</em>), kui meil on rohkem instrumente kui endogeenseid muutujaid (üleidentifitseeritud juht).</td>
 </tr>
 <tr class="odd">
 <td><strong>Waldi hinnang</strong> binaarse meetme ja binaarse instrumendi korral</td>
-<td></td>
+<td>Suhte kujul avalduv statistik. Arvutuslikult sarnane hägusa RDD korral tehtava arvutusega.</td>
 </tr>
 </tbody>
 </table>
@@ -662,8 +691,8 @@ Kontrollgrupp</strong> (Control Group)</td>
 <p>(Synthetic Control Method)</p>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 25%">
-<col style="width: 74%">
+<col style="width: 27%">
+<col style="width: 72%">
 </colgroup>
 <tbody>
 <tr class="odd">
@@ -671,32 +700,37 @@ Kontrollgrupp</strong> (Control Group)</td>
 <td><strong>Selgitus</strong></td>
 </tr>
 <tr class="even">
-<td><strong>Sünteetiline Võrdlusobjekt (SCM)</strong> (Synthetic Control Method), sünteetilise kontrollgrupi meetod</td>
-<td>Meetod, mida kasutatakse <strong>ühe meetmes osaleja puhul</strong> (nt ühe riigi) mõju hindamiseks, luues teistest, mitteosalevatest objektidest (doonorrühmast) kaalutud kombinatsioon.</td>
+<td><strong>Sünteetiline võrdlusobjekti meetod (SCM)</strong> (<em>Synthetic Control Method</em>), sünteetilise kontrollgrupi meetod</td>
+<td>Meetod, mida kasutatakse ühe meetmes osaleja puhul mõju hindamiseks, luues teistest, mitteosalevatest objektidest (doonorrühmast) kaalutud kombinatsiooni.</td>
 </tr>
 <tr class="odd">
 <td><strong>Sihtobjekt</strong> (Treated Unit)</td>
-<td>Ainus uuritav ühik (nt linn, riik), mis on saanud sekkumise (meetme). SCM eesmärk on leida sellele veenev võrdlusobjekt.</td>
+<td>Uuritav ühik (nt linn, riik), mis on saanud sekkumise (meetme). SCM eesmärk on leida sellele veenev võrdlusobjekt.</td>
 </tr>
 <tr class="even">
 <td><strong>Doonorrühm, võrdlusobjektid</strong> (Donor Pool / Control Units)</td>
 <td>Meetmest mitte mõjutatud ühikute kogum, mille kaalutud keskmisest tehakse sünteetiline võrdlusobjekt. Nende kaalude summa peab olema 1 ja kaalud ei tohi olla negatiivsed.</td>
 </tr>
 <tr class="odd">
-<td><strong>Kaalud (</strong><span class="math inline">\(\mathbf{W}\)</span>) (Weights)</td>
-<td>Positiivsed väärtused, mis määratakse võrdlusrobjektidele. Need kaalud minimeerivad sihtobjekti ja sünteetilise võrdlusobjekti erinevust meetmele eelneval perioodil.</td>
+<td><strong>Kaalud</strong> <span class="math inline">\(\mathbf{W}\)</span></td>
+<td>Kaalud, mis määratakse võrdlusobjektidele. Need kaalud minimeerivad sihtobjekti ja sünteetilise võrdlusobjekti erinevust meetmele eelneval perioodil.</td>
 </tr>
 <tr class="even">
-<td><strong>Sobitamisperiood / Eelperiood</strong> (Pre-intervention Period)</td>
-<td>Ajavahemik enne meedet, mida kasutatakse kaalude <span class="math inline">\(\mathbf{W}\)</span> leidmiseks. Kaalud valitakse nii, et sihtobjekti ja sünteetilise võrdlusobjekti tulemused <span class="math inline">\(\mathbf{Y_t}\)</span> ja ka selgitavad tunnused <span class="math inline">\(\mathbf{X_{mt}}\)</span> oleksid selles perioodis võimalikult lähedased.</td>
+<td>Kaalud <span class="math inline">\(\mathbf{V}\)</span></td>
+<td>Kaalud, mis määratakse <span class="math inline">\(X\)</span> muutujatele, mis iseloomustavad objektide struktuuri.</td>
 </tr>
 <tr class="odd">
-<td><strong>Mõju hinnang</strong> (Treatment Effect Estimate)</td>
-<td>SCM-iga saadud põhjuslik mõju, mis leitakse sihtobjekti ja sünteetilise võrdlusobjekti tulemuste vahe alusel pärast meetme rakendamist.</td>
+<td><strong>Sobitamisperiood / Eelperiood</strong> (Pre-intervention Period)</td>
+<td>Ajavahemik enne meedet, mida kasutatakse kaalude <span class="math inline">\(\mathbf{W}\)</span> ja <span class="math inline">\(\mathbf{V}\)</span> leidmiseks. Kaalud valitakse nii, et sihtobjekti ja sünteetilise võrdlusobjekti tulemused <span class="math inline">\(\mathbf{Y_t}\)</span> ja ka selgitavad tunnused <span class="math inline">\(\mathbf{X_{mt}}\)</span> oleksid selles perioodis võimalikult lähedased.</td>
 </tr>
 <tr class="even">
+<td><strong>Mõju hinnang</strong> (Treatment Effect Estimate)</td>
+<td>SCM-iga saadud põhjuslik mõju, mis leitakse sihtobjekti ja sünteetilise võrdlusobjekti tulemuste vahe alusel pärast meetme rakendamist. Enamasti kujutatakse graafiliselt.</td>
+</tr>
+<tr class="odd">
 <td><strong>Platseebotest / Permutatsioonitest</strong> (Placebo Test / Permutation Test)</td>
-<td>Eelduste ja järelduste statistiline testimismeetod SCM-is. Leitakse sama arvutuse tulemus ka teistele võrdlusrühma liikmetele ja hinnatakse, kas meid huvitava objekti tulemus on ebatavaliselt suur võrreldes teistega. Kui meie tulemus on eriline, siis see viitab, et tegemist on tegeliku mõjuga.</td>
+<td><p>Eelduste ja järelduste statistiline testimismeetod SCM-is. Leitakse sama arvutuse tulemus ka teistele võrdlusrühma liikmetele ja hinnatakse, kas meid huvitava objekti tulemus on ebatavaliselt suur võrreldes teistega. Kui meie tulemus on eriline, siis see viitab, et tegemist on tegeliku mõjuga.</p>
+<p>Tulemuste summeerimiseks kasutatakse RMSPE suhteid ja täpset p-väärtust.</p></td>
 </tr>
 </tbody>
 </table>
@@ -705,8 +739,8 @@ Kontrollgrupp</strong> (Control Group)</td>
 <h2 data-number="C.9" class="anchored" data-anchor-id="masinõppemeetodid---puud-ja-mets"><span class="header-section-number">C.9</span> Masinõppemeetodid - puud ja mets</h2>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 23%">
-<col style="width: 76%">
+<col style="width: 15%">
+<col style="width: 84%">
 </colgroup>
 <tbody>
 <tr class="odd">
@@ -721,33 +755,27 @@ Regressioonipuu - väljund on pidev (nt palk)</p></td>
 </tr>
 <tr class="odd">
 <td><strong>Juhumets</strong> (Random Forest)</td>
-<td>Ansambelmeetod, mis kombineerib mitu puud. Iga puu on ehitatud juhusliku valimiga (<em>bootstrapping</em>) ja kasutades juhuslikku alamhulka tunnustest igas harus. Kasutatakse peamiselt täpseks prognoosimiseks (<span class="math inline">\(E[Y\vert X]\)</span> või <span class="math inline">\(P[D\vert X]\)</span>).</td>
+<td>Ansambelmeetod, mis kombineerib mitu puud. Iga puu on ehitatud juhusliku valimiga (<em>bootstrapping</em>) ja kasutades juhuslikku alamhulka tunnustest igas harus. Kasutatakse prognoosimaks <span class="math inline">\(E[Y\vert X]\)</span> või <span class="math inline">\(P[D\vert X]\)</span>.</td>
 </tr>
 <tr class="even">
-<td><strong>Põhjuslik mets / Kausaalmets<br>
-(Causal Forest)</strong></td>
-<td>Juhumetsa edasiarendus, mis on loodud spetsiaalselt heterogeense põhjusliku mõju (CATE<strong>)</strong> hindamiseks. Eraldab andmed kaheks: üks osa puude ehitamiseks ja teine osa mõju hindamiseks, et vältida <em>üle-sobitamist</em> (overfitting).<br>
-Kui tavaline puu maksimeerib prognooside erinevust igas lehes, siis kausaalpuu maksimeerib mõju erinevust igas lehes.</td>
+<td><strong>Double Machine Learning (DML)</strong></td>
+<td>Üks juhtivaid lähenemisi põhjusliku mõju hindamiseks masinõppe abil. Esmalt elimineeritakse <span class="math inline">\(X\)</span> mõju seostes <span class="math inline">\(E[Y\vert X]\)</span> ja <span class="math inline">\(P[D\vert X]\)</span> paindlike mudelitega (nt juhumets või LASSO). Seejärel leitakse seos jääkliikmete vahel, mis annab mõju hinnangu. Sageli eraldab andmed kaheks: üks osa seoste hindamiseks ja teine osa jääkliikemte arvutamiseks, et vältida üle-sobitamist (<em>overfitting</em>).</td>
 </tr>
 <tr class="odd">
+<td>**Põhjuslik mets / Kausaalmets** (Causal Forest)</td>
+<td>Juhumetsa edasiarendus, mis on loodud spetsiaalselt heterogeense põhjusliku mõju (CATE) hindamiseks. Kui tavaline puu maksimeerib prognooside erinevust igas harus (lehtede vahel), siis kausaalpuu maksimeerib mõju erinevust igas harus (lehtede vahel).</td>
+</tr>
+<tr class="even">
 <td><strong>Heterogeenne mõju</strong> (Heterogeneous Effect)</td>
 <td>Eeldus või tulemus, et põhjuslik mõju (<span class="math inline">\(\delta\)</span>) on erinevatel inimestel (alamrühmadel) erinev (st sõltub <span class="math inline">\(X\)</span> väärtustest). Masinõppemeetodid on selle tuvastamisel eriti võimsad.</td>
 </tr>
-<tr class="even">
-<td><strong>Kõrge-dimensiooniline andmestik</strong> (High-Dimensional Data)</td>
-<td>Andmestik, kus on väga palju jälgitavaid tunnuseid (<span class="math inline">\(X\)</span>), mida peab arvesse võtma valikunihke korrigeerimiseks. Masinõpe aitab neist olulised leida.</td>
-</tr>
 <tr class="odd">
-<td><strong>Double Machine Learning (DML)</strong></td>
-<td>Üks juhtivaid lähenemisi põhjusliku mõju hindamiseks masinõppe abil. Kasutab kaheetapilist meetodit (nagu 2SLS või AIPW), kus mõlemad etapid viiakse läbi (regressiooni vealiikmed leitakse) paindlike masinõppe meetodite (nt juhumets) abil.</td>
+<td><strong>Pöördtõenäosusega kaalumine IPW</strong> (Inverse Probability Weighting)</td>
+<td>Meetod, kus mõju arvutamisel vaatlusi kaalutakse pöördvõrdeliselt nende tõenäosusskooriga (<span class="math inline">\(P(D=1 \mid X)\)</span>). See annab osalejatele, kelle <span class="math inline">\(P(X)\)</span> on väike, suurema kaalu, ja mitte-osalejatele, kelle <span class="math inline">\(P(X)\)</span> on suur, suurema kaalu.</td>
 </tr>
 <tr class="even">
-<td><strong>IPW (Inverse Probability Weighting)</strong></td>
-<td>Meetod, kus mõju arvutamisel vaatlusi kaalutakse pöördvõrdeliselt nende <strong>tõenäosuse skooriga</strong> (<span class="math inline">\(P(D=1 \mid X)\)</span>). See annab osalejatele, kelle <span class="math inline">\(P(X)\)</span> on väike, suurema kaalu, ja mitte-osalejatele, kelle <span class="math inline">\(P(X)\)</span> on suur, suurema kaalu.</td>
-</tr>
-<tr class="odd">
 <td><strong>AIPW</strong> (augmented inverse probability weighting)</td>
-<td>Meetod kus mõjuhinnangut korrigeeritakse tõenäosuskooridega korrigeeritud</td>
+<td>Enamlevinud meetodeid hinnangu leidmiseks masinõppes. Regressioonimudelitega või juhumetsadega leitud mõjuhinnangut korrigeeritakse pöördtõenäosusega kaalutud vealiikmetega tulemusfunktsioonist. Topeltrobustne (<em>double robust</em>) meetod, mis vajab, et õigesti oleks hinnatud vähemalt üks seostest <span class="math inline">\(E[Y\vert X, D]\)</span> või <span class="math inline">\(P[D\vert X]\)</span>.</td>
 </tr>
 </tbody>
 </table>
@@ -756,8 +784,8 @@ Kui tavaline puu maksimeerib prognooside erinevust igas lehes, siis kausaalpuu m
 <h2 data-number="C.10" class="anchored" data-anchor-id="lasso-mõju-hindamisel"><span class="header-section-number">C.10</span> LASSO mõju hindamisel</h2>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 20%">
-<col style="width: 79%">
+<col style="width: 18%">
+<col style="width: 81%">
 </colgroup>
 <tbody>
 <tr class="odd">
@@ -770,35 +798,35 @@ Kui tavaline puu maksimeerib prognooside erinevust igas lehes, siis kausaalpuu m
 </tr>
 <tr class="odd">
 <td><strong>LASSO</strong> (Least Absolute Shrinkage and Selection Operator)</td>
-<td>Regulariseeriv regressioonimeetod, mis karistab suurte koefitsientide eest, lisades jääkliikmete ruutude summale (RSS) koefitsientide absoluutväärtuste summa (L1-norm). See sunnib paljusid väheolulisi tunnuseid <span class="math inline">\(X\)</span> olema täpselt null – teeb automaatse tunnuste valiku.</td>
+<td>Regulariseeriv regressioonimeetod, mis karistab suurte koefitsientide eest, lisades jääkliikmete ruutude summale (RSS) koefitsientide absoluutväärtuste summa (nn L1-norm). See sunnib paljusid väheolulisi tunnuseid <span class="math inline">\(X\)</span> olema täpselt null – teeb automaatse tunnuste valiku.</td>
 </tr>
 <tr class="even">
 <td><strong>Tunnuste valik</strong> (Feature Selection)</td>
-<td>LASSO peamine kasulik omadus ökonomeetrias. See suudab automaatselt tuhandete võimalike tunnuste (<span class="math inline">\(X\)</span>) hulgast leida need, mis on põhjusliku mõju nihketa hindamiseks kõige olulisemad.</td>
+<td>LASSO peamine kasulik omadus mõju hindamisel. See suudab automaatselt tuhandete võimalike tunnuste (<span class="math inline">\(X\)</span>) hulgast leida need, mis on prognoosimisel kõige olulisemad.</td>
 </tr>
 <tr class="odd">
-<td><strong>Regulatsiooniparameeter (</strong><span class="math inline">\(\lambda\)</span>) (Regularization Parameter, <span class="math inline">\(\lambda\)</span>)</td>
-<td>Parameeter LASSO ja Ridge mudelites, mis määrab karistuse tugevuse. Mida suurem <span class="math inline">\(\lambda\)</span>, seda rohkem koefitsiente sunnitakse nulliks (LASSO puhul) ja seda suurem on koefitsientide kokkutõmbumine (mõlema puhul). <span class="math inline">\(\lambda\)</span> valitakse tavaliselt ristvalideerimise abil.</td>
+<td><strong>Regulatsiooniparameeter</strong> (<span class="math inline">\(\lambda\)</span>) (Regularization Parameter, <span class="math inline">\(\lambda\)</span>)</td>
+<td>Parameeter LASSO ja Ridge mudelites, mis määrab karistuse tugevuse. Mida suurem <span class="math inline">\(\lambda\)</span>, seda rohkem koefitsiente sunnitakse nulliks (LASSO puhul) ja seda suurem on koefitsientide kokkutõmbumine (mõlema puhul). <span class="math inline">\(\lambda\)</span> valitakse prognoosimisel ristvalideerimise abil, aga mõju hindamisel tuginetakes ka teooriale ja <span class="math inline">\(X\)</span> varieeruvusele.</td>
 </tr>
 <tr class="even">
 <td><strong>Ristvalideerimine</strong> (Cross-Validation)</td>
-<td>Statistiline tehnika <span class="math inline">\(\lambda\)</span> (regulatsiooniparameetri) optimaalse väärtuse leidmiseks. Andmestik jagatakse alamhulkadeks. <span class="math inline">\(\lambda\)</span> valitakse nii, et see minimeeriks prognoosivea (nt <em>mean squared error</em>) valimi-välisel andmestiku osal. See sobib hästi, kui eesmärk on prognoosimine</td>
+<td>Statistiline tehnika <span class="math inline">\(\lambda\)</span> optimaalse väärtuse leidmiseks. Andmestik jagatakse alamhulkadeks. <span class="math inline">\(\lambda\)</span> valitakse nii, et see minimeeriks prognoosivea (nt <em>mean squared error</em>) valimi-välisel andmestiku osal. See sobib hästi, kui eesmärk on prognoosimine</td>
 </tr>
 <tr class="odd">
 <td><strong>Teoreetiline</strong> <span class="math inline">\(\lambda\)</span> <strong>valik</strong> (`rlasso` meetod)</td>
-<td>Pakett `rlasso` (Belloni jt.) kasutab teoorial põhinevat, andmepõhist regulatsiooniparameetri <span class="math inline">\(\lambda\)</span> valikut</td>
+<td>Pakett `rlasso` (Belloni jt.) kasutab teoorial põhinevat, andmepõhist regulatsiooniparameetri <span class="math inline">\(\lambda\)</span> valikut. Sel juhul on igal selgitaval tunnusel oma <span class="math inline">\(\lambda\)</span> , mis sõltub tunnuse varieeruvusest, sh koos vealiikmega, vaatluste arvust, selgitavate tunnuste arvust.</td>
 </tr>
 <tr class="even">
 <td><strong>Post-LASSO</strong></td>
-<td>Meetod, kus kõigepealt kasutatakse LASSO-t, et valida välja olulised tunnused (koefitsiendiga <span class="math inline">\(\neq 0\)</span>). Seejärel hintakse seos tavalise OLSiga (vähimruutude) regressiooni, kasutades ainult valitud tunnuseid.</td>
+<td>Meetod, kus kõigepealt kasutatakse LASSO-t, et valida välja olulised tunnused (koefitsiendiga <span class="math inline">\(\neq 0\)</span>). Seejärel hinnatakse seos tavalise OLSiga (vähimruutude) regressiooni, kasutades ainult valitud tunnuseid.</td>
 </tr>
 <tr class="odd">
-<td><strong>Double Selection LASSO (DS-LASSO)</strong></td>
+<td><strong>Topeltvalikuga LASSO</strong> (Double Selection)</td>
 <td>Meetod, mille eesmärk on leida kõik olulised segajad (<span class="math inline">\(X\)</span>), mis võivad mõjutada nihet (<span class="math inline">\(D \leftrightarrow Y\)</span> seose puhul). Viib läbi kaks LASSO-valikut: 1) <span class="math inline">\(Y\)</span> seos <span class="math inline">\(X\)</span>-idega 2) <span class="math inline">\(D\)</span> seos <span class="math inline">\(X\)</span>-idega. Mudelisse jäetakse kõik tunnused, mis valiti kas 1. või 2. etapis. Saadud mudel hinnatakse post-LASSO meetodiga.</td>
 </tr>
 <tr class="even">
-<td><strong>Residualisation (Jääkliikmete meetod)</strong></td>
-<td>Alternatiivne lähenemine, mida kasutatakse LASSO-ga. See toimub kahes etapis: 1) <span class="math inline">\(Y \sim X\)</span> abil ja leitakse jääkliikmed <span class="math inline">\(r_Y\)</span>. 2) Modelleeritakse <span class="math inline">\(D \sim X\)</span> abil ja leitakse jääkliikmed <span class="math inline">\(r_D\)</span>. Lõpuks hinnatakse mõju regressiooniga: <span class="math inline">\(r_Y \sim r_D\)</span>.</td>
+<td><strong>Jääkide meetod</strong> (Residualisation) <strong>LASSO</strong></td>
+<td>Double Machine Learning’u erijuht LASSO-ga. See toimub kahes etapis: 1) hinnatakse seos <span class="math inline">\(Y \sim X\)</span> abil ja leitakse post-LASSOga jääkliikmed <span class="math inline">\(r_Y\)</span>. 2) hinnatakse seos <span class="math inline">\(D \sim X\)</span> abil ja leitakse jääkliikmed <span class="math inline">\(r_D\)</span>. Lõpuks hinnatakse mõju regressiooniga: <span class="math inline">\(r_Y \sim r_D\)</span>. Jääkide meetodit kasutame ka instrument-muutuja hinnangu leidmiseks LASSOga.</td>
 </tr>
 </tbody>
 </table>
@@ -807,8 +835,8 @@ Kui tavaline puu maksimeerib prognooside erinevust igas lehes, siis kausaalpuu m
 <h2 data-number="C.11" class="anchored" data-anchor-id="muud"><span class="header-section-number">C.11</span> Muud</h2>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 12%">
-<col style="width: 87%">
+<col style="width: 10%">
+<col style="width: 89%">
 </colgroup>
 <tbody>
 <tr class="odd">
@@ -816,15 +844,15 @@ Kui tavaline puu maksimeerib prognooside erinevust igas lehes, siis kausaalpuu m
 <td><strong>Selgitus</strong></td>
 </tr>
 <tr class="even">
-<td><strong>ROC-kõver, AUC (Area under curve)</strong></td>
-<td>Receiver operating characteristic (ROC) kõver kujutab sensitiivsuse (õigesti prognoositud sündmuste osakaal) and 1- spetsiifilisus (valepositiivsete osakaalu sündmust mitte omanud juhtudest) erinevates lõikepunktides. Selle joonie alune pindala on AUC – area under curve</td>
+<td><strong>ROC-kõver, AUC</strong> (Area under curve)</td>
+<td>Receiver operating characteristic (ROC) kõver kujutab sensitiivsuse (õigesti prognoositud sündmuste osakaal) and 1- spetsiifilisus (valepositiivsete osakaalu sündmust mitte omanud juhtudest) erinevates lõikepunktides (väärtus, millest suurema prognoositud tõenäosuse korral ütleme, et sündmus toimus). Selle joonie alune pindala on AUC – area under curve</td>
 </tr>
 <tr class="odd">
-<td><strong>Sensitiivsus</strong></td>
+<td><strong>Sensitiivsus</strong> (Sensitivity)</td>
 <td>Prognoositud toimumiste osakaal kokku tegelikest toimumistest</td>
 </tr>
 <tr class="even">
-<td><strong>Spetsiifilisus</strong></td>
+<td><strong>Spetsiifilisus</strong> (Specificity)</td>
 <td>Prognoositud mitte-toimumiste osakaal kokku tegelikest mitte-toimumistest</td>
 </tr>
 </tbody>
