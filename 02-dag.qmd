@@ -27,6 +27,14 @@ flowchart LR
     D["D"] --> Y["Y"]
 ```
 
+\begin{center}
+\begin{tikzpicture}[>=Stealth,node distance=18mm,every node/.style={font=\small}]
+\node (d) at (-1.6,0) {$D$: koolitus};
+\node (y) at (1.6,0) {$Y$: töötamine / palk};
+\draw[->,thick] (d)--node[above]{mõju} (y);
+\end{tikzpicture}
+\end{center}
+
 siis tähendab see, et $D$ avaldab põhjuslikku mõju $Y$-le.
 
 Näiteks:

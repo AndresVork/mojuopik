@@ -1,21 +1,19 @@
-# LASSO ja kantregressioon mõju hindamisel
-
+# LASSO mõju hindamisel
 
 ## Regulariseeritud regressioon: üldine raamistik
 
-Selles peatükis käsitleme LASSO-regressioonimudelit ja kantregressiooni (ridge), mis kuuluvad regulariseeritud regressioonimeetodite hulka. Need meetodid on kasulikud olukordades, kus meil on palju selgitavaid tunnuseid, sh nende polünoomid ja interaktsioonid, selgitavate tunnuste vahel on tugev multikollineaarsus ning me soovime automatiseerida mudelisse kaasatavate tunnuste valikut. Sellistes tingimustes ei tööta klassikaline vähimruutude meetod (OLS) hästi, eriti kui parameetrite arv on lähedane vaatluste arvule või koguni suurem.
+Selles peatükis käsitleme LASSO-regressioonimudelit ja kantregressiooni (*ridge*), mis kuuluvad regulariseeritud regressioonimeetodite hulka. Need meetodid on kasulikud olukordades, kus meil on palju selgitavaid tunnuseid, sh nende polünoomid ja interaktsioonid, selgitavate tunnuste vahel on tugev multikollineaarsus ning me soovime automatiseerida mudelisse kaasatavate tunnuste valikut. Eriti kasulik on see meetod makromajandusandmete puhul, kus meil vaatluste arv on tavaliselt väike. Sellistes tingimustes ei tööta klassikaline vähimruutude meetod (OLS) hästi, samuti ei ole otstarbekas kasutada põhjuslikku metsa (*causal forest*) väikeste vaatluste arvu tõttu.
 
-Lisaks prognoosimisele pakuvad LASSO ja kantregressioon vahendeid põhjuslike mõjude hindamiseks keerukates olukordades, kus:
+LASSO ja kantregressioon on kasutusel prognoosimiseks, kuid neid saab kasutada ka põhjuslike mõjude hindamiseks olukordades, kus:
 
 - on palju potentsiaalseid kontrollmuutujaid,
-- eeldame tingimuslikku sõltumatust (CIA),
+- saame eeldada tingimuslikku sõltumatust (CIA).
 
-Eraldi käsitleme kolme lähenemist:
+Alljärgnevalt käsitleme kolme lähenemist:
 
 - jääkliikmete meetodit (*partialling out*),
 - topeltvaliku meetodit (*double selection*),
-- instrumentmuutuja meetodit koos LASSO-põhise tunnuste valikuga.
-
+- instrumentmuutuja meetod koos LASSO-põhise tunnuste valikuga.
 
 ## Lineaarne mudel ja OLS
 
@@ -37,16 +35,15 @@ OLS-hinnang leitakse tavapäraselt minimeerides vealiikmete ruutude summat:
 
 $$
 \hat{\beta}^{\text{OLS}} = \arg\min_{\beta} \frac{1}{n} \sum_{i=1}^n (Y_i - X_i'\beta)^2
-= \arg\min_{\beta} \frac{1}{n}\|Y - X\beta\|_2^2.
 $$
 
-Kui $p$ on suur (või koguni $p > n$), muutub OLS ebastabiilseks:
+Kui selgitavate tunnuste arv $p$ on väga suur (või koguni suurem kui vaatluste arv $p > n$), muutuvad OLS hinnangud ebastabiilseks:
 
-- parameetrite variatsioon on suur,
-- multikollineaarsus tekitab ebakindlust,
-- mudel kipub andmetesse üle-sobituma.
+- parameetrite dispersioon on suur,
+- multikollineaarsus tekitab määramatust, väike algandmete muutus mõjutab palju parameetrite punkthinnanguid,
+- mudel kipub andmeid üle-sobitama.
 
-Regulaaritud regressiooni idee on lisada optimeerimiskriteeriumile karistustermin, mis surub parameetreid nulli suunas ja vähendab mudeli keerukust.
+Regulariseeritud regressioonimudeli idee on lisada optimeerimiskriteeriumile karistustermin, mis surub parameetreid nulli suunas ja vähendab mudeli keerukust. Seega me eelistame lihtsamat mudelit, kus oleks vähem selgitavaid tunnuseid.
 
 ## Regulariseeritud regressiooni üldkuju
 
@@ -60,18 +57,18 @@ $$
 \right\},
 $$
 
-kus $P(\beta)$ on karistusfunktsioon ja $\lambda \ge 0$ regularisatsiooniparameeter, mis kontrollib karistuse tugevust.
+kus $P(\beta)$ on mingi karistusfunktsioon (*penalty*) ja $\lambda \ge 0$ regularisatsiooniparameeter, mis kontrollib karistuse tugevust.
 
 - Kui $\lambda = 0$, langeb mudel kokku OLS-iga.
 - Kui $\lambda$ kasvab, suureneb parameetrite kahanemine nulli suunas ja mudeli keerukus väheneb.
 
-Regulariseerimise eelduseks on tavaliselt, et tunnused $X$ standardiseeritakse (nullkeskmine ja ühikdispersioon), et karistus erinevate tunnuste vahel oleks võrreldav.
+Regulariseerimise eelduseks on tavaliselt, et tunnused $X$ standardiseeritakse eelnevalt, st lahutatakse nende keskväärtust ja jagatakse läbi standardhälbega, nii saame igale tunnusele keskväärtuse nulli ja dispersioon võrdseks ühega. Sellisel juhul on karistus erinevate tunnuste vahel võrreldav.
 
 ## Kantregressioon
 
 ### Mudeli definitsioon
 
-Kantregressioon (*ridge regression*) kasutab L2-karistust, st et parameetrid on karistusliikmes ruudus:
+Kantregressioon (*ridge regression*) kasutab niinimetatud L2-karistust, st et parameetrid on karistusliikmes ruudus:
 
 $$
 \hat{\beta}^{\text{ridge}}
@@ -80,10 +77,6 @@ $$
 \frac{1}{n}\sum_{i=1}^n (Y_i - X_i'\beta)^2
 + \lambda \sum_{j=1}^p \beta_j^2
 \right\}
-= \arg\min_{\beta}
-\left\{
-\frac{1}{n}\|Y - X\beta\|_2^2 + \lambda \|\beta\|_2^2
-\right\}.
 $$
 
 Siin surutakse kõiki koefitsiente nulli suunas, kuid ükski neist ei muutu täpselt nulliks (välja arvatud erijuhtudel). Seetõttu:
@@ -103,8 +96,8 @@ kus $I_p$ on $p \times p$ ühikmaatriks.
 
 Regularisatsiooniparameeter $\lambda$ kontrollib nihe–dispersiooni kompromissi:
 
-- väikese $\lambda$ korral on nihe väike (palju parameetreid), kuid dispersioon suur (me ei suuda eristada nende mõju),
-- suure $\lambda$ korral suureneb nihe, kuid dispersioon väheneb.
+- väikese $\lambda$ korral on nihe väike (palju parameetreid mudelis), kuid nende dispersioon suur (me ei suuda eristada nende mõju),
+- suure $\lambda$ korral suureneb nihe (jätame välja mõne olulise muutuja), kuid hinnangute dispersioon väheneb.
 
 Prognoosimisel valitakse $\lambda$ tavaliselt ristvalideerimisega (K-kordne CV):
 
@@ -122,7 +115,7 @@ Kantregressiooni kasutatakse eelkõige siis, kui:
 - eesmärk on hea prognoos, mitte üksikute koefitsientide selge interpreteerimine,
 - parameetrite arv on lähedane vaatluste arvule.
 
-Põhjusliku mõju hindamise juures kasutatakse ridge’i tavaliselt osana laiendatud meetoditest (nt *Augmented Synthetic Control*, *double machine learning*) – harvem iseseisva „mõju hinnanguna“.
+Põhjusliku mõju hindamise juures kasutatakse ridge’i harvem, pigem eelistame LASSOt (järgmine alapunkt), sest see teeb valiku tunnuste vahel.
 
 ## LASSO regressioon
 
@@ -137,13 +130,9 @@ $$
 \frac{1}{n}\sum_{i=1}^n (Y_i - X_i'\beta)^2
 + \lambda \sum_{j=1}^p |\beta_j|
 \right\}
-= \arg\min_{\beta}
-\left\{
-\frac{1}{n}\|Y - X\beta\|_2^2 + \lambda \|\beta\|_1
-\right\}.
 $$
 
-Oluline omadus: L1-karistus võib seada osa koefitsiente täpselt nulli:
+Oluline omadus on see, et L1-karistus võib seada osa koefitsiente täpselt nulli:
 
 - kui tunnus $X_j$ on väheoluline, siis $\hat{\beta}_j = 0$,
 - kui tunnus on oluline, võib $\hat{\beta}_j \neq 0$.
@@ -153,25 +142,23 @@ Seega LASSO kombineerib:
 - regulariseerimise (koefitsientide kahanemine),
 - tunnuste valiku (paljud koefitsiendid muutuvad nulliks).
 
-Intuitsioonilt:
+Sõltuvalt $\lambda$ väärtusest:
 
 - kui $\lambda$ on väike, on tulemus sarnane OLS-iga, paljud koefitsiendid mittenullilised;
 - kui $\lambda$ on suur, jääb mudelisse vähe tunnuseid.
 
 ## Elastic net
 
-Elastic net mudel ühendab ridge’i ja LASSO karistused:
+*Elastic net* mudel ühendab ridge’i ja LASSO karistused:
 
 $$
 \hat{\beta}^{\text{EN}}
 = \arg\min_{\beta}
 \left\{
-\frac{1}{n}\|Y - X\beta\|_2^2
-+ \lambda
-\left(
-\alpha \|\beta\|_1 + (1-\alpha)\|\beta\|_2^2
-\right)
-\right\},
+\frac{1}{n}\sum_{i=1}^n (Y_i - X_i'\beta)^2
++ \lambda \left(
+\alpha \sum_{j=1}^p |\beta_j| + (1-\alpha)\sum_{j=1}^p \beta_j^2 \right)
+\right\}
 $$
 
 kus $0 \le \alpha \le 1$.
@@ -179,20 +166,23 @@ kus $0 \le \alpha \le 1$.
 - $\alpha = 1$ korral saame LASSO,
 - $\alpha = 0$ korral ridge’i.
 
-*Elastic net* on kasulik, kui tunnused on tugevalt korreleeritud: puhas LASSO kaldub valima ühe tunnuse grupist ja teised välja jätma, elastic net võimaldab „grupivalikut“.
+*Elastic net* on kasulik, kui tunnused on tugevalt korreleeritud: puhas LASSO kaldub valima ühe tunnuse grupist ja teised välja jätma, *elastic net* võimaldab „grupivalikut“, st et jäävad sisse ka omavahel tugevalt korreleerunud tunnused.
 
 ## Post-LASSO
 
 LASSO koefitsiendid on nihkega nulli suunas, kui $\lambda > 0$. See on prognoosimisel aktsepteeritav, kuid mõju interpreteerimisel võib nihe häirida. Post-LASSO lähenemine koosneb järgmistest sammudest:
 
-1.  hinda LASSO mudel ja vali allesjäänud tunnuste hulk $$
-    \hat{S} = \{j: \hat{\beta}_j^{\text{LASSO}} \neq 0\};
-    $$
-2.  hinda OLS-ga uuesti mudel, mis sisaldab ainult tunnuseid $X_{\hat{S}}$: $$
-    Y_i = X_{i,\hat{S}}'\beta_{\hat{S}} + u_i.
-    $$
+1.  hinda LASSO mudel ja vali allesjäänud tunnuste hulk $\hat(S)$, mis sisaldab kõiki neid tunnuseid, mille kordaja ei olnud null.
 
-Nii saadud OLS-kordajaid nimetatakse Post-LASSO hinnanguteks. Need on endiselt mõjutatud tunnuste valikust (mis on juhuslik), kuid nad on vähem nihkes kui algsed LASSO koefitsiendid ise.
+$$
+\hat{S} = \{j: \hat{\beta}_j^{\text{LASSO}} \neq 0\};
+$$ 2. hinda OLS-ga uuesti mudel, mis sisaldab ainult tunnuseid $X_{\hat{S}}$:
+
+$$
+Y_i = X_{i,\hat{S}}'\beta_{\hat{S}} + u_i.
+$$
+
+Nii saadud OLS-kordajaid nimetatakse Post-LASSO hinnanguteks. Need on endiselt mõjutatud tunnuste valikust eelmisel sammul ja seega nihkega, kuid see nihe on väiksem kui algsed LASSO koefitsiendid ise olid. (Sest LASSO sisaldas veel karitusliiget kordajatele.)
 
 ## Tavaline LASSO versus teooriapõhine LASSO
 
@@ -212,46 +202,40 @@ See on sobiv, kui:
 
 ### Teooriapõhine LASSO (rigorous LASSO)
 
-Teooriapõhine LASSO (nt R-pakett hdm, funktsioon rlasso) valib $\lambda$ teoreetiliste piiride alusel, lähtudes:
+Teooriapõhine LASSO (nt R-pakett `hdm, funktsioon`rlasso\`) valib $\lambda$ teoreetiliste piiride alusel, lähtudes:
 
 - vaatluste arvust $n$,
 - tunnuste arvust $p$,
 - vealiikme dispersiooni hinnangust,
-- võimalusest, et olemas on heteroskedastilisus.
+- võimalusest, et olemas on heteroskedastiivsus, st seos vealiikme dispersiooni ja selgitavate tunnuste vahel.
 
-Eesmärk:
+*The rigorous LASSO* hinnang minimeerib avaldist, kus igal parameetril $\beta_j$ on oma kaal $\psi_j$.
 
-- usaldusväärne järeldus põhjusliku seose kohta,
-- korrektsed usaldusvahemikud ja testid.
+$$ \frac{1}{n}\sum_{i=1}^{n} (Y_i - X_i'\beta)^2 + \frac{\lambda_0}{n}\sum_{j=1}^{p}\widehat{\psi}_j |\beta_j |. $$
 
-Omadused:
+Siin:
 
-- $\lambda$ on tavaliselt suurem kui ristvalideerimisel, mudel konservatiivsem;
-- valib vähem tunnuseid (harvem üle-sobitamine);
-- standardvigade hinnangud on kohandatud heteroskedastilisuse suhtes.
+- $\lambda_0$ on ühine karistustegur;
+- $\widehat{\psi}_j$ on karistus, mis on seotud muutujaga $j$; see sõltub tunnuse variatsioonist ja kui eeldame vealiikme heteroskedastiivsust, siis ka sellest, kuidas tunnus ja jääkliige (mis hinnatakse eelnevalt) koos varieeruvad;
+- $\lambda_j=\lambda_0\widehat{\psi}_j$ on seega kokku karistus, mis on seotud muutujaga $j$;
+- vabaliiget $\beta_0$ ei karistata.
 
-Teooriapõhine LASSO sobib kõige paremini mõju hindamise kontekstis, kus peamine on parameetri usaldusväärne järeldus, mitte pelgalt hea prognoos.
+Selles mudelis esialgsed tunnused tavalised tsentreeritakse (lahutatakse maha vabaliige), kuid ei standardiseerita (ei jagata läbi standardhälbega). Erinevust dispersioonides võtab arvesse $\phi_j$.
 
-### Prognoosimine versus mõju hindamine
+Teooriapõhise $\lambda$ kasutamisel:
 
-Prognoosimisel on mudeli kvaliteedi peamine kriteerium väike prognoosiviga (nt MSE testandmetel). Mõju hindamisel on oluline:
+- $\lambda$ väärtus on tavaliselt suurem kui ristvalideerimisel, seega mudel on konservatiivsem ja valib vähem tunnuseid (harvem üle-sobitamine);
+- standardvigade hinnangud on kohandatud heteroskedastiivsuse suhtes.
 
-- väike nihe huvipakkuva parameetri (nt poliitikameetme mõju) hinnangus,
-- korrektselt hinnatud standardvead ja usaldusvahemikud,
-- robustsus tunnuste valiku vigade ja üle-sobitamise suhtes.
+Teooriapõhine LASSO sobib paremini mõju hindamise kontekstis, kus peamine on parameetri usaldusväärne järeldus, mitte pelgalt hea prognoos.
 
-Ristvalideeritud LASSO võib valida liiga väikese $\lambda$:
-
-- prognoos võib olla küll väga täpne,
-- kuid mõju hinnang võib olla nihkes ja usaldusvahemikud liiga kitsad.
-
-Seetõttu kasutatakse mõju hindamisel teooriapõhist LASSOt ja spetsiaalseid meetodeid (jääkide meetod, topeltvalik, LASSOga IV), mis on teoreetiliselt õigustatud, kui meil on palju potentsiaalseid selgitavaid tunnuseid aga vähesed on olulised (*sparse high-dimensional*).
+Järgnevalt vaatame kahte erinevat võimalust, kuidas leida meid huvitava poliitikameetme mõju
 
 ## Jääkide meetod (*partialling out*)
 
-### FWL-teoreem ja residuaalne regressioon
+Esimesena vaatame LASSO kasutamist jääkide meetodiga, aga tuletame selleks meelde, kuidas see töötas. Vaatasime seda juba instrumentmuutuja meetodi juures.
 
-(Vaatasime seda juba instrumentmuutuja meetodi juures.)
+### FWL-teoreem ja jääkliikmete regressioonimudel
 
 Võtame mudeli, kus huvi pakub meetme mõju:
 
@@ -262,30 +246,28 @@ $$
 kus $D_i$ on meede (näiteks koolitus, ettevõtlustoetus, poliitikameede) ja $X_i$ kontrolltunnuste vektor. Frisch–Waugh–Lovelli (FWL) teoreem ütleb, et OLS-hinnang $\hat{\alpha}$, mis saadakse ühisest regressioonist $Y$ ja $D$ ning $X$ vahel, võrdub järgmise kolmesammulise protseduuri tulemusena saadud hinnanguga:
 
 1.  tee regressioonimudel $Y$ ja $X$ vahel ja leia jäägid: $$
-    \tilde{Y}_i = Y_i - \hat{\mathbb{E}}[Y_i \mid X_i];
+    \tilde{Y}_i = Y_i - \hat{\mathbb{E}}[Y_i \mid X_i]
     $$
 2.  tee regressioonimudel $D$ ja $X$ vahel ja leia jäägid: $$
-    \tilde{D}_i = D_i - \hat{\mathbb{E}}[D_i \mid X_i];
+    \tilde{D}_i = D_i - \hat{\mathbb{E}}[D_i \mid X_i]
     $$
 3.  tee regressioonimudel jääkide vahel $\tilde{Y}_i$ $\tilde{D}_i$-le OLS-iga: $$
-    \tilde{Y}_i = \alpha \tilde{D}_i + \eta_i.
+    \tilde{Y}_i = \alpha \tilde{D}_i + \eta_i
     $$
 
-See tähendab, et oleme eemaldanud (*partial out*) $X$-de mõju nii tulemuselt kui meetmelt ja hindame seejärel seost nende jääkide vahel.
+See tähendab, et oleme eemaldanud (*partial out*) $X$-de mõju nii tulemusest kui meetmest ja hindame seejärel seost nende jääkide vahel.
 
-Mõju hindamisel eeldame sageli:
+Mõju hindamisel eeldame endiselt tinglikku sõltumatust (CIA)
 
 $$
 (Y^0_i, Y^1_i) \perp D_i \mid X_i
-$$
-
-(CIA – conditional independence assumption). Kui see eeldus kehtib, siis on meetme keskmine mõju identifitseeritud mudelis
+$$ Kui see eeldus kehtib, siis on meetme keskmine mõju identifitseeritud mudelis
 
 $$
-Y_i = \alpha D_i + X_i'\beta + u_i.
+Y_i = \alpha D_i + X_i'\beta + u_i
 $$
 
-Kui aga $X$-e on väga palju, ei sobi lihtne OLS selle seoses hindamiseks. Jääkide meetod LASSOga asendab OLS-põhise regressiooni $Y$ ja $D$ vahel prognoosimismudelitega, mis on hinnatud LASSO abil.
+Kui aga $X$-e on väga palju, ei sobi lihtne OLS selle seose hindamiseks. Jääkide meetod LASSOga asendab OLS-põhise regressiooni $Y$, $D$ ja $X$ vahel prognoosimismudelitega, mis on hinnatud LASSO abil.
 
 ## Jääkide meetod LASSOga
 
@@ -294,6 +276,8 @@ Eeldame, et meil on:
 - $Y$ – tulemusmuutuja,
 - $D$ – meetme muutuja,
 - $X$ – suur hulk kandidaattunnuseid (nende arv võib olla suurem kui vaatluste arv $p > n$).
+
+Näiteks makroandmete puhul võib olla p = 30 potentsiaalset selgitavat tunnust ja riikide arv n = 100.
 
 Jääkide meetodi LASSOga idee on kasutada LASSOt selleks, et „välja võtta” $X$-de mõju nii $Y$-st kui $D$-st ja seejärel hinnata meetme mõju nende jääkide vahelise regressiooniga. See põhineb samal Frisch–Waugh–Lovelli teoreemil, mille kohaselt saab huvipakkuva meetme koefitsiendi ( $\alpha$) leida regressioonist jääkide vahel.
 
@@ -305,9 +289,9 @@ Kõigepealt prognoosime tulemusmuutujat (Y) kontrolltunnuste (X) abil LASSOga:
 
 $$
 \hat{m}_Y(X_i) = \hat{\mathbb{E}}[Y_i \mid X_i],
-$$
+$$ Siin kasutame tavaliselt post-LASSOt, see tähendab, et esmalt leiame selgitavad tunnused $X$ LASSOga, seejärel valime need selgitavad tunnused välja ja hindame mudeli uuesti vähimruutude meetodiga.
 
-ja leiame jäägid:
+Seejärel leiame jäägid:
 
 $$
 \tilde{Y}_i = Y_i - \hat{m}_Y(X_i).
@@ -317,7 +301,7 @@ R-is võiks see välja käsuga `rlasso` , mis kasutab teooriapõhist \$\lambda\$
 
 2\. samm – (D) prognoosimine (X)-dega
 
-Järgmisena prognoosime meetme (D) samade kontrolltunnuste abil LASSO abil:
+Järgmisena prognoosime sama moodi meetme (D) LASSO abil (ehk siis tavaliselt post-LASSOga):
 
 $$
 \hat{m}_D(X_i) = \hat{\mathbb{E}}[D_i \mid X_i],
@@ -329,13 +313,13 @@ $$
 \tilde{D}_i = D_i - \hat{m}_D(X_i).
 $$
 
-Kui (D) on binaarne (nt osales koolitusel vs ei osalenud), kasutab LASSO siin lineaarset tõenäosusmudelit; vajadusel saab kasutada ka logit/probit-mudeleid, kuid klassikaliselt lähtutakse lineaarse regressioonimudeli loogikast.
+Kuigi (D) on binaarne (nt osales koolitusel vs ei osalenud), kasutab post-LASSO siin tavaliselt lineaarset tõenäosusmudelit (ehkki vajadusel saab kasutada ka logit/probit-mudeleid).
 
 3\. samm – mõju hindamine jääkide regressioonina
 
 Kolmandas sammus leiame regressioonimudeli jääkliikmete $\tilde{Y}_i$ ja $\tilde{D}_i$ vahel:
 
-$$ \tilde{Y}\_i = \alpha \tilde{D}\_i + \eta\_i.$$Selle seose hindame OLS-ga ja $\hat{\alpha}$ on siin LASSO-põhise *partialling out* -meetodi hinnang meetme keskmisele mõjule (CATE või ATE sõltuvalt seadetest ja laiendustest).
+$$ \tilde{Y}_i = \alpha \tilde{D}_i + \eta_i.$$ Selle seose hindame OLS-ga ja $\hat{\alpha}$ on siin LASSO-põhise *partialling out* -meetodi hinnang meetme keskmisele mõjule (CATE või ATE sõltuvalt seadetest ja laiendustest).
 
 R-is saab paketis hdm teha kogu selle protseduuri teha ühe käsuga:
 
@@ -351,15 +335,15 @@ summary(lasso_effect)
 Siin:
 
 - `method = "partialling out"` ütleb, et kasutatakse jääkide meetodit;
-- `post = TRUE` tähendab, et lõplik regressioon tehakse Post-LASSO-na (tunnuste valiku järel tehakse OLS).
+- `post = TRUE` tähendab, et lõplik regressioon tehakse post-LASSOga (tunnuste valiku järel tehakse OLS).
 
-Jääkide meetodi puhul on võtme-eeldus, et prognoosid $\hat{m}_Y(X_i)$ ja $\hat{m}_D(X_i)$ on piisavalt täpsed, ning et CIA (tingimuslik sõltumatus) kehtib: pärast $X$-de arvessevõttu ei ole meede $D$ korreleeritud potentsiaalsete tulemustega.
+Endiselt on jääkide meetodi puhul võtme-eeldus, et prognoosid $\hat{m}_Y(X_i)$ ja $\hat{m}_D(X_i)$ on piisavalt täpsed, ning et CIA (tingimuslik sõltumatus) kehtib: pärast $X$-de arvessevõttu ei ole meede $D$ korreleeritud potentsiaalsete tulemustega.
 
 ## Topeltvaliku meetod (double selection)
 
-### Motivatsioon
+Järgnevalt vaatame alternatiivset võimalust meetme mõju hindamiseks LASSO meetodiga. Seda nimetame topeltvaliku meetodiks.
 
-Jääkide meetod eeldab kaudselt, et samad kontrollmuutujad (X) on olulised nii (Y) kui (D) jaoks, ning et LASSO valib need piisavalt hästi välja prognoosimise sammudes. Praktikas võib juhtuda, et:
+Jääkide meetod eeldab vaikimisi, et samad kontrollmuutujad (X) on olulised nii (Y) kui (D) jaoks, ning et LASSO valib need piisavalt hästi välja prognoosimise sammudes. Praktikas võib juhtuda, et:
 
 - mõni tunnus mõjutab tugevalt meetmes osalemist (D), kuid mõjutab (Y)-d vaid nõrgalt;
 - LASSO võib selle tunnuse välja jätta, kui prognoosime (Y)-d, aga see peaks olema ikkagi sees;
@@ -377,31 +361,31 @@ Topeltvaliku meetodi sammud:
 
 1.  LASSO regressiooni tulemuse jaoks:
 
-    $$ Y_i = X_i'\beta\_Y + u_i$$
+    $$ Y_i = X_i'\beta_Y + u_i$$
 
-    Valime tunnuste hulga, mis jäävad alles LASSO tulemusena
+Valime tunnuste hulga, mis jäävad alles LASSO tulemusena
 
-    $$ \hat{S}*Y = { j :* \hat{\beta}{Y,j}\^{\text{LASSO}} \neq 0 }.$$
+$$ \hat{S}_Y = \{ j: \hat{\beta}_{Y,j}^{\text{LASSO}} \neq 0 \}$$
 
 2.  LASSO regressioon meetmes osalemise jaoks:
 
-    $$ D_i = X_i'\beta\_D + v_i.$$
+    $$ D_i = X_i'\beta_D + v_i$$
 
     Valime tunnuste hulga, mis jäävad alles LASSO tulemusena:
 
-    $$ \hat{S}*D = { j :* \hat{\beta}{D,j}\^{\text{LASSO}} \neq 0 }.$$
+    $$ \hat{S}_D = \{ j : \hat{\beta}_{D,j}^{\text{LASSO}} \neq 0 \}$$
 
 3.  Ühendame tulemused:
 
-    $$ \hat{S} = \hat{S}\_Y \cup \hat{S}\_D.$$
+    $$ \hat{S} = \hat{S}_Y \cup \hat{S}_D.$$
 
-    Leiame selgitavad tunnused, mis mõjutavad kas Y-t või D-t.
+    Sellega leiame selgitavad tunnused, mis mõjutavad kas $Y$-t või $D$-t.
 
-4.  Hinnang Post-LASSO OLS-iga:
+4.  Seejärel leiame hinnangu vähimruutude meetodiga:
 
-    $$ Y_i = \alpha D_i + X\_{i,\hat{S}}'\beta\_{\hat{S}} + u_i.$$
+    $$ Y_i = \alpha D_i + X_{i,\hat{S}}'\beta_{\hat{S}} + u_i$$
 
-R-s:
+R-s teeb seda taas käsk:
 
 ```{r}
 #| eval: false
@@ -417,11 +401,13 @@ Topeltvaliku meetodi omadused:
 - kaasab mudelisse nii tunnused, mis on olulised (Y) jaoks, kui need, mis on olulised (D) jaoks;
 - on robustsem ohu suhtes, et mõni oluline tunnus jääb ühe LASSO-sammu käigus välja;
 - tavaliselt toob mudelisse rohkem kontrollmuutujaid kui *partialling out* meetod;
-- standardvead võivad pisut suureneda (rohkem kontrollmuutujaid), kuid nihe väheneb.
+- standardvead võivad pisut suureneda (sest meil on rohkem kontrollmuutujaid), kuid nihe väheneb (ei ole väljajäänud muutujaid).
 
 Intuitsioon: kui mingi $X_j$ on oluline meetme $D$ jaoks, siis jõuab see mudelisse vähemalt meetme-võrrandi kaudu, isegi kui $Y$-võrrandi LASSO teda ei valinud.
 
 ## Instrumentmuutuja meetod LASSOga
+
+Järgmisena näitama, et LASSOt saab kasutada ka instrumentmuutuja meetodi jaoks.
 
 ### Endogeensus ja IV-raamistik
 
@@ -436,35 +422,32 @@ $$ Y_i = \alpha D_i + X_i'\beta + u_i,$$ $$ D_i = Z_i'\pi + X_i'\gamma + v_i$$
 
 Kui instrumente (Z) ja kontrolltunnused (X) on vähe, on standardne kahesammuline vähimruutude meetod (2SLS) piisav. Kui aga:
 
-- instrumente (Z) on palju (nt kõikvõimalikud instrumentide interaktsioonid ja polünoomid),
-- kontrolle (X) on samuti palju,
+- kontrolle (X) on samuti palju, sh kõikvõimalikud interaktsioonid ja polünoomid
+- instrumente (Z) on palju (ehkki seda juhtub haruharva),
 
 siis muutub klassikaline 2SLS ebastabiilseks. Siin tulebki appi LASSO, mis aitab valida olulised tunnused nii instrumentide kui kontrollide hulgast.
 
 ### Jääkide meetod IV-kontekstis
 
-LASSOga IV-metoodika põhineb samal jääkide ideel, kuid nüüd rakendame seda nii (Y), (D) kui ka (Z) suhtes.
+LASSOga IV-metoodika põhineb jääkide ideel, mida vaatasime eelnevalt, kuid nüüd rakendame seda nii $Y$, \$D kui ka $Z$ suhtes.
 
 Üldised sammud:
 
-1.  Leia LASSOga jääkliikmed (Y) seosest (X) suhtes:
+1.  Leia post-LASSOga jääkliikmed $Y$ seosest $X$ suhtes:
 
-    $$\hat{m}_Y(X_i) = \hat{\mathbb{E}}[Y_i \mid X_i], \quad rY_i = Y_i - \hat{m}_Y(X_i)$$
+$$\hat{m}_Y(X_i) = \hat{\mathbb{E}}[Y_i \mid X_i], \quad rY_i = Y_i - \hat{m}_Y(X_i)$$ 2. Leia post-LASSOga jääkliikmed (D) seosest (X) suhtes:
 
-2.  Leia LASSOga jääkliikmed (D) seosest (X) suhtes:
+$$ \hat{m}_D(X_i) = \hat{\mathbb{E}}[D_i \mid X_i], \quad rD_i = D_i - \hat{m}_D(X_i)$$ 3. Leia LASSOga jääkliikmed (Z) seosest (X) suhtes:
 
-    $$ \hat{m}_D(X_i) = \hat{\mathbb{E}}[D_i \mid X_i], \quad rD_i = D_i - \hat{m}_D(X_i)$$
+$$ \hat{m}_Z(X_i) = \hat{\mathbb{E}}[Z_i \mid X_i], \quad rZ_i = Z_i - \hat{m}_Z(X_i)$$
 
-3.  Leia LASSOga jääkliikmed (Z) seosest (X) suhtes:
+Kui instrumente on mitu, tehakse see iga Z jaoks eraldi.
 
-    $$ \hat{m}_Z(X_i) = \hat{\mathbb{E}}[Z_i \mid X_i], \quad rZ_i = Z_i - \hat{m}_Z(X_i)$$
+4.  Rakenda IV regressioonimudelit jääkide vahel. Kahesammulisena tehes oleks see järgmine: (päriselt teeb arvuti selle maatriksarvutusena korraga)
 
-    Kui instrumente on mitu, tehakse see iga Z jaoks eraldi.
+- esimene samm: regressioonimudel $rD$ ja $rZ$ vahel, mis leiab prognoositud $rD$ väärtuse $\widehat{rD}$;
 
-4.  Rakenda IV regressioonimudelit jääkide vahel:
-
-    - esimene samm: regressioonimudel $rD$ $rZ$ vahel, mis leiab prognoositud $rD$ väärtuse $\hat r_{D}$;
-    - teine samm: regressioon (rY) sõltuvana $\hat r_{D}$-st. Saadud seose kordaja ongi põhjusliku mõju hinnang.
+- teine samm: regressioon $rY$ sõltuvana $\widehat{rD}$-st. Saadud seose kordaja ongi lõpuks põhjusliku mõju hinnang.
 
 R-s võib käsitsi teostus välja näha selline:
 
@@ -474,8 +457,7 @@ R-s võib käsitsi teostus välja näha selline:
 library(hdm)
 library(AER)
 
-# eeldame, et andmestikus on definitsioonid:
-# fmla.y, fmla.d, fmla.z sisaldavad Y, D ja Z seose X-st
+# eeldame, et andmestikus fmla.y, fmla.d, fmla.z sisaldavad Y, D ja Z seose X-st
 
 rY <- rlasso(fmla.y, data = AJR)$res
 rD <- rlasso(fmla.d, data = AJR)$res
@@ -485,28 +467,23 @@ iv_fit <- ivreg(rY ~ rD | rZ)
 summary(iv_fit)
 ```
 
-Paketis hdm on olemas käsk `rlassoIV`, mis teeb need etapid automaatselt. Näiteks:
+Paketis hdm on olemas käsk `rlassoIV`, mis teeb need etapid automaatselt korraga. Näiteks:
 
 ```{r}
 #| eval: false
 #| include: false
-AJR_IV <- rlassoIV(
-  GDP ~ Exprop + (Latitude + Latitude2 + Africa + Asia + Namer + Samer)^2 |
-    logMort + (Latitude + Latitude2 + Africa + Asia + Namer + Samer)^2,
-  data     = AJR,
+ivlasso <- rlassoIV(
+  Y ~ D + x1 + x2 + x3+ x4 + x5|
+    Z + x1 + x2 + x3+ x4 + x5,
+  data = AJR,
   select.X = TRUE,   # valida X LASSOga
-  select.Z = FALSE   # jätta instrument (logMort) sisse, ilma LASSOta
+  select.Z = FALSE   # jätta instrument (Z) sisse, ilma LASSOta
 )
 
-summary(AJR_IV)
+summary(ivlasso)
 ```
 
-Siin:
-
-- kontrolltunnused (X) sisaldavad erinevaid piirkonna tunnuseid, geograafilise laiuse ruutu ja interaktsioone;
-- LASSO valib välja olulised kontrollid, mis mõjutavad nii (Y) kui (D);
-- instrument logMort (asustajate suremus) jääb mudelisse ilma LASSO-karistuseta, sest teda käsitletakse „põhiinstrumendina“ ja ta on alati mudelis olemas;
-- tulemuseks on hinnang $\hat{\alpha}$, mis kirjeldab omandiõiguse kaitse (Exprop) mõju SKP-le (GDP), võttes arvesse erinevaid kontrollmuutujaid.
+Tulemuseks on hinnang $\hat{\alpha}$, mis kirjeldab muutuja D mõju Y-le, võttes arvesse erinevaid kontrollmuutujaid.
 
 ### Millal kasutada LASSOga IV-lähenemist
 
@@ -518,7 +495,7 @@ LASSOga IV-lähenemine sobib eriti siis, kui:
 
 Oluline on:
 
-- kasutada teooriapõhist $\lambda$ valikut (nagu Ri `rlasso` vaikeseaded),
+- kasutada teooriapõhist $\lambda$ valikut (mis ongi Ri käsu `rlasso` vaikeseaded),
 - kontrollida instrumentide tugevust (esimese sammu F-statistika jmt),
 - mitte tugineda ainult CV-põhisele glmnet-LASSOle, kui eesmärk on põhjuslik mõju.
 
@@ -536,7 +513,7 @@ Jääkide meetod ja topeltvalik on erijuhud üldisemast **double machine learnin
 2.  Arvuta jäägid $\tilde{Y}_i = Y_i - \hat{m}_Y(X_i)$ ja $\tilde{D}_i = D_i - \hat{m}_D(X_i)$
 3.  Hinda $\alpha$ regressioonimudeliga $\tilde{Y}_i = \alpha \tilde{D}_i + \eta_i$
 
-Cross-fitting’u korral:
+*Cross-fitting*’u korral:
 
 - jagatakse andmed mitmeks osaks,
 - ühte osa kasutatakse prognoosimismudelite hindamiseks,
@@ -545,7 +522,9 @@ Cross-fitting’u korral:
 
 See vähendab nihet, mis tekib, kui sama paindlik mudel kasutatakse korraga nii seose kui mõju hindamiseks.
 
-LASSO sobitub DML-raamistikku kui üks võimalik „nuisance“-mudelite (st $\hat{m}_Y$, $\hat{m}_D$) hindamise meetod, mis on kiirem ja paremini mõistetav kui keerukamad musta kasti masinõppemudelid, kuid samas võimaldab hinnata mudeleid, kus on palju selgitavaid potentsiaalseid tunnuseid.
+(Sama moodi tegime põhjusliku puu - *causal forest* korral, pannes seadeks `honesty = TRUE`)
+
+LASSO sobitub DML-raamistikku kui üks võimalik „nuisance“-mudelite (st $\hat{m}_Y$, $\hat{m}_D$) hindamise meetod, mis on kiirem ja paremini mõistetav kui keerukamad musta kasti masinõppemudelid nagu juhumets, kuid samas võimaldab hinnata mudeleid, kus on palju selgitavaid potentsiaalseid tunnuseid.
 
 ### Praktilised soovitused LASSO kasutamiseks mõju hindamisel
 
@@ -559,16 +538,15 @@ Kokkuvõtlikud juhised:
 
 - Kui eesmärk on põhjuslik mõju:
 
-  - ära toetu ainult CV-LASSOle,
   - kasuta teooriapõhist LASSOt (nt `hdm::rlasso`),
   - kasuta kas:
     - jääkide meetodit *(partialling out*),
     - topeltvalikut (*double selection*),
-    - või nende IV-varianti (`rlassoIV`).
+    - või jääkide meetodit instrumentmuutuja jaoks (`rlassoIV`).
 
 - Jääkide meetod:
 
-  - efektiivsem, kui prognoosimismudelid $\hat{m}_Y$ ja $\hat{m}_D$ on täpsed;
+  - efektiivsem (täpsem), kui prognoosimismudelid $\hat{m}_Y$ ja $\hat{m}_D$ on täpsed;
   - sobib hästi, kui tõesti usud, et LASSO leiab õiged seosed.
 
 - Topeltvalik:
@@ -579,189 +557,242 @@ Kokkuvõtlikud juhised:
 
 - IV-kontextis:
 
-  - kasuta LASSOt kontrollmuutujate ja instrumentmuutujate valikuks,
-  - kui instrumente on vähe, siis jäta peamised instrumendid karistamata (vali kõik),
-  - kontrolli instrumentide tugevust ja tõlgenda tulemusi teoreetilise raamistikuga kooskõlas.
-
-## Kokkuvõte
-
-Jääkliikmete meetod, topeltvalik ja LASSOga instrumentmuutuja meetod seovad masinõppe ja klassikalise ökonomeetria, et võimaldada usaldusväärset mõju hindamist kõrgedimensioonilistes seadetes. LASSO mängib seejuures kaht rolli:
-
-- prognoosijana, mis aitab modelleerida keerulisi seoseid (Y) ja (D) ning instrumentide ja kontrollide vahel;
-- tunnuste valijana, mis vähendab mudeli mõõtmeid ja aitab vältida üle-sobitamist.
-
-Korrektse regulariseerimisparameetri valiku (teooriapõhine (\lambda)) ning sobiva järeldusmetoodika (partialling out, double selection, IV) korral saame LASSO abil hinnata poliitikate ja sekkumiste põhjuslikke mõjusid ka olukorras, kus traditsioonilised ökonomeetrilised meetodid jäävad suurte tunnuste hulga ja multikollineaarsuse tõttu hätta.
-
+  - kasuta LASSOt kontrollmuutujate (ja harvem instrumentmuutujate) valikuks,
+  - kui instrumente on vähe (üks või kaks), siis jäta instrumendid karistamata (vali kõik),
+  - kontrolli instrumentide tugevust (F-test).
 
 ## Näide
 
 ### Vajalikud paketid
 
 ```{r}
-# load packages
-
-require(dplyr)      # used for data manipulation and joining
-require(glmnet) #glmnet, LASSO 
-require(hdm)    # LASSO
+#| message: false
+#| warning: false
+require(dplyr)      # andmete töötlemiseks
+require(glmnet) #LASSO, elastic net prognoosimiseks 
+require(hdm)    # LASSO mõju hindamiseks
 
 ```
 
-### Lihtne näide LASSOga prognoosimisel
+### LASSOga prognoosimine
 
 Analüüsime tööpoliitika meetme mõju inimese palgale.
 
 ```{r}
-load(url("http://kodu.ut.ee/~avork/files/oppetoo/micro/atp.RData"))
-
-#vali siit väljundiks mida tahad, praegu töötamine 12 kuud peale tööturukoolitust
-atp$y= atp$employed12
-
-#Nimetame meetmes osalemise ümber d-ks, lühem
-atp$d= atp$training
-
-atp2 <- atp %>% select(-training, -starts_with("wage"), -starts_with("employed")) #Kõik, mis algavad wage või employed, jätame välja
-#Muudame ka järjestust
-
-atp2 <- atp2 %>% select(y, d, everything())
+load(url("http://kodu.ut.ee/~avork/files/oppetoo/pohjustagajarg/atp.RData"))
 
 ```
 
 Teeme andmemaatriksid
 
 ```{r}
+#sõltuvad tunnused
+employed <- atp$employed24
+wage <- atp$wage24
 
-#väljundtunnus
-y <- atp2$y
+#Meetme muutuja
+training <- atp$training
 
 #selgitavad tunnused
-# - 1 - pole vabaliiget
-xw <- model.matrix(~ d + year + age + gender + collar + immigrant + rural + region + educ + lastemp + benefit -1, data = atp2)
+# workload jääb ka välja, see instrument
+xw <- model.matrix(~ training + year + age + gender + collar + immigrant + rural + region + educ + lastemp + benefit, data = atp)
+#viskame vabaliikme välja, selle paneb mudel is
+xw <- xw[, colnames(xw) != "(Intercept)", drop = FALSE]
 
-dim(xw)
-#18 selgitavat muutujat
+#Instrument
+workload <- atp$workload
 
 ```
 
 glmnet() funktsioon sobitab LASSO regressioonimudeli, kui määrata alpha = 1.
 
-Tee k-kordne ristvalideerimine, et leida optimaalne lambda väärtus. Olgu k = 5
+LASSO eri lambda väärtuste korral
 
 ```{r}
-cv_model <- cv.glmnet(xw, y, alpha = 1, nfolds = 5)
+lassomodel <- glmnet(xw, wage, alpha = 1)
+lassomodel
+
+```
+
+Kus - Df - nullist erinevate parameetrite arv (lisaks vabaliikmele) - %Dev - mitu protsenti mudel kirjeldab ära sõltuvas muutujas - valimisisene $R^2$ - Lambda - karistusteguri väärtus
+
+Näiteks, vaatame, mis tunnuseid jäid sisse, kui lambda on 8 p
+
+```{r}
+# Kõik kordajad
+coef(lassomodel, s = lassomodel$lambda[8])
+```
+
+```{r}
+#| eval: false
+#| include: false
+# Kui soovid ainult nullist erinevaid kordajaid näha kirjuta
+b <- as.matrix(coef(lassomodel, s = lassomodel$lambda[8]))
+b[b[, 1] != 0, , drop = FALSE]
+
+```
+
+See ei ole aga hea lambda prognoosimaks väljapoole. Teeme k-kordne ristvalideerimine, et leida optimaalne lambda väärtus. Olgu k = 5
+
+```{r}
+#Kui y on pidev, siis kasuta mse (mean square error), et hinnata täpsust 
+set.seed(1632)
+cv_model <- cv.glmnet(xw, wage, alpha = 1, type.measure = "mse", nfolds = 5)
 cv_model
 
-#min - näitab minimaalse MSE väärtusega
+#min -  näitab lambdat, kus MSE on miniminaalne  - kõik 18 muutujat jäävad sisse
+#1se -  näitab lambdat, kus MSE ei erine rohkem minimaalsest kui 1 standardviga,  11 muutujat jäävad sisse
 
 ```
-
-Leiame optimaalne lambda väärtus, mis minimeerib testandmete ruutkeskmise vea (MSE).
 
 ```{r}
-best_lambda <- cv_model$lambda.min
-best_lambda
+#| eval: false
+#| include: false
+#Kui y on 1-0, siis võiks täpsuse mõõt olla "class" - klassifikatsiooniviga, või deviance (muutus tõepärafunktsioonis)
+cv_modelbin <- cv.glmnet(xw, employed, alpha = 1, type.measure = "class", family = "binomial", nfolds = 5)
+cv_modelbin
 ```
 
-Teeme joonise lambda väärtuse ja testandmestiku MSE vahel
+Teeme joonise lambda väärtuse ja testandmestiku MSE vahel. Pane tähele horisontaaltelge, mis on vastupidine - paremal asuvad väikesed lambda väärtused, mis jätavad rohkem tunnuseid mudelisse.
 
 ```{r}
 plot(cv_model) 
 ```
 
-Parim mudel
+Leiame lambda väärtuse, mis annab MSE, mis ei ole minimaalsest kaugemal, kui 1 standardviga - "1se"
 
 ```{r}
-best_model <- glmnet(xw, y, alpha = 1, lambda = best_lambda)
-```
-
-Ja kordajad
-
-```{r}
-round(coef(best_model),5)
+cv_model$lambda.1se
 
 ```
 
-Üllatuslikult jäid kõik alles - post-LASSO.  Et ei peaks käsitsi trükkima, võtame nimed automaatselt ja paneme võrrandisse.
+## Optimaalne mudel ristvalideerimisega
 
 ```{r}
-selected_vars <- row.names(coef(best_model))[which(coef(best_model) != 0)][-1]
-formula_str <- paste("y ~", paste(selected_vars, collapse = " + "))
+# Kordajad valitud lambda korral
+round(coef(cv_model, s = "lambda.1se"), 5)
+```
+
+## post-LASSO
+
+LASSO kordajad on teoreetiliselt nihkega nulli suunas. Teeme Post-LASSO.
+
+Teeme käsitsi OLS ainult kordajatega, mis jäid alles. Et ei peaks käsitsi trükkima võtame nimed automaatselt.
+
+```{r}
+# LASSO kordajad valitud lambda korral
+lasso_coef <- as.matrix(coef(cv_model, s = "lambda.1se"))[, 1]
+# Valime nullist erineva kordajaga tunnused
+selected_vars <- names(lasso_coef)[lasso_coef != 0]
+# Eemaldame taas vabaliikme nime järgi, selle paneb pärast OLS ise
+selected_vars <- setdiff(selected_vars, "(Intercept)")
+#allesjäänud muutujad
+selected_vars
 ```
 
 Valem Post-LASSO jaoks
 
 ```{r}
+#Võime teha valemi
+formula_str <- paste("wage ~", paste(selected_vars, collapse = " + "))
 formula_str
-```
 
-LASSO kordajad on teoreetiliselt nihkega nulli suunas. Teeme Post-LASSO.
+```
 
 Jätame alles vaid vajalikud tunnused
 
 ```{r}
-atp3 <- data.frame(y, xw)
+atp3 <- data.frame(wage, employed, xw)
   
 ```
 
 Post-LASSO mudel- see on OLS mudel kasutades vaid neid tunnuseid, mida LASSO eelnevalt välja valis.
 
 ```{r}
-olsmodel <- lm(as.formula(formula_str), data = atp3)
-summary(olsmodel)
+postlassools <- lm(as.formula(formula_str), data = atp3)
+summary(postlassools)
 
 ```
 
-### Näited kasutades paketti hdm
+Näeme, et tööturukoolituses osalemine suurendab töötasu 24 kuud peale töötust 116 eurot.
 
-`rlasso` teeb nii Lasso kui post-Lasso. Lubab nii homoskedastiiseid kui heteroskedastiivseid vigu (*default homoscedastic = FALSE*)
+LASSO ja post-LASSO hinnangute võrdlemisest on ka kohe näha, kuidas LASSO kordajad on nulli suunas nihkega.
 
 ```{r}
-require(hdm)
-
-#tavaline lasso
-cv_model <- cv.glmnet(xw, y, alpha = 1, nfolds = 10)
-best_lambda <- cv_model$lambda.min
-best_lambda
-plot(cv_model) 
-best_model <- glmnet(xw, y, alpha = 1, lambda = best_lambda)
-coef(best_model)
+cbind("LASSO"=lasso_coef[lasso_coef != 0], "Post-LASSO" = coef(postlassools))
 
 ```
 
-Käsk `rlasso`
+Ülesanne: leidke sarnaselt tööturukoolituse mõju töötamise tõenäosusele 24 kuud peale töötust.
+
+## Näide paketiga hdm
+
+`rlasso` teeb nii LASSO kui post-LASSO. Lubab nii homoskedastiiseid kui heteroskedastiivseid vigu (*default homoscedastic = FALSE*). Lambda valik ei kasuta ristvalideerimist, vaid andmepõhist lähenemist. (Kel huvi, vaadake lähemalt paketi manuaali ja kaasnevat artiklit.)
+
+Hindame mudeli alguses kõik koos, ilma eristamata tunnuse D rolli.
 
 ```{r}
-lasso.reg = rlasso(y ~ xw, post = FALSE) # use lasso, not-Post-lasso
-sum.lasso <- summary(lasso.reg, all = FALSE)
+#Tavaline LASSO
+lasso.reg = rlasso(wage ~ xw, post = FALSE)
+#Alles jäänud kordajad
+summary(lasso.reg, all = FALSE)
 
 ```
 
-### Meetme mõju hindamine LASSOga
+Post-LASSO
+
+```{r}
+postlasso.reg = rlasso(wage ~ xw, post = TRUE) # kasutame post-LASSOt
+summary(postlasso.reg, all = FALSE)
+
+```
+
+Kui kasutatakse post-LASSOt, siis programm on konservatiivsem, st jätab vähem selgitavaid muutujaid sisse, sest saab aru, et eesmärk on põhjuslik tõlgendamine.
+
+```{r}
+cbind(coef(lasso.reg), coef(postlasso.reg))
+
+```
+
+Võite võrrelda lambdasid. Need on igale muutujale erinevad ning suuremad post-LASSO lähenemise korral.
+
+```{r}
+data.frame("lasso" = lasso.reg$lambda[,1], 
+                   "postlasso" = postlasso.reg$lambda)
+
+```
+
+## Meetme mõju hindamine
+
+Nüüd aga nõuame, et meetme mõju hindamist.
 
 OLS-ga ette võrdluseks
 
 ```{r}
-fmla = as.formula(paste("y ~ ", paste(colnames(xw), collapse = "+")))
+#Teeme andmestiku, kus kõik muutujad sees
+atp3 <- data.frame(
+  wage = wage, xw)
+
+fmla = as.formula(paste("wage ~ ", paste(colnames(xw), collapse = "+")))
 fmla
 
-#OLS
+#OLS kõik koos
 full.fit = lm(fmla, data = atp3)
-#Koolituse mõju on ca 4 protsendipunkti
+#Koolituse mõju brutopalgale  on 115 eurot
 summary(full.fit)
-
 #Eraldi soovi korral
-summary(full.fit)$coef["d", 1:2]
+summary(full.fit)$coef["training", 1:2]
 
 ```
 
-Koolituse mõju on 4.3 protsendipunkti hõivele 12 kuud peale koolitust.
+Koolituses osalemine tõstab hilisemat palka 115 eurot
 
-## Partialling out method - jääkliikmete meetod
+## Jääkliikmete meetod OLSiga
 
-Tehniline eeltöö. Leiame selgitavate muutujate nimed ilma training muutujata
+Teeme alguses käsitsi OLS-ga, et saaksite aru ideest. Leiame selgitavate muutujate nimed ilma training muutujata
 
 ```{r}
-x <- model.matrix(~ year + age + gender + collar + immigrant + rural + region + educ + lastemp + benefit - 1, data = atp2)
-head(x)
+x <- xw[, colnames(xw) != "training", drop = FALSE]
 xnames <- colnames(x)
 
 ```
@@ -770,259 +801,181 @@ Teeme valemid, et ei peaks käsitsi trükkima
 
 ```{r}
 #Y võrrand
-fmla.y = as.formula(paste("y ~ ", paste(xnames, collapse = "+")))
+fmla.y = as.formula(paste("wage ~ ", paste(xnames, collapse = "+")))
 
 #D võrrand
-fmla.d = as.formula(paste("d ~ ", paste(xnames, collapse = "+")))
-```
+fmla.d = as.formula(paste("training ~ ", paste(xnames, collapse = "+")))
 
-### Ja nüüd esimesed sammud OLSga.
+```
 
 Leiame jääkliikmed
 
 ```{r}
-#väljund
+#tulemusmuutujaga
 mudelyjax = lm(fmla.y, data = atp3)
-summary(mudelyjax)
-
+#Soovi korral vaata mudelit
+#summary(mudelyjax)
+#Jääkliikmed
 rY = mudelyjax$res
 
-#Sama meetmes osalemisega
-#Teeme otse
+#Sama meetmes osalemisega, ühe käsuga
 rD = lm(fmla.d, data = atp3)$res
-
-#Ja nüüd seos jääkliimete vahel
-partial.fit.ls = lm(rY ~ rD)
-summary(partial.fit.ls)$coef["rD", 1:2]
-
-#Täpselt sama, mis oli (!)
-summary(full.fit)$coef["d", 1:2]
 
 ```
 
-### Aga nüüd teeme selle LASSOga
-
-Post-LASSO
+Ja nüüd seos jääkliimete vahel
 
 ```{r}
-# partial fit via post-lasso
-rY = rlasso(fmla.y, data = atp3)$res
-rD = rlasso(fmla.d, data = atp3)$res
+#Ja nüüd seos jääkliimete vahel
+partial.fit.ls = lm(rY ~ rD)
+summary(partial.fit.ls)
+
+#kompaktselt
+summary(partial.fit.ls)$coef["rD", 1:2]
+#Täpselt sama, mis oli OLS kõik koos (!)
+
+```
+
+## Mõju hindamine LASSOga - jääkide meetod
+
+Leiame esmalt post-LASSOga jääkliikmed.
+
+```{r}
+#Y seos X-ga ning seejärel post-LASSO ja siis võtame jääkliikmed
+rY = rlasso(fmla.y, post = TRUE, data = atp3)$res
+#Sama D-ga
+rD = rlasso(fmla.d, post = TRUE, data = atp3)$res
+```
+
+Ja nüüd leiame seose jääkliikmete vahel OLSIga
+
+```{r}
 partial.fit.postlasso = lm(rY ~ rD)
 summary(partial.fit.postlasso)$coef["rD", 1:2]
 
 ```
 
-Mõju hinnang sarnane
+Näeme, et koolituses osalemine tõstab hilisemat palka 124 euort.
 
-### Funktsioon `rlassoEffect` teeb selle kõik ise!
+Funktsioon `rlassoEffect` teeb täpselt samad eelnevad sammud korraga.
 
 ```{r}
-#We have Xs, Y, D as parameters
-Eff = rlassoEffects(xw, y, index = c(1), method = "partialling out")  #indeks 1 ütleb, et meede on esimeses veerus
-summary(Eff)$coef[, 1:2]
+Effpartialwage = rlassoEffects(xw, wage, index = c(1), method = "partialling out")  #indeks 1 ütleb, et meede on esimeses veerus
+summary(Effpartialwage)$coef[, 1:2]
 
 ```
 
-### Topelt selektsiooni meetod (double selection method)
+**Leidke ise mõju töötamise tõenäosusele.**
 
-(1) Vali Lasso abil kontrollmuutujad $X_{ij}$, mis ennustavad $Y_i$.
-(2) Vali Lasso abil kontrollmuutujad $X_{ij}, mis ennustavad $D_i$.
-(3) Teosta vähimruutude meetod (OLS) mudelile, kus $Y_i$ sõltub $D_i$st ja kontrollmuutujate ühisosast (!), mis valiti sammudes 1 ja 2.
+
+## Mõju hindamine LASSOga - topeltvaliku meetod
+
+(1) Vali Lasso abil kontrollmuutujad $X_{i}$, mis ennustavad väljundtunnust $Y_i$.
+(2) Vali Lasso abil kontrollmuutujad $X_{i}$, mis ennustavad meedet $D_i$.
+(3) Teosta vähimruutude meetod (OLS), kus y_i regresseeritakse d_i ja kontrollmuutujate ühendosa suhtes, mis valiti sammudes 1 ja 2.
+
+Teeme esmalt käsitsi.
+
+Tunnused, mis jäävad esimesse seosesse.
 
 ```{r}
-Eff = rlassoEffects(xw, y, index = c(1), method = "double selection") 
-summary(Eff)$coef[, 1:2]
+#hindame y seoses xidega
+fit_y <- rlasso(x, wage, post = TRUE)
+#mis kordajad jäid oluliseks. Jätame välja vabaliikme [-1], mis on esimene
+S1 <- which(coef(fit_y)[-1] != 0)
+S1
+```
+
+Tunnused, mis jäävad teise seosesse.
+
+```{r}
+#hindame meetmes osalemise seose D-ga
+fit_d <- rlasso(x, training, post = TRUE)
+S2 <- which(coef(fit_d)[-1] != 0)
+S2
 
 ```
 
-Sarnane efekti suurus. Tööturukoolitus tõstab töötamise tõenäosust ca 4.6 protsendipunkti.
+Leiame ühisosa, need on veeruindeksid X-st
+
+```{r}
+S <- sort(unique(c(S1, S2)))
+S
+```
+
+Jätame need X-i veerud alles.
+
+```{r}
+x_sel <- x[, S, drop = FALSE]
+(x_selnames <- colnames(x_sel))
+
+```
+
+Hindame nüüd OLSiga vaid nende muutujatega
+
+```{r}
+ols_formula <- paste("wage ~ training +", paste(x_selnames, collapse = " + "))
+ols_formula
+ols_fit_dd <- lm(ols_formula, data = atp3)
+summary(ols_fit_dd)
+```
+
+```{r}
+#Ja tulemus
+summary(ols_fit_dd)$coef["training", 1:2]
+
+```
+
+Ühe käsuga teeb \`rlassoEffects' kui määrata valikuks "double selection".
+
+```{r}
+Effdoublewage = rlassoEffects(xw, wage, index = c(1), method = "double selection") 
+summary(Effdoublewage)$coef[, 1:2]
+
+```
+
+Sarnased efektid: koolitus tõstab hilisemat palka 124.46 eurot. Pangem tähele, et käsitsi tehes on standardvead pisut teistsugused kui ühe käsuga tehes.
+
+**Leidke ise mõju töötamise tõenäosusele.**
 
 
-## Lisa Ortogonaalne momenttingimus
+```{r}
+#| eval: false
+#| include: false
+Effdoubleemployed = rlassoEffects(xw, employed, index = c(1), method = "double selection")
+summary(Effdoubleemployed)
 
-Double Machine Learning (DML) ehk kahekordne masinõpe võimaldab ühendada põhjusliku mõju hindamise paindlike masinõppemeetoditega. Selle keskne idee on kasutada **ortogonaalseid momenttingimusi** (*Neyman orthogonal scores*), mis vähendavad masinõppega hinnatud abifunktsioonide vigade mõju meid huvitava põhjusliku parameetri hinnangule.
+```
 
-DML tugineb kahele olulisele põhimõttele:
+### Instrument-muutuja meetod
 
-1.  **Ortogonaalsus** – põhjusliku parameetri hinnang on esimest järku vähetundlik abifunktsioonide väikeste hindamisvigade suhtes.
-2.  **Rist-sobitamine (*cross-fitting*)** – masinõppemudeli treenimiseks ja selle mudeli põhjal põhjusliku mõju hindamiseks kasutatakse erinevaid valimiosi.
+Kasutame instrumendina tunnust `workload`, mis iseloomustab Töötukassa konsultandi tööintensiivsust. Mida suurem see on, seda rohkem on ühe konsultandi kohta töötuid ja seda raskem võiks olla inimesel jõuda tööturukoolituseni.
 
-Vaatame neid põhimõtteid instrumentmuutuja meetodi näitel.
+Kasutame jääkide meetodit. Ühe käsuga teeb selle ära järgmine käsk:
 
-### Instrumentmuutuja momenttingimus
+```{r}
+ivlasso = rlassoIV(wage ~ training + year + age + gender + collar + 
+                     immigrant + rural + region+ educ + lastemp + benefit | 
+                     workload +  year + age + gender + collar + 
+                     immigrant + rural + region+ educ + lastemp + benefit, data = atp, select.X = TRUE, select.Z = FALSE)
 
-Oletame, et meid huvitab muutuja $D_i$ põhjuslik mõju tulemusele $Y_i$:
+summary(ivlasso)
+```
 
-$$
-Y_i = \beta_0 + \beta_1 D_i + u_i,
-$$
+Näeme, et sellisel juhul palgal ei ole mõju koolitusele. Õppe eesmärgil teeme ka käsitsi jääkide meetodi.
 
-kus $D_i$ on endogeenne ning meil on olemas instrumentmuutuja $Z_i$.
+```{r}
+library(ivreg)
+#Leiame jääkliikmed
+rY = rlasso(wage ~ year + age + gender + collar + immigrant + rural + region+ educ + lastemp + benefit, data = atp)$res
+rD = rlasso(training ~ year + age + gender + collar + immigrant + rural + region+ educ + lastemp + benefit, data = atp)$res
+rZ = rlasso(workload ~ year + age + gender + collar + immigrant + rural + region+ educ + lastemp + benefit, data = atp)$res
 
-Kui instrument on eksogeenne, siis
+#Ja nüüd instrument-muutuja meetod
+tempivregmanually <- ivreg(rY ~ rD | rZ)
+summary(tempivregmanually)
+summary(tempivregmanually)$coef["rD", 1:4]
 
-$$
-E[Z_i u_i]=0,
-$$
+```
 
-eeldusel, et $Z_i$ on erinevus tema keskväärtuse suhtes või vabaliikme on mõju juba eemaldatud.
-
-Asendades vealiikme $u_i$ mudeli jäägiga, saame momenttingimuse:
-
-$$
-E[Z_i(Y_i-\beta_0-\beta_1D_i)]=0.
-$$
-
-Koos instrumendi relevantsuse tingimusega võimaldab see leida IV hinnangu.
-
-### Kui mudelis on palju selgitavaid tunnuseid
-
-Oletame nüüd, et tulemust mõjutavad lisaks endogeensele muutujale $D_i$ ka eksogeensed tunnused $X_i$:
-
-$$
-Y_i = \beta_1 D_i + g(X_i)+u_i,
-$$
-
-kus $g(X_i)$ kirjeldab kontrollmuutujate mõju tulemusele.
-
-Samuti võivad $D_i$ ja instrument $Z_i$ sõltuda tunnustest $X_i$.
-
-Traditsioonilises lineaarses IV mudelis eemaldatakse kontrollmuutujate mõju lineaarse regressiooniga. DML võimaldab kasutada selleks paindlikumaid mudeleid, näiteks LASSO-t, juhumetsa või närvivõrke.
-
-Defineerime kolm tinglikku keskväärtust:
-
-$$
-\begin{aligned}
-\ell(X_i) &= E[Y_i\mid X_i],\\
-m(X_i) &= E[D_i\mid X_i],\\
-r(X_i) &= E[Z_i\mid X_i].
-\end{aligned}
-$$
-
-Hindame need funktsioonid masinõppega ning moodustame jäägid:
-
-$$
-\begin{aligned}
-\widetilde Y_i &= Y_i-\hat\ell(X_i),\\
-\widetilde D_i &= D_i-\hat m(X_i),\\
-\widetilde Z_i &= Z_i-\hat r(X_i).
-\end{aligned}
-$$
-
-Need jäägid kirjeldavad muutujate varieeruvust, mida kontrollmuutujad $X_i$ ei selgita.
-
-### Ortogonaalne IV momenttingimus
-
-DML-IV meetodis kasutatakse momenttingimust:
-
-$$
-\boxed{
-E\left[
-\widetilde Z_i
-(\widetilde Y_i-\beta_1\widetilde D_i)
-\right]=0.
-}
-$$
-
-See annab meile põhjusliku parameetri hinnangu:
-
-$$
-\boxed{
-\hat\beta_{1,DML-IV}
-=
-\frac{
-\sum_{i=1}^{n}\widetilde Z_i\widetilde Y_i
-}{
-\sum_{i=1}^{n}\widetilde Z_i\widetilde D_i
-}.
-}
-$$
-
-See sarnaneb tavalise IV hinnanguga, kuid siin on muutujatest $Y$, $D$ ja $Z$ eemaldatud kontrollmuutujate $X$ mõju masinõppe abil.
-
-**Miks nimetatakse momenttingimust ortogonaalseks?**
-
-Defineerime momentfunktsiooni vaatluse $i$ jaoks:
-
-$$
-\psi(W_i;\beta,\eta)
-=
-(Z_i-r(X_i))
-\left[
-Y_i-\ell(X_i)-\beta(D_i-m(X_i))
-\right],
-$$
-
-kus
-
-- $W_i=(Y_i,D_i,Z_i,X_i)$ tähistab vaatluse andmeid;
-- $\beta$ on meid huvitav põhjuslik parameeter;
-- $\eta=(\ell,m,r)$ on abifunktsioonide (*nuisance functions*) komplekt.
-
-Neymani ortogonaalsus tähendab, et momentfunktsiooni oodatava väärtuse tuletis abifunktsioonide väikese muutuse suhtes on tegelike parameetrite juures null:
-
-$$
-\boxed{
-\left.
-\frac{\partial}{\partial t}
-E[\psi(W_i;\beta_0,\eta_0+t h)]
-\right|_{t=0}
-=0.
-}
-$$
-
-Siin $\beta_0$ tähistab tegelikku põhjuslikku parameetrit, $\eta_0$ tegelikke abifunktsioone ning $h$ võimalikku väikest viga nende funktsioonide hindamisel.
-
-**Intuitsioon.** Kui masinõppemudel teeb väikese vea näiteks seoste $E[Y\mid X]$ või $E[D\mid X]$ hindamisel, siis ei muuda see momenttingimuse oodatavat väärtust.
-
-<!-- TODO:! Vea mõju ilmneb alles kõrgemat järku liikmetes. Kui abifunktsioonide hindamisvead on suurusjärgus $\varepsilon$, võivad nende koosmõjust tekkivad vealiikmed olla suurusjärgus $\varepsilon^2$. -->
-
-See võimaldab kasutada põhjusliku parameetri hindamiseks masinõppemudeleid, mille abifunktsioonide hinnangud ei pruugi olla sama täpsed kui klassikalistes parameetrilistes mudelites.
-
-<!-- TODO!: Ortogonaalsus ei tähenda siiski, et ükskõik kui ebatäpne masinõppemudel annaks korrektse põhjusliku mõju hinnangu. Vajalikud on sobivad eeldused abifunktsioonide hinnangute koonduvuse kohta. -->
-
-### Rist-sobitamine (cross-fitting)
-
-Ortogonaalsusest üksi ei piisa. Masinõppemudelid võivad mudeleid üle sobitada (*overfitting*), eriti kui sama vaatlust kasutatakse nii mudeli treenimiseks kui ka põhjusliku parameetri hindamiseks. 
-
-DML kasutab selle probleemi vähendamiseks rist-sobitamist (*cross-fitting*). Näiteks viieosalise rist-sobitamise korral:
-
-1.  Jagame valimi juhuslikult viieks osaks.
-2.  Hindame masinõppemudelid neljal osal.
-3.  Kasutame hinnatud mudeleid viienda osa vaatluste tinglike keskväärtuste ennustamiseks.
-4.  Arvutame viienda osa vaatlustele jäägid $\widetilde Y$, $\widetilde D$ ja $\widetilde Z$.
-5.  Kordame protsessi kõigi viie osa jaoks.
-6.  Kasutame kõigi vaatluste rist-sobitatud jääke IV hinnangu arvutamiseks.
-
-Seega saadakse iga vaatluse jäägid mudeliga, mille treenimisel seda vaatlust ei kasutatud.
-
-Rist-sobitamine aitab vähendada ülesobitamisest tingitud nihet ja nõrgendada masinõppemudelite keerukusele seatavaid tingimusi.
-
-### Tavalise IV ja DML-IV võrdlus
-
-| Omadus | Tavaline lineaarne IV | DML-IV |
-|------------------------|------------------------|------------------------|
-| Kontrollmuutujate mõju eemaldamine | Lineaarne regressioon | Paindlik masinõpe |
-| Abifunktsioonide hindamine | OLS | LASSO, juhumets jm |
-| Momenttingimus | Ortogonaalne pärast korrektset jääkliikme leidmist | Ortogonaalne |
-| Mittelineaarsed seosed | Tuleb eraldi määratleda | Saab paindlikult hinnata |
-| Cross-fitting | Tavaliselt ei ole vajalik | Tavapärane osa meetodist |
-| Instrumendi eeldused | Relevantsus ja eksogeensus | Samad sisulised eeldused |
-
-DML ei muuda instrumentmuutuja meetodi põhjuslikke eeldusi. Endiselt on vajalik, et instrument oleks asjakohane ja eksogeenne.
-
-DML-i eelis seisneb selles, et kontrollmuutujate mõju saab hinnata paindlikult, säilitades sobivatel tingimustel põhjusliku parameetri statistiliseks järeldamiseks vajalikud asümptootilised omadused.
-
-::: {.callout-tip title="Peamine järeldus"}
-**Double Machine Learning ühendab masinõppe ja ökonomeetrilise põhjusliku analüüsi.**
-
-- Masinõpe hindab kontrollmuutujate (X) keerukad seosed uuritava tulemuse (Y) , poliitikameetme (D) ja instrumendi (Z) vahel.
-- Ortogonaalne momenttingimus vähendab nende hinnangute väikeste vigade mõju põhjusliku parameetri hinnangule.
-- Cross-fitting aitab vältida sama vaatluse kasutamisest treenimisel ja hindamisel tekkivat ülesobitamise mõju.
-
-Sobivate eelduste korral võimaldab see saada asümptootiliselt normaalseid põhjusliku mõju hinnanguid ka keerukate masinõppemudelite kasutamisel.
-:::
-
-Chernozhukov, V., Chetverikov, D., Demirer, M., Duflo, E., Hansen, C., Newey, W., & Robins, J. (2018). Double/debiased machine learning for treatment and structural parameters. *The Econometrics Journal*, 21(1), C1–C68. https://doi.org/10.1111/ectj.12097
-
+**Leidke ise mõju töötamise tõenäosusele.**

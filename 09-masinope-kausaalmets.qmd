@@ -1,7 +1,5 @@
 # Masinõppemeetodid mõju hindamisel: puust kausaalmetsani
 
-*TODO: Tähistused ühtlustamata varasemate peatükkidega* *Kontrollimata*
-
 Selles peatükis vaatame, kuidas saab masinõppemeetodeid kasutada põhjusliku mõju hindamisel. Keskendume kolmele omavahel seotud meetodile:
 
 - **otsustuspuu** (*decision tree*),
@@ -284,7 +282,7 @@ Kasutame tööturukoolituse andmeid. Tulemus on siin see, kas inimene töötab 2
 
 paketid <- c(
   "rpart", "rpart.plot", "grf",
-  "dplyr", "ggplot2", "tidyr", "plotROC"
+  "dplyr", "ggplot2", "tidyr", "plotROC", "DiagrammeR"
 )
 
 puudu <- paketid[!paketid %in% rownames(installed.packages())]
@@ -297,6 +295,7 @@ library(dplyr)
 library(ggplot2)
 library(tidyr)
 library(plotROC)
+library(DiagrammeR)
 ```
 
 ### Andmed
@@ -311,7 +310,7 @@ atp$y <- atp$employed24
 
 atp2 <- atp |>
   select(-starts_with("wage"), -starts_with("employed")) |>
-  select(y, training, everything())
+  select(y, training, everything(), -workload)
 ```
 
 Andmestikus on näiteks järgmised tunnused.
@@ -330,6 +329,9 @@ Andmestikus on näiteks järgmised tunnused.
 | `immigrant` | immigranditaust                       |
 | `lastemp`   | viimase töösuhte kestus               |
 | `collar`    | valge- või sinikrae                   |
+| `workload`  | Töötukassa konsultandi töökoormus     |
+
+Pangem tähele, et tunnus `workload` on sobiv instrument ja see ei peaks mõjutama otseselt inimese hilisemat töötamise tõenäosust, küll mõjutab tööturukoolituses osalemist. Seetõttu jätame selle praegu analüüsist välja.
 
 ### Treening- ja testvalim
 
@@ -697,7 +699,7 @@ $$
 
 See on sama põhimõte, mida kasutasime regressioonimudeli korral. Ainult nüüd asendame lineaarse regressiooni paindlikuma juhumetsaga.
 
-Seda lähenemist nimetatakse masinõppes sageli **T-learner** lähenemiseks: üks mudel hinnatakse osalejatele ja teine mitteosalejatele.
+Seda lähenemist nimetatakse masinõppes sageli **T-learner** lähenemiseks: üks mudel hinnatakse osalejatele ja teine mitteosalejatele. Mudelid prognoosivad inimese tunnustele vastavaid potentsiaalsete tulemuste tinglikke keskmisi. Nende vahe on CATE hinnang; see ei anna teada konkreetse inimese mõlemat tegelikku potentsiaalset tulemust.
 
 ## R-i näide: kaks juhumetsa
 
@@ -1068,10 +1070,7 @@ c.forest <- causal_forest(
   X = X,
   Y = Y,
   W = W,
-  num.trees = 500,
-  sample.fraction = 0.5,
-  mtry = 3,
-  honesty = TRUE
+  num.trees = 500
 )
 
 c.forest
@@ -1110,7 +1109,7 @@ Lihtne prognooside keskmine on
 mean(tau_hat)
 ```
 
-2025. aasta praktikumi näites oli see ligikaudu 5 protsendipunkti.
+See on ligikaudu 5 protsendipunkti.
 
 ## ATE AIPW abil
 
@@ -1125,15 +1124,7 @@ ate_cf <- average_treatment_effect(
 
 ate_cf
 ```
-
-2025. aasta praktikumifailis saadi
-
-``` text
-estimate    std.err
-0.05644     0.01315
-```
-
-Seega oli AIPW-ga korrigeeritud ATE ligikaudu **5,6 protsendipunkti**.
+Seega oli AIPW-ga korrigeeritud ATE ligikaudu **5,8 protsendipunkti**.
 
 ### ATT ja ATU
 
@@ -1157,13 +1148,13 @@ average_treatment_effect(
 )
 ```
 
-2025. aasta praktikumi väljundis olid hinnangud ligikaudu:
+Seega 
 
 | Sihtrühm           | Mõjuhinnang |
 |--------------------|------------:|
-| ATE: kõik          |      0.0564 |
-| ATT: osalejad      |      0.0514 |
-| ATU: mitteosalejad |      0.0582 |
+| ATE: kõik          |      0.058 |
+| ATT: osalejad      |      0.041 |
+| ATU: mitteosalejad |      0.063 |
 
 Erinevus viitab sellele, et mõju võib rühmade vahel erineda, kuigi pelgalt nende kolme keskmise võrdlemine ei ole veel formaalne heterogeensuse test.
 
@@ -1223,16 +1214,52 @@ Väljundis on kaks olulist kordajat:
 - `mean.forest.prediction`: väärtus 1 ümbruses viitab hästi kalibreeritud keskmisele mõjule;
 - `differential.forest.prediction`: väärtus 1 ümbruses viitab hästi kalibreeritud mõju heterogeensusele.
 
-`differential.forest.prediction` statistiliselt positiivne väärtus annab ka üldise testi selle kohta, kas mets leidis prognoositavat heterogeensust.
+Vaatame usalduspiire, kas on ühe lähedal:
 
-2025. aasta praktikumi näites olid hinnangud ligikaudu
-
-``` text
-mean.forest.prediction          1.009
-differential.forest.prediction  1.160
+```{r}
+confint(test_calibration(c.forest))
 ```
 
-mis olid mõlemad ühe lähedal.
+`differential.forest.prediction` statistiliselt positiivne väärtus annab ka üldise testi selle kohta, kas mets leidis prognoositavat heterogeensust.
+
+Seega meil  `differential.forest.prediction` kordaja erineb statistiliselt oluliselt nullist — mets leidis prognoositavat heterogeensust; kordaja ei erine statistiliselt oluliselt ühest — andmed on kooskõlas väärtusega 1, kuigi see ei tõesta täiuslikku kalibreeritust.
+
+
+### Käsitsi ülaltoodud regressioonimudel õppimise eesmärgil
+
+```{r}
+# 1. OOB-mõjuprognoosid ja nende keskmine
+tau_hat <- as.numeric(predict(c.forest)$predictions)
+tau_keskmine <- mean(tau_hat)
+
+# 2. Tegelikud väärtused
+Y <- as.numeric(c.forest$Y.orig)
+W <- as.numeric(c.forest$W.orig)
+
+#ja metsa kasutatud prognoosid
+Y_hat <- as.numeric(c.forest$Y.hat)
+W_hat <- as.numeric(c.forest$W.hat)
+
+# 3. Jäägid tegelike väärtuste ja metsa prognooside vahel
+Y_jaak <- Y - Y_hat
+W_jaak <- W - W_hat
+
+# 4. Abiregressiooni kaks selgitavat tunnust
+x_keskmine <- W_jaak * tau_keskmine
+x_erinevus <- W_jaak * (tau_hat - tau_keskmine)
+
+# 5. Abiregressioon ilma vabaliikmeta
+kal_mudel <- lm(
+  Y_jaak ~ 0 + x_keskmine + x_erinevus
+)
+
+summary(kal_mudel)
+
+```
+
+
+
+
 
 # Millised tunnused kirjeldavad mõju heterogeensust?
 

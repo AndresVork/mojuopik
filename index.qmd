@@ -10,6 +10,10 @@ Käesolev lühikonspekt on mõeldud tutvustamaks mõju hindamise meetodeid (*cau
 
 Konspektis kasutatakse näiteid tarkvaraga R. Konspektis kasutatud näiteandmestikud on anonümiseeritud, avaandmed või simuleeritud andmed.
 
-Konspekt on jooksvalt täienev õppetöö käigus. Konspekti kirjutamisel on kasutatud ka erinevate keelemudelite abi, mistõttu kõik asjad ei ole veel korrektselt viidatud algallikatele ja võib esineda veel kontrollimata apse tekstis. Seega kasutamine väljaspool TÜ majandusteaduskonna õppetööd on omal vastutusel.
+Konspekt on jooksvalt täienev õppetöö käigus.
+
+Konspekti kirjutamisel on kasutatud ka erinevate keelemudelite abi, mistõttu kõik asjad ei ole veel korrektselt viidatud algallikatele ja võib esineda veel kontrollimata apse tekstis või ebaühtlusi tähistustes eri peatükkide vahel. Seega kasutamine väljaspool TÜ majandusteaduskonna õppetööd on hetkel omal vastutusel.
+
+<!-- Konspekti valmimisele on finantsiliselt kaasa aidanud Tartu Ülikooli majandusteaduskond ja Tartu Ülikooli Sotsiaalteaduskonna arengufond. Ettevõtlusvaldkonna meetmete mõju hindamise näidete sissetoomist on toetanud Ettevõtluse ja Innovatsiooni Sihtasutus. -->
 
 Märkused saata meilile andres.vork\@ut.ee
