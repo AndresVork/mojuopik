@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>5&nbsp; Juurdekasvude erinevus (DIF-DIF) – Põhjuslike seoste hindamine majanduses</title>
+<title>5&nbsp; Erinevuste erinevus (DIF-DIF) – Põhjuslike seoste hindamine majanduses</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -148,7 +148,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Lülita külgriba navigeerimist" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./04-difdif.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Juurdekasvude erinevus (DIF-DIF)</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./04-difdif.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Erinevuste erinevus (DIF-DIF)</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Lülita külgriba navigeerimist" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Otsi" onclick="window.quartoOpenSearch();">
@@ -209,7 +209,7 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./04-difdif.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Juurdekasvude erinevus (DIF-DIF)</span></span></a>
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Erinevuste erinevus (DIF-DIF)</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -365,7 +365,7 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Juurdekasvude erinevus (DIF-DIF)</span></h1>
+<h1 class="title"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Erinevuste erinevus (DIF-DIF)</span></h1>
 </div>
 
 
@@ -377,7 +377,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Muudetud</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">12/10/2026</p>
+      <p class="date-modified">10/12/2026</p>
     </div>
   </div>
     
@@ -390,7 +390,7 @@ window.Quarto = {
 
 <section id="mudeli-seade" class="level2" data-number="5.1">
 <h2 data-number="5.1" class="anchored" data-anchor-id="mudeli-seade"><span class="header-section-number">5.1</span> Mudeli seade</h2>
-<p>Juurdekasvude erinevuse meetod või erinevuste vahe meetod (<em>Differences-in-Differences</em>, DIF-DIF, DiD) on üks populaarsemaid kvaasi-eksperimentaalseid meetodeid põhjusliku mõju hindamiseks majanduses. See eemaldab ajas muutumatud erinevused osalus- ja võrldusgrupi vahel ja või ka ajas muutuvad tegurid, mis mõjutavad mõlemaid gruppe ühtemoodi.</p>
+<p>Erinevuste erinevuse meetod (või ka erinevuste vahe või juurdekasvude erinevuse meetod) (<em>Differences-in-Differences</em>, DIF-DIF, DiD) on üks populaarsemaid kvaasi-eksperimentaalseid meetodeid põhjusliku mõju hindamiseks majanduses. See eemaldab ajas muutumatud erinevused osalus- ja võrldusgrupi vahel ja või ka ajas muutuvad tegurid, mis mõjutavad mõlemaid gruppe ühtemoodi.</p>
 <section id="klassikaline-2x2-did-disain" class="level3">
 <h3 class="anchored" data-anchor-id="klassikaline-2x2-did-disain">Klassikaline 2x2 DiD disain</h3>
 <p>Kõige lihtsamal kujul on meil kaks rühma ja kaks ajahetke:</p>
@@ -898,8 +898,12 @@ Koolituses    0 2010 2011
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>temp <span class="ot">&lt;-</span> dfl <span class="sc">%&gt;%</span> <span class="fu">group_by</span>(koolituses, aasta) <span class="sc">%&gt;%</span> </span>
 <span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">palk =</span> <span class="fu">mean</span>(palk))</span></code></pre></div><button title="Kopeeri lõikelauale" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
-<pre><code>`summarise()` has grouped output by 'koolituses'. You can override using the
-`.groups` argument.</code></pre>
+<pre><code>`summarise()` has regrouped the output.
+ℹ Summaries were computed grouped by koolituses and aasta.
+ℹ Output is grouped by koolituses.
+ℹ Use `summarise(.groups = "drop_last")` to silence this message.
+ℹ Use `summarise(.by = c(koolituses, aasta))` for per-operation grouping
+  (`?dplyr::dplyr_by`) instead.</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>temp</span></code></pre></div><button title="Kopeeri lõikelauale" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -1217,7 +1221,7 @@ H_0: \beta_{aeg\_m3} = \beta_{aeg\_m2} = 0
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="fu">wald</span>(m_twfedyn, <span class="st">"aeg_m2|aeg_m3"</span>)</span></code></pre></div><button title="Kopeeri lõikelauale" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Wald test, H0: joint nullity of aeg_m3 and aeg_m2
- stat = 1.21544, p-value = 0.296599, on 2 and 22,919 DoF, VCOV: Clustered (id).</code></pre>
+ stat = 1.21544, p-value = 0.296675, on 2 and 4,585 DoF, VCOV: Clustered (id).</code></pre>
 </div>
 </div>
 <p>Seega meie meetme eelsed kordajad (k=-3) and (k=-2) on koos statistiliselt ebaolulised ((p=0.297)). Seega ei ole andmetes viidet, et trendid on erinevad enne meedet. (See küll ei tõesta, et paralleelse trendi eeldus kehtib ka peale meedet.)</p>
@@ -1371,16 +1375,16 @@ Reference: Callaway, Brantly and Pedro H.C. Sant'Anna.  "Difference-in-Differenc
 
 Group-Time Average Treatment Effects:
  Group Time ATT(g,t) Std. Error [95% Simult.  Conf. Band]  
-  2010 2009  -0.1275     0.1147       -0.4445      0.1895  
-  2010 2010  -0.3035     0.1089       -0.6045     -0.0025 *
-  2010 2011   0.5115     0.1391        0.1272      0.8958 *
-  2010 2012   0.7603     0.1629        0.3101      1.2106 *
-  2010 2013   0.6805     0.1881        0.1606      1.2004 *
-  2011 2009   0.0978     0.1193       -0.2318      0.4274  
-  2011 2010  -0.0865     0.1082       -0.3854      0.2125  
-  2011 2011   0.1624     0.1033       -0.1231      0.4480  
-  2011 2012   0.4100     0.1466        0.0049      0.8150 *
-  2011 2013   0.3562     0.1850       -0.1552      0.8676  
+  2010 2009  -0.1275     0.1124       -0.4445      0.1895  
+  2010 2010  -0.3035     0.1045       -0.5982     -0.0089 *
+  2010 2011   0.5115     0.1309        0.1425      0.8805 *
+  2010 2012   0.7603     0.1515        0.3333      1.1874 *
+  2010 2013   0.6805     0.1795        0.1744      1.1865 *
+  2011 2009   0.0978     0.1202       -0.2411      0.4367  
+  2011 2010  -0.0865     0.1061       -0.3856      0.2126  
+  2011 2011   0.1624     0.1025       -0.1265      0.4514  
+  2011 2012   0.4100     0.1390        0.0179      0.8020 *
+  2011 2013   0.3562     0.1555       -0.0823      0.7947  
 ---
 Signif. codes: `*' confidence band does not cover 0
 
@@ -1407,7 +1411,7 @@ aggte(MP = att_gr, type = "simple")
 Reference: Callaway, Brantly and Pedro H.C. Sant'Anna.  "Difference-in-Differences with Multiple Time Periods." Journal of Econometrics, Vol. 225, No. 2, pp. 200-230, 2021. &lt;https://doi.org/10.1016/j.jeconom.2020.12.001&gt;, &lt;https://arxiv.org/abs/1803.09015&gt; 
 
     ATT    Std. Error     [ 95%  Conf. Int.]  
- 0.3701        0.0947     0.1846      0.5557 *
+ 0.3701        0.0974     0.1793       0.561 *
 
 
 ---
@@ -1434,17 +1438,17 @@ Reference: Callaway, Brantly and Pedro H.C. Sant'Anna.  "Difference-in-Differenc
 
 Overall summary of ATT's based on event-study/dynamic aggregation:  
     ATT    Std. Error     [ 95%  Conf. Int.]  
- 0.4074        0.1034     0.2048      0.6101 *
+ 0.4074        0.1007       0.21      0.6048 *
 
 
 Dynamic Effects:
  Event time Estimate Std. Error [95% Simult.  Conf. Band]  
-         -2   0.0978     0.1223       -0.2110      0.4066  
-         -1  -0.1078     0.0782       -0.3054      0.0898  
-          0  -0.0796     0.0677       -0.2505      0.0913  
-          1   0.4627     0.1076        0.1910      0.7344 *
-          2   0.5661     0.1284        0.2419      0.8903 *
-          3   0.6805     0.1802        0.2254      1.1355 *
+         -2   0.0978     0.1158       -0.1907      0.3863  
+         -1  -0.1078     0.0761       -0.2974      0.0819  
+          0  -0.0796     0.0763       -0.2696      0.1104  
+          1   0.4627     0.1103        0.1880      0.7374 *
+          2   0.5661     0.1286        0.2456      0.8866 *
+          3   0.6805     0.1789        0.2346      1.1263 *
 ---
 Signif. codes: `*' confidence band does not cover 0
 
@@ -1471,15 +1475,15 @@ Reference: Callaway, Brantly and Pedro H.C. Sant'Anna.  "Difference-in-Differenc
 
 Overall summary of ATT's based on calendar time aggregation:  
     ATT    Std. Error     [ 95%  Conf. Int.]  
- 0.2892        0.0911     0.1106      0.4678 *
+ 0.2892        0.0949     0.1031      0.4753 *
 
 
 Time Effects:
  Time Estimate Std. Error [95% Simult.  Conf. Band]  
- 2010  -0.3035     0.1080       -0.5517     -0.0553 *
- 2011   0.3438     0.0963        0.1223      0.5652 *
- 2012   0.5919     0.1182        0.3201      0.8638 *
- 2013   0.5246     0.1365        0.2108      0.8384 *
+ 2010  -0.3035     0.1115       -0.5776     -0.0294 *
+ 2011   0.3438     0.0933        0.1145      0.5730 *
+ 2012   0.5919     0.1252        0.2842      0.8997 *
+ 2013   0.5246     0.1413        0.1773      0.8719 *
 ---
 Signif. codes: `*' confidence band does not cover 0
 

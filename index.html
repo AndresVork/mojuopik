@@ -174,7 +174,7 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./04-difdif.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Juurdekasvude erinevus (DIF-DIF)</span></span></a>
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Erinevuste erinevus (DIF-DIF)</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -327,7 +327,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Muudetud</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">06/11/2026</p>
+      <p class="date-modified">10/12/2026</p>
     </div>
   </div>
     
@@ -340,8 +340,8 @@ window.Quarto = {
 
 <section id="sissejuhatus" class="level1 unnumbered">
 <h1 class="unnumbered">Sissejuhatus</h1>
-<p>Käesolev lühikonspekt on mõeldud tutvustamaks mõju hindamise meetodeid (<em>causal inference</em>) Tartu Ülikooli majandustudengitele. Konspekt on mõeldud aine “Põhuse ja tagajärje seosed” õppematerjaliks.</p>
-<p>Õpik annab alguses ülevaate graafilistest ja matemaatilistest abivahenditest (DAG, POM) ning seejärel keskendub mõju hindamise meetoditele majanduses. Esmalt vaadatakse, kuidas arvestada jälgitavate taustatunnuste <span class="math inline">\(X\)</span> erinevust (alloleval joonisel sinine osa). Õpik vaatab arvutamist alamrühmades, sobitamist (<em>matching</em>), regressioonimudeleid, kaalumismeetodeid ja sünteetilise kontrolli meetodit. Seejärel tutvustatakse meetodeid, kuidas elimineerida mittejälgitavate tunnuste <span class="math inline">\(u\)</span> mõju (joonisel punane ja roheline.) Esmalt vaatame paneelandmete mudeleid (DIF-DIF olemus ja nende kaasaegsed lähenemised), seejärel regressioon katkemise meetodit (RDD). Samuti anname ülevaate instrumentmuutuja meetodist.</p>
+<p>Käesolev lühikonspekt on mõeldud tutvustamaks mõju hindamise meetodeid (<em>causal inference</em>) Tartu Ülikooli majandustudengitele. Konspekt on mõeldud aine “Põhjuse ja tagajärje seosed” õppematerjaliks.</p>
+<p>Õpik annab alguses ülevaate graafilistest ja matemaatilistest abivahenditest (DAG, POM) ning seejärel keskendub mõju hindamise meetoditele majanduses. Esmalt vaadatakse, kuidas arvestada jälgitavate taustatunnuste <span class="math inline">\(X\)</span> erinevust (alloleval joonisel sinine osa). Õpik vaatab arvutamist alamrühmades, sobitamist (<em>matching</em>), regressioonimudeleid, kaalumismeetodeid ja sünteetilise kontrolli meetodit. Seejärel tutvustatakse meetodeid, kuidas elimineerida mittejälgitavate tunnuste <span class="math inline">\(u\)</span> mõju (joonisel punane ja roheline.) Esmalt vaatame paneelandmete mudeleid (DIF-DIF olemus ja nende kaasaegsed lähenemised), seejärel regressiooni katkemise meetodit (RDD). Samuti anname ülevaate instrumentmuutuja meetodist.</p>
 <div id="fig-methods" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-methods-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -352,11 +352,11 @@ Joonis&nbsp;1: Õpikus kirjeldatud meetodid
 </figcaption>
 </figure>
 </div>
-<p>Õpiku lõpuosas on ka näited masinõppemeetodite kasutamisest, nii selgitavate tunnuste arvesse võtmisel (<em>causal forests</em>) kui ka instrumentide valimisel (LASSO). Õpikus ei käsitleta eraldi eksperimentide läbiviimise teemat.</p>
-<p>Konspektis kasutatakse näiteid tarkvaraga R. Konspektis kasutatud näiteandmestikud on anonümiseeritud, avaandmed või simuleeritud andmed.</p>
+<p>Õpiku lõpuosas on ka näited masinõppemeetodite kasutamisest, nii selgitavate tunnuste arvesse võtmisel (<em>causal forests,</em> LASSO) kui ka instrumentmeetodi kasutamisel (LASSO). Õpikus ei käsitleta eraldi eksperimentide läbiviimise teemat.</p>
+<p>Konspektis kasutatakse näiteid tarkvaraga R. Konspektis kasutatud näiteandmestikud on anonümiseeritud, simuleeritud või avaandmed.</p>
 <p>Konspekt on jooksvalt täienev õppetöö käigus.</p>
 <p>Konspekti kirjutamisel on kasutatud ka erinevate keelemudelite abi, mistõttu kõik asjad ei ole veel korrektselt viidatud algallikatele ja võib esineda veel kontrollimata apse tekstis või ebaühtlusi tähistustes eri peatükkide vahel. Seega kasutamine väljaspool TÜ majandusteaduskonna õppetööd on hetkel omal vastutusel.</p>
-<!-- Konspekti valmimisele on finantsiliselt kaasa aidanud Tartu Ülikooli majandusteaduskond ja Tartu Ülikooli Sotsiaalteaduskonna arengufond. Ettevõtlusvaldkonna meetmete mõju hindamise näidete sissetoomist on toetanud Ettevõtluse ja Innovatsiooni Sihtasutus. -->
+<p>Konspekti valmimisele on finantsiliselt kaasa aidanud Tartu Ülikooli majandusteaduskond ja Tartu Ülikooli Sotsiaalteaduskonna arengufond. Ettevõtlusvaldkonna meetmete mõju hindamise näidete sissetoomist on toetanud Ettevõtluse ja Innovatsiooni Sihtasutus.</p>
 <p>Märkused saata meilile andres.vork@ut.ee</p>
 
 

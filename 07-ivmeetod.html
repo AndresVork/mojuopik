@@ -209,7 +209,7 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./04-difdif.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Juurdekasvude erinevus (DIF-DIF)</span></span></a>
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Erinevuste erinevus (DIF-DIF)</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -384,7 +384,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Muudetud</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">24/10/2026</p>
+      <p class="date-modified">10/12/2026</p>
     </div>
   </div>
     
@@ -395,7 +395,6 @@ window.Quarto = {
 </header>
 
 
-<!-- TODO: Kontrollida, miks natuke erinvad ivreg, control function ja käsitsi 2SLS -->
 <p>Selles peatükis käsitleme instrumentmuutuja meetodit, ühte peamist tööriista, mida majandusinimesed kasutavad põhjusliku mõju hindamiseks.</p>
 <div id="fig-ivmethods" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
@@ -811,7 +810,7 @@ Y_i = \beta_0 + \beta_1 x_{1i} + \beta_2 D_i + \rho \hat v_i + u_i
 <ul>
 <li><em>never-takers</em> – ei osale kunagi meetmes sõltumata instrumendi väärtusest;</li>
 <li><em>always-takers</em> – alati osalevad meetmes sõltumata instrumendi väärtusest;</li>
-<li><em>defiers</em> – käituvad vastupidiselt (neid ei tohiks olla).</li>
+<li><em>defiers</em> – käituvad vastupidiselt (me eeldame LATE hindamisel, et neid ei ole).</li>
 </ul>
 <p>Ülejäänud rühmade kohta IV meetod otseselt infot ei anna. Ainult juhul, kui eeldame ühesugust mõju kõigile, siis on <span class="math inline">\(\beta^{IV}\)</span> võrdne keskmise mõjuga ATE.</p>
 </section>
@@ -861,6 +860,7 @@ Y_i = \alpha + \beta D_i + u_i.
 <li>poliitikamuutused ja institutsionaalsed reeglid<br>
 (näiteks muutus toetuse tingimustes, mis sõltub ainult sünniaastast, piirkonnast või mõnest teisest välistunnusest);</li>
 <li>ajaline varieeruvus: meetmed, mis rakenduvad erineval ajal erinevates piirkondades;</li>
+<li>väline sündmus: looduskatastroof, COVID, sõda;</li>
 <li>minevikuväärtused paneelandmetes (<em>lagged variables</em>), kui need on usutavalt eksogeensed;</li>
 <li>randomiseeritud eksperimendid: ideaalne, “täiuslik” instrument.</li>
 </ul>
