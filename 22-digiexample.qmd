@@ -1,0 +1,772 @@
+---
+lang: et
+execute:
+  echo: true
+  warning: false
+  message: false
+---
+
+# Digiturunduskoolituse mõju ettevõtete müügitulule {#sec-digiexample}
+
+Selles näites vaatleme ühe ja sama andmestiku abil, kuidas erinevad identifitseerimise eeldused võimaldavad teha järeldusi sekkumise põhjusliku mõju kohta. Alustame lihtsast rühmade võrdlusest ning jõuame Manski piiride, ravikavatsuse mõju (ITT), instrumentaalmuutujate meetodi (IV), kohaliku keskmise mõju (LATE) ja Bayesi osalise identifitseerimiseni.
+
+Kõik näite arvandmed on hüpoteetilised ning valitud nii, et põhitulemusi oleks võimalik arvutada ka käsitsi. R-koodis kasutame üksnes R-i baaspakette.
+
+## Uurimisküsimus ja andmed
+
+Oletame, et riik soovib parandada väikeettevõtete konkurentsivõimet, pakkudes tasuta digiturunduskoolitust. Programmi tingimustele vastab 200 ettevõtet. Juhuslikult valitud 100 ettevõtet saavad kutse koolitusele. Ülejäänud 100 ettevõtet sellesse programmi ei pääse. Kõik kutse saanud ettevõtted ei osale koolitusel.
+
+Defineerime järgmised tunnused:
+
+- $Z_i=1$, kui ettevõte saab koolituskutse, ja $Z_i=0$ vastasel juhul;
+- $D_i=1$, kui ettevõte osaleb koolitusel, ja $D_i=0$ vastasel juhul;
+- $Y_i=1$, kui ettevõtte müügitulu kasvab järgneva aasta jooksul vähemalt 10%, ja $Y_i=0$ vastasel juhul.
+
+Eristame kolme poliitikaküsimust: milline on koolituse pakkumise mõju, milline on koolitusel osalemise mõju nendele ettevõtetele, keda kutse motiveerib osalema, ning milline oleks mõju, kui koolitusel osaleksid kõik ettevõtted?
+
+| Kutse $Z$ | Osalemine $D$ | Müügitulu kasv vähemalt 10% ($Y=1$) | Kasv alla 10% ($Y=0$) | Kokku |
+|:---:|:---:|---:|---:|---:|
+| 0 | 0 | 40 | 60 | 100 |
+| 1 | 0 | 15 | 35 | 50 |
+| 1 | 1 | 35 | 15 | 50 |
+| Kokku | | 90 | 110 | 200 |
+
+: Digiturunduskoolituse hüpoteetilised andmed. {#tbl-digiexample}
+
+```{r}
+#| label: digi-andmed
+# Agregeeritud andmestik
+rakud <- data.frame(
+  Z = c(0, 1, 1), D = c(0, 0, 1),
+  edukad = c(40, 15, 35), mitte_edukad = c(60, 35, 15)
+)
+rakud$n <- rakud$edukad + rakud$mitte_edukad
+rakud$osakaal <- rakud$edukad / rakud$n
+rakud
+
+# Individuaaltasandi andmestik regressioonide jaoks
+andmed <- do.call(rbind, lapply(seq_len(nrow(rakud)), function(i) {
+  data.frame(Z = rakud$Z[i], D = rakud$D[i],
+             Y = c(rep(1, rakud$edukad[i]),
+                   rep(0, rakud$mitte_edukad[i])))
+}))
+rownames(andmed) <- NULL
+with(andmed, table(Z, D, Y))
+```
+
+```{mermaid}
+flowchart TD
+  A[200 ettevõtet] --> B[100 ei saanud kutset]
+  A --> C[100 said kutse]
+  B --> D[100 ei osalenud]
+  C --> E[50 ei osalenud]
+  C --> F[50 osalesid]
+  D --> G[40% saavutas eesmärgi]
+  E --> H[30% saavutas eesmärgi]
+  F --> I[70% saavutas eesmärgi]
+```
+
+## Lihtne võrdlus ja selektsiooninihe
+
+Kui jätame juhuslikult jagatud kutsed tähelepanuta, võime võrrelda osalenud ja mitteosalenud ettevõtteid:
+
+$$
+E[Y\mid D=1]=\frac{35}{50}=0.7,
+\qquad
+E[Y\mid D=0]=\frac{40+15}{150}=0.3667.
+$$
+
+Lihtne võrdlus annab
+
+$$
+\widehat\tau_{\text{naiivne}}=0.7-0.3667=0.3333.
+$$
+
+```{r}
+#| label: digi-naiivne
+mu1 <- mean(andmed$Y[andmed$D == 1])
+mu0 <- mean(andmed$Y[andmed$D == 0])
+naiivne <- mu1 - mu0
+100 * naiivne
+coef(lm(Y ~ D, data = andmed))
+```
+
+Koolitusel osalenud ettevõtted saavutavad müügitulu kasvu eesmärgi 33,3 protsendipunkti sagedamini. See ei pruugi olla koolituse põhjuslik mõju. Näiteks võivad ambitsioonikamad ettevõtete juhid olla ühtaegu altimad koolitusel osalema ja paremad müügitulu kasvatamisel.
+
+Eeldades, et tulemus sõltub üksnes osalemisest ning potentsiaalsed tulemused $Y_i(1)$ ja $Y_i(0)$ on hästi defineeritud, saab erinevuse jagada kaheks:
+
+$$
+\begin{aligned}
+E[Y\mid D=1]-E[Y\mid D=0]
+={}&\underbrace{E[Y(1)-Y(0)\mid D=1]}_{ATT}\\
+&+\underbrace{E[Y(0)\mid D=1]-E[Y(0)\mid D=0]}_{\text{selektsiooninihe}}.
+\end{aligned}
+$$
+
+```{mermaid}
+flowchart LR
+  Z[Kutse Z] --> D[Osalemine D]
+  D --> Y[Müügitulu kasv Y]
+  U[Jälgimata tegurid U: juhtide ambitsioonikus] --> D
+  U --> Y
+```
+
+## Manski piirid ilma instrumenti kasutamata
+
+Esmalt uurime keskmist põhjuslikku mõju kogu sihtrühmas:
+
+$$ATE=E[Y(1)]-E[Y(0)].$$
+
+Siin eeldame, et osalemisele vastavad potentsiaalsed tulemused on üheselt defineeritud ning kehtib kooskõlalisus (consistency): $Y=Y(D)$. Kui kutse ise mõjutab tulemust, tuleb defineerida hoopis $Y(d,z)$ ja täpsustada, millist osalemise mõju (millise kutse staatuse korral) hinnatakse. Piiride arvutamisel siin sellist otsest kutse mõju ei lubata.
+
+Me ei eelda aga osalemise juhuslikkust ega tingimuslikku sõltumatust. Olgu $p=P(D=1)$, $\mu_1=E[Y\mid D=1]$ ja $\mu_0=E[Y\mid D=0]$. Täieliku tõenäosuse valemi järgi
+
+$$
+\begin{aligned}
+E[Y(1)]&=p\mu_1+(1-p)E[Y(1)\mid D=0],\\
+E[Y(0)]&=(1-p)\mu_0+pE[Y(0)\mid D=1].
+\end{aligned}
+$$
+
+Kahte tingimuslikku keskväärtust ei jälgita. Kuna $Y$ on binaarne, jäävad need vahemikku $[0,1]$.
+
+| Potentsiaalne tulemus | Osalenud ettevõtted (50) | Mitteosalenud ettevõtted (150) |
+|---|---:|---:|
+| Edukad koolitusega: $Y(1)=1$ | 35 | teadmata |
+| Edukad koolituseta: $Y(0)=1$ | teadmata | 55 |
+
+Alumise piiri korral oletame, et kõik osalenud oleksid olnud edukad ka koolituseta ning ükski mitteosalenud ettevõte ei oleks koolitusel osaledes edukas. Ülemise piiri korral oletame vastupidist.
+
+$$
+\begin{aligned}
+ATE_L&=\frac{35+0}{200}-\frac{55+50}{200}=-0.35,\\
+ATE_U&=\frac{35+150}{200}-\frac{55+0}{200}=0.65.
+\end{aligned}
+$$
+
+Üldkujul on Manski halvimast ja parimast võimalikust olukorrast lähtuvad piirid
+
+$$
+\boxed{ATE\in[p\mu_1-(1-p)\mu_0-p,\;p\mu_1-(1-p)\mu_0+(1-p)].}
+$$
+
+```{r}
+#| label: digi-manski
+p <- mean(andmed$D)
+manski <- c(alumine = p*mu1 - (1-p)*mu0 - p,
+            ulemine = p*mu1 - (1-p)*mu0 + (1-p))
+100 * manski
+```
+
+Seega võib ATE jääda vahemikku −35 kuni +65 protsendipunkti. Ilma täiendavate eeldusteta ei ole võimalik tuvastada isegi mõju märki. Binaarse tulemuse korral on nende piiride laius alati 1 (100 protsendipunkti), sõltumata vaatluste arvust.
+
+```{r}
+#| label: fig-digi-manski
+#| fig-cap: "Keskmine mõju sõltuvalt jälgimata potentsiaalsete tulemuste väärtustest."
+#| fig-width: 7
+#| fig-height: 4.5
+m1 <- m0 <- seq(0, 1, length.out = 101)
+# m1: edukuse tõenäosus mitteosalenutel, kui nad osaleksid
+# m0: edukuse tõenäosus osalenutel, kui nad ei osaleks
+ate_grid <- outer(m1, m0, function(a,b)
+  100 * (p*mu1 + (1-p)*a - (1-p)*mu0 - p*b))
+filled.contour(m1, m0, ate_grid,
+  xlab = "E[Y(1) | D=0]", ylab = "E[Y(0) | D=1]",
+  color.palette = function(n) hcl.colors(n, "Blue-Red 3"),
+  key.title = title(main = "pp", cex.main = 0.8),
+  plot.axes = {axis(1); axis(2); contour(m1,m0,ate_grid,
+    levels=0, add=TRUE, drawlabels=FALSE, lwd=2)})
+```
+
+## Koolituse pakkumise mõju (ITT)
+
+Nüüd kasutame teadmist, et koolituskutse määrati juhuslikult. Koolituse pakkumise mõju ehk ITT (intention-to-treat effect) on
+
+$$
+ITT_Y=E[Y\mid Z=1]-E[Y\mid Z=0]
+=\frac{35+15}{100}-\frac{40}{100}=0.10.
+$$
+
+```{r}
+#| label: digi-itt
+r1 <- mean(andmed$Y[andmed$Z == 1])
+r0 <- mean(andmed$Y[andmed$Z == 0])
+itt_y <- r1-r0
+100 * itt_y
+coef(lm(Y ~ Z, data = andmed))
+```
+
+Koolituse pakkumine suurendab müügitulu kasvu eesmärgi saavutamise tõenäosust hinnanguliselt 10 protsendipunkti. Juhusliku kutse määramise, kooskõlalisuse ja üksustevahelise mõju puudumise korral on ITT põhjuslik mõju. ITT identifitseerimiseks ei ole vaja välistamispiirangut ega monotoonsust. Riik saab otsustada koolituse pakkumise üle, mitte aga sundida ettevõtteid vabatahtlikus programmis osalema.
+
+## Instrumentaalmuutuja meetod ja LATE
+
+Kasutame kutset $Z$ instrumentaalmuutujana osalemisele $D$. Esimese astme mõju on
+
+$$ITT_D=E[D\mid Z=1]-E[D\mid Z=0]=0.5-0=0.5.$$
+
+Waldi hinnang on
+
+$$\boxed{\widehat{LATE}=\frac{ITT_Y}{ITT_D}=\frac{0.10}{0.50}=0.20.}$$
+
+```{r}
+#| label: digi-wald
+itt_d <- mean(andmed$D[andmed$Z == 1]) -
+         mean(andmed$D[andmed$Z == 0])
+late <- itt_y / itt_d
+100 * c(ITT = itt_y, esimene_aste = itt_d, LATE = late)
+
+# Kaheastmeline vähimruutude meetod (2SLS): punktihinnang
+esimene <- lm(D ~ Z, data = andmed)
+andmed$D_hat <- fitted(esimene)
+teine <- lm(Y ~ D_hat, data = andmed)
+coef(teine)
+# NB! Teise astme lm() tavalised standardvead ei ole IV standardvead.
+```
+
+IV eelduste kehtides suurendab koolitusel osalemine eesmärgi saavutamise tõenäosust 20 protsendipunkti nende ettevõtete seas, kes osalevad koolitusel just tänu kutsele (compliers).
+
+IV eeldused on instrumendi relevantsus, sõltumatus, välistamispiirang ning monotoonsus. Lisaks eeldame kooskõlalisust ja üksustevahelise mõju puudumist. Monotoonsus on siin tagatud programmi disainiga: ilma kutseta ei saa keegi selles programmis osaleda, st $D_i(0)=0$.
+
+```{r}
+#| label: fig-digi-estimaadid
+#| fig-cap: "Kolm erinevat võrdlust: seos osalemisega, pakkumise mõju ja LATE."
+#| fig-width: 7
+#| fig-height: 3.8
+v <- 100*c("Naiivne võrdlus"=naiivne, "ITT"=itt_y, "LATE"=late)
+b <- barplot(v, col=c("grey65", "steelblue", "seagreen"),
+             ylim=c(0,40), ylab="Protsendipunkti")
+text(b,v+1,labels=round(v,1))
+```
+
+Need kolm arvu ei kirjelda sama parameetrit: naiivne erinevus ei pruugi olla põhjuslik; ITT käib kutse, LATE aga osalemise kohta kutse mõjul osalejate seas.
+
+## Osalemistüübid kui varjatud tunnused
+
+Potentsiaalne osalemine $D_i(z)$ tähistab ettevõtte osalemist kutse staatuse $z$ korral. Kuna ilma kutseta osaleda ei saa, on ainult kaks osalemistüüpi.
+
+| Tüüp | $D(0)$ | $D(1)$ | Hinnatud osakaal |
+|---|:---:|:---:|---:|
+| Kutse mõjul osaleja (complier) | 0 | 1 | 50% |
+| Mitte kunagi osaleja (never-taker) | 0 | 0 | 50% |
+
+Kutse saanud ettevõtete puhul on tüüp jälgitav. Kutset mittesaanute hulgas on tüüp varjatud, sest kõik on mitteosalejad. Olgu $C_i\in\{c,n\}$ ettevõtte tüüp, $w_c=P(C_i=c)$ ning
+
+$$\eta_{kz}=P(Y=1\mid C=k,Z=z),\qquad k\in\{c,n\}.$$
+
+| Tüüp | Kutset ei saanud ($Z=0$) | Kutse sai ($Z=1$) |
+|---|---:|---:|
+| Kutse mõjul osalejad | $\eta_{c0}=?$ | $\eta_{c1}=0.70$ |
+| Mitte kunagi osalejad | $\eta_{n0}=?$ | $\eta_{n1}=0.30$ |
+
+Juhusliku määramise tõttu on osalemistüüpide osakaalud populatsioonis kutse staatusest sõltumatud. Andmetest saadud hinnanguid kasutades võime kirjutada segu võrrandi:
+
+$$
+\underbrace{0.4}_{P(Y=1\mid Z=0)}
+=\underbrace{0.5}_{w_c}\eta_{c0}
++\underbrace{0.5}_{1-w_c}\eta_{n0}.
+$$
+
+Seega
+
+$$\boxed{\eta_{c0}+\eta_{n0}=0.8.}$$
+
+Meil on üks võrrand, aga kaks tundmatut. See on identifitseerimise, mitte valimi suuruse või arvutusmeetodi probleem.
+
+## Osaline identifitseerimine ilma välistamispiiranguta
+
+Lubame nüüd kutsel endal tulemust mõjutada. Potentsiaalsed tulemused on $Y_i(d,z)$. Kutse mõjul osalejate jaoks on kutse mõju
+
+$$\tau_c^Z=E[Y_i(1,1)-Y_i(0,0)\mid C_i=c]=\eta_{c1}-\eta_{c0}.$$
+
+Kasutame ainult tõenäosuste loomulikke piire $[0,1]$. Segu võrrandist saame
+
+$$\eta_{c0}=0.8-\eta_{n0}\in[0,0.8].$$
+
+Üldkujul, kui $r_0=P(Y=1\mid Z=0)$ ja $0<w_c<1$, on
+
+$$
+\begin{aligned}
+\eta_{c0,L}&=\max\left(0,\frac{r_0-(1-w_c)}{w_c}\right),\\
+\eta_{c0,U}&=\min\left(1,\frac{r_0}{w_c}\right).
+\end{aligned}
+$$
+
+Seega on kutse mõju piirid
+
+$$\boxed{\tau_c^Z\in[0.7-0.8,\;0.7-0]=[-0.10,0.70].}$$
+
+```{r}
+#| label: digi-segu-piirid
+wc <- itt_d
+eta_c1 <- mean(andmed$Y[andmed$Z==1 & andmed$D==1])
+eta_n1 <- mean(andmed$Y[andmed$Z==1 & andmed$D==0])
+c0_piirid <- c(max(0,(r0-(1-wc))/wc), min(1,r0/wc))
+kutse_piirid <- setNames(eta_c1-rev(c0_piirid), c("alumine","ulemine"))
+100 * kutse_piirid
+```
+
+Need on Manski tüüpi piirid, mis kasutavad lisaks juhuslikku määramist ja ühepoolset mitteosalemist. Siin piirame aga teist parameetrit: kutse mõju kutse mõjul osalejate seas, mitte osalemise mõju kogu populatsioonis.
+
+Miks võiks välistamispiirang olla rikutud? Koolituskutse võib sisaldada digiturunduse kohta kasulikku teavet või motiveerida juhte otsima alternatiivseid koolitusi. Sel juhul võib kutse mõjutada müügitulu isegi siis, kui ettevõte programmis ei osale.
+
+## Välistamispiirangu lisamine
+
+Kui eeldame, et kutse saamine ei mõjuta nende ettevõtete tulemust, kes kunagi koolitusel ei osale, siis
+
+$$\eta_{n0}=\eta_{n1}=0.3.$$
+
+Segu võrrand annab
+
+$$0.4=0.5\eta_{c0}+0.5\cdot 0.3\quad\Rightarrow\quad\eta_{c0}=0.5.$$
+
+| Tüüp | Kutset ei saanud | Kutse sai | Kutse mõju |
+|---|---:|---:|---:|
+| Kutse mõjul osalejad | 50% | 70% | +20 pp |
+| Mitte kunagi osalejad | 30% | 30% | 0 pp |
+
+Kui välistamispiirang kehtib ka kutse mõjul osalejate kohta, on kutse mõju võrdne koolitusel osalemise mõjuga ehk LATE-ga:
+
+$$LATE=0.7-0.5=0.2.$$
+
+```{r}
+#| label: digi-valistamine
+eta_c0_iv <- (r0-(1-wc)*eta_n1)/wc
+late_segu <- eta_c1-eta_c0_iv
+100*c(eta_c0=eta_c0_iv, eta_n0=eta_n1, LATE=late_segu)
+stopifnot(isTRUE(all.equal(late,late_segu)))
+```
+
+Nüüd näeme ka selektsiooninihke põhjust. Ilma koolituseta oleksid kutse mõjul osalevad ettevõtted olnud edukamad (50%) kui mitte kunagi osalevad ettevõtted (30%).
+
+```{r}
+#| label: fig-digi-segu
+#| fig-cap: "Identifitseeritud hulk: kõik sinise joone punktid sobivad andmetega. Roheline punkt vastab välistamispiirangule mitte kunagi osalejate jaoks."
+#| fig-width: 6
+#| fig-height: 5
+n0_grid <- seq(max(0,(r0-wc)/(1-wc)), min(1,r0/(1-wc)), length.out=200)
+c0_grid <- (r0-(1-wc)*n0_grid)/wc
+plot(n0_grid,c0_grid,type="l",lwd=3,col="steelblue",asp=1,
+     xlim=c(0,1),ylim=c(0,1),xlab=expression(eta[n0]),ylab=expression(eta[c0]))
+points(eta_n1,eta_c0_iv,pch=19,col="seagreen",cex=1.5)
+abline(v=eta_n1,h=eta_c0_iv,lty=3,col="grey50")
+text(eta_n1,eta_c0_iv,"Välistamispiirang",pos=4,cex=0.85)
+```
+
+## ATE piirid kehtiva instrumendi korral
+
+Isegi kõigi IV eelduste korral identifitseerime ainult LATE, mitte automaatselt ATE. Mis juhtuks, kui koolitusel osalemine muudetaks kõigile kohustuslikuks? Eeldame, et selline osalemine on sisuliselt sama sekkumine (sama koolituse versioon) ning ei tekita ettevõtetevahelisi kõrvalmõjusid.
+
+$$ATE=w_c LATE+(1-w_c)ATE_n,$$
+
+kus $ATE_n=E[Y(1)-Y(0)\mid C=n]$ on mõju mitte kunagi osalejatele. Nende edukuse tõenäosus koolituseta on 0,3. Koolituse korral võib see olla ükskõik milline arv vahemikus $[0,1]$.
+
+$$ATE_n\in[-0.3,0.7].$$
+
+Seega
+
+$$
+\begin{aligned}
+ATE_L&=0.5\cdot 0.2+0.5\cdot(-0.3)=-0.05,\\
+ATE_U&=0.5\cdot 0.2+0.5\cdot 0.7=0.45.
+\end{aligned}
+$$
+
+$$\boxed{ATE\in[-0.05,0.45].}$$
+
+```{r}
+#| label: digi-iv-piirid
+ate_n_piirid <- c(-eta_n1,1-eta_n1)
+iv_piirid <- setNames(wc*late+(1-wc)*ate_n_piirid,c("alumine","ulemine"))
+100*iv_piirid
+```
+
+Kehtiv instrument kitsendab ATE piire 100 protsendipunktilt 50 protsendipunktile, kuid ei identifitseeri ATE-d punktina. Vabatahtliku programmi positiivne mõju osalejatele ei tähenda, et koolitusest oleks kasu kõigile.
+
+```{r}
+#| label: fig-digi-ate-piirid
+#| fig-cap: "Manski piirid ja kehtiva instrumendi abil saadud ATE piirid (protsendipunktides)."
+#| fig-width: 7
+#| fig-height: 3
+plot(NA,xlim=c(-40,70),ylim=c(0.5,2.5),yaxt="n",ylab="",xlab="ATE (pp)")
+axis(2,at=1:2,labels=c("Kehtiv IV","Manski"),las=1,cex.axis=0.85)
+abline(v=0,lty=2,col="grey50")
+segments(100*iv_piirid[1],1,100*iv_piirid[2],1,lwd=5,col="seagreen")
+segments(100*manski[1],2,100*manski[2],2,lwd=5,col="grey50")
+points(100*iv_piirid,c(1,1),pch=19,col="seagreen")
+points(100*manski,c(2,2),pch=19,col="grey50")
+text(100*iv_piirid,c(1,1),round(100*iv_piirid,1),pos=3)
+text(100*manski,c(2,2),round(100*manski,1),pos=3)
+```
+
+Kõik eelnevad arvulised piirid on valimi osakaalude asendamisel saadud identifitseerimispiiride hinnangud (plug-in bounds), mitte statistilised usaldusvahemikud. Lõpliku valimi korral tuleb arvestada ka piiride hindamise ebakindlust.
+
+## Bayesi osaline identifitseerimine
+
+Manski piirid kirjeldavad kõiki väärtusi, mis sobivad andmete ja eeldustega. Bayesi meetod võimaldab lisaks kirjeldada meie teadmisi ja ebakindlust nende väärtuste suhtes tõenäosusjaotuse abil. Tõenäosusjaotuse kuju sõltub aga eeljaotusest (prior), kui andmed ei võimalda parameetrit punktina identifitseerida.
+
+### Analüütiline näide: lõpmata suur valim
+
+Esialgu käsitleme andmetest arvutatud osakaale teadaolevate populatsiooni osakaaludena. Nii eristame identifitseerimisega seotud ebakindluse valimi juhuslikkusest.
+
+Ilma välistamispiiranguta on
+
+$$\eta_{c0}+\eta_{n0}=0.8$$
+
+ja seega
+
+$$\tau_c^Z=0.7-\eta_{c0}=\eta_{n0}-0.1.$$
+
+Oletame, et enne segu võrrandiga tingimist on mõlema tundmatu tõenäosuse eeljaotused sõltumatud ja ühtlased:
+
+$$\eta_{c0}\sim U(0,1),\qquad \eta_{n0}\sim U(0,1).$$
+
+Fikseeritud $w_c=0.5$ korral on segu võrrandiga tingitud jaotus (samuti vastav piirjaotus, kui valim kasvab)
+
+$$\eta_{n0}\mid r_0,w_c\sim U(0,0.8).$$
+
+Kuna $\tau_c^Z=\eta_{n0}-0.1$, siis
+
+$$\boxed{\tau_c^Z\mid r_0,w_c,\eta_{c1}\sim U(-0.1,0.7).}$$
+
+Järeljaotuse (posterior) keskväärtus on
+
+$$E[\tau_c^Z\mid\mathcal D]=\frac{-0.1+0.7}{2}=0.3.$$
+
+Positiivse mõju järeljaotuse tõenäosus on
+
+$$P(\tau_c^Z>0\mid\mathcal D)=\frac{0.7}{0.8}=0.875.$$
+
+Seega on mudeli järgi positiivse kutse mõju tõenäosus 87,5%. See ei ole aga andmetest üksi identifitseeritud tõenäosus: tulemus sõltub eeljaotusest. Ühtlane eeljaotus konkreetsete parameetrite korral ei tähenda üldiselt ühtlast eeljaotust nende kõikide funktsioonide korral.
+
+```{r}
+#| label: digi-bayes-analuutiline
+lo <- kutse_piirid[1]
+hi <- kutse_piirid[2]
+c(keskvaartus_pp = 100*(lo+hi)/2,
+  positiivse_moju_toenaosus = (hi-max(0,lo))/(hi-lo))
+100*qunif(c(0.025,0.975),min=lo,max=hi)
+
+# Sama tulemus Monte Carlo simulatsiooniga
+set.seed(123)
+S <- 100000
+eta_n0_sim <- runif(S,0,0.8)
+tau_sim <- eta_n0_sim-0.1
+c(keskvaartus_pp=100*mean(tau_sim),
+  positiivse_moju_toenaosus=mean(tau_sim>0))
+100*quantile(tau_sim,c(0.025,0.975))
+```
+
+### Tundlikkus eeljaotuse suhtes
+
+Võrdleme kolme eeljaotust $\eta_{n0}$ jaoks. $\eta_{c0}$ eeljaotus jääb kõigis variantides ühtlaseks. Normaaljaotusega variandid tähendavad siin vahemikku $[0,1]$ kärbitud normaaljaotusi. Pärast segu võrrandiga tingimist kitseneb lubatud piirkond vahemikku $[0,0.8]$.
+
+| Eeljaotus | Majanduslik tõlgendus |
+|---|---|
+| Ühtlane | Ei eelistata ühtki lubatud edukuse tõenäosust |
+| Normaaljaotus keskväärtusega 0,30 ja standardhälbega 0,07 | Kutsel endal tõenäoliselt väike mõju (ligikaudne välistamispiirang) |
+| Normaaljaotus keskväärtusega 0,15 ja standardhälbega 0,07 | Kutse ise võib parandada mitte kunagi osalejate tulemust, sest $\eta_{n1}=0.30$ |
+
+Need on illustratiivsed, mitte empiiriliselt hinnatud eeljaotused.
+
+```{r}
+#| label: digi-priorid
+# Kärbitud normaaljaotuse funktsioonid
+rtn <- function(n, m, s, a, b) {
+  qnorm(runif(n,pnorm(a,m,s),pnorm(b,m,s)),m,s)
+}
+dtn <- function(x,m,s,a,b) {
+  ifelse(x>=a & x<=b,dnorm(x,m,s)/(pnorm(b,m,s)-pnorm(a,m,s)),0)
+}
+set.seed(123)
+prior_draws <- list(
+  "Ühtlane" = runif(S,0,0.8)-0.1,
+  "Ligikaudne välistamine" = rtn(S,0.30,0.07,0,0.8)-0.1,
+  "Kutse otsene positiivne mõju" = rtn(S,0.15,0.07,0,0.8)-0.1
+)
+kokkuvote <- function(x) {
+  c(keskvaartus_pp=100*mean(x),
+    alumine_pp=100*unname(quantile(x,0.025)),
+    ulemine_pp=100*unname(quantile(x,0.975)),
+    P_positiivne=mean(x>0))
+}
+round(t(sapply(prior_draws,kokkuvote)),3)
+```
+
+```{r}
+#| label: fig-digi-priorid
+#| fig-cap: "Sama identifitseeritud hulk, kuid erinevad Bayesi piirjaotused sõltuvalt eeljaotusest."
+#| fig-width: 7
+#| fig-height: 4.5
+tau_grid <- seq(-0.15,0.75,length.out=1201)
+cols <- c("grey45","steelblue","seagreen")
+plot(tau_grid*100,dunif(tau_grid,-0.1,0.7),type="l",lwd=2,
+     col=cols[1],ylim=c(0,7),xlab="Kutse mõju osalejatele (pp)",
+     ylab="Tihedus (mõju osakaaluna)")
+lines(tau_grid*100,dtn(tau_grid+0.1,0.30,0.07,0,0.8),col=cols[2],lwd=2)
+lines(tau_grid*100,dtn(tau_grid+0.1,0.15,0.07,0,0.8),col=cols[3],lwd=2)
+abline(v=c(-10,70),lty=3,col="grey50")
+abline(v=0,lty=2)
+legend("topright",legend=names(prior_draws),col=cols,lwd=2,bty="n",cex=0.8)
+```
+
+Identifitseeritud hulk jääb kõigis kolmes variandis samaks. Järeljaotuse keskväärtus, usutavusvahemik ja positiivse mõju tõenäosus võivad aga erineda.
+
+### Lõpliku valimi Bayesi mudel: Gibbsi valik
+
+Eelmises näites ei arvestanud me sellega, et osakaalud 0,4, 0,5 ja 0,7 on tegelikult valimi hinnangud. Nüüd hindame ühiselt nii osalemistüübi osakaalu kui ka edukuse tõenäosusi. Kasutame andmete täiendamist (data augmentation), genereerides kontrollrühma ettevõtete varjatud osalemistüüpe.
+
+Olgu eeljaotused sõltumatud ja ühtlased:
+
+$$w_c\sim Beta(1,1),\qquad \eta_{kz}\sim Beta(1,1).$$
+
+Välistamispiirangu korral kasutatakse mitte kunagi osalejate jaoks ühte ühist parameetrit $\eta_n=\eta_{n0}=\eta_{n1}$, mille eeljaotus on samuti $Beta(1,1)$.
+
+Gibbsi algoritmi esimeses sammus leiame Bayesi valemiga tõenäosuse, et kontrollrühma edukas ettevõte on kutse mõjul osaleja:
+
+$$q_1=P(C=c\mid Z=0,Y=1)=\frac{w_c\eta_{c0}}{w_c\eta_{c0}+(1-w_c)\eta_{n0}}.$$
+
+Mitteeduka ettevõtte korral on vastav tõenäosus
+
+$$q_0=P(C=c\mid Z=0,Y=0)=\frac{w_c(1-\eta_{c0})}{w_c(1-\eta_{c0})+(1-w_c)(1-\eta_{n0})}.$$
+
+Seejärel genereerime kontrollrühmas kutse mõjul osalevate ettevõtete arvu edukate ja mitteedukate hulgas:
+
+$$N_{c,01}\sim Binomial(40,q_1),\qquad N_{c,00}\sim Binomial(60,q_0).$$
+
+Ülejäänud kontrollrühma ettevõtted loetakse selles iteratsioonis mitte kunagi osalejateks. Järgmises sammus kasutame beeta-binoomjaotuste konjugeeritust. Kui rühmas on $S_k$ edukat ning $F_k$ mitteedukat ettevõtet, on edukuse tõenäosuse tinglik järeljaotus
+
+$$\eta_k\mid\ldots\sim Beta(1+S_k,1+F_k).$$
+
+Samuti genereerime uue kutse mõjul osalejate osakaalu:
+
+$$w_c\mid\ldots\sim Beta(1+N_c,1+N_n).$$
+
+Igal iteratsioonil salvestame kutse mõju kutse mõjul osalejate seas:
+
+$$\tau_c^{Z,(s)}=\eta_{c1}^{(s)}-\eta_{c0}^{(s)}.$$
+
+Võrdleme kahte mudelit. Esimeses mudelis on mitte kunagi osalejate edukuse tõenäosused erinevad, teises eeldame nende võrdsust. Teise mudeli tulemus on LATE üksnes juhul, kui välistamispiirang kehtib ka kutse mõjul osalejatele.
+
+```{r}
+#| label: digi-gibbs
+# Üks MCMC ahel. kordaja võimaldab suurendada kõiki rakusagedusi.
+gibbs_digi <- function(S=20000, burn=5000, exclusion=FALSE,
+                       kordaja=1, seed=123) {
+  stopifnot(S>burn, burn>=0, kordaja>=1, kordaja==as.integer(kordaja))
+  set.seed(seed)
+  y01 <- 40*kordaja; y00 <- 60*kordaja
+  yc1 <- 35*kordaja; yc0 <- 15*kordaja
+  yn1 <- 15*kordaja; yn0 <- 35*kordaja
+  # Algväärtused
+  wc <- runif(1,0.3,0.7)
+  eta_c0 <- runif(1,0.2,0.6)
+  eta_n0 <- runif(1,0.2,0.6)
+  tulem <- matrix(NA_real_,S,6,
+    dimnames=list(NULL,c("wc","eta_c0","eta_n0","eta_c1","eta_n1","tau")))
+  for (s in seq_len(S)) {
+    # 1. Varjatud osalemistüüpide genereerimine
+    q1 <- wc*eta_c0/(wc*eta_c0+(1-wc)*eta_n0)
+    q0 <- wc*(1-eta_c0)/(wc*(1-eta_c0)+(1-wc)*(1-eta_n0))
+    c_success <- rbinom(1,y01,q1)
+    c_failure <- rbinom(1,y00,q0)
+    n_success <- y01-c_success
+    n_failure <- y00-c_failure
+
+    # 2. Osalemistüübi osakaal
+    wc <- rbeta(1,1+yc1+yc0+c_success+c_failure,
+                  1+yn1+yn0+n_success+n_failure)
+
+    # 3. Edukuse tõenäosused
+    eta_c0 <- rbeta(1,1+c_success,1+c_failure)
+    eta_c1 <- rbeta(1,1+yc1,1+yc0)
+    if (exclusion) {
+      # Ühine edukuse tõenäosus: mõlema kutserühma andmed koos
+      eta_n0 <- rbeta(1,1+n_success+yn1,1+n_failure+yn0)
+      eta_n1 <- eta_n0
+    } else {
+      eta_n0 <- rbeta(1,1+n_success,1+n_failure)
+      eta_n1 <- rbeta(1,1+yn1,1+yn0)
+    }
+    # 4. Salvesta ühine järeljaotuse tõmme
+    tulem[s,] <- c(wc,eta_c0,eta_n0,eta_c1,eta_n1,eta_c1-eta_c0)
+  }
+  tulem[seq.int(burn+1,S),,drop=FALSE]
+}
+
+# Neli sõltumatu algseemnega ahelat kummagi mudeli jaoks
+chains_vaba <- lapply(1:4,function(i) gibbs_digi(seed=100+i))
+chains_iv <- lapply(1:4,function(i) gibbs_digi(exclusion=TRUE,seed=200+i))
+post_vaba <- do.call(rbind,chains_vaba)
+post_iv <- do.call(rbind,chains_iv)
+round(rbind(
+  "Ilma välistamispiiranguta"=kokkuvote(post_vaba[,"tau"]),
+  "Välistamispiirang mitteosalejatele"=kokkuvote(post_iv[,"tau"])
+),3)
+```
+
+```{r}
+#| label: fig-digi-gibbs
+#| fig-cap: "Kutse mõju järeljaotused kahe erineva identifitseeriva eelduse korral. Katkendjooned tähistavad mõju puudumist ja Waldi hinnangut."
+#| fig-width: 7
+#| fig-height: 4.5
+d1 <- density(100*post_vaba[,"tau"])
+d2 <- density(100*post_iv[,"tau"])
+plot(d1,xlim=range(d1$x,d2$x),ylim=c(0,max(d1$y,d2$y)),
+     lwd=2,col="steelblue",main="",xlab="Kutse mõju (pp)",ylab="Tihedus")
+lines(d2,col="seagreen",lwd=2)
+abline(v=c(0,100*late),lty=c(2,3))
+legend("topright",c("Ilma välistamispiiranguta","Välistamispiirang mitteosalejatele"),
+       col=c("steelblue","seagreen"),lwd=2,bty="n",cex=0.8)
+```
+
+MCMC tulemusi tuleb kontrollida. Järgnevad joonised näitavad ahelate liikumist ning autokorrelatsiooni kutse mõju parameetri korral. Praktikas tuleb kontrollida ka kõiki muid parameetreid, efektiivset valimi suurust (ESS), Monte Carlo standardviga ja mitme ahela $\widehat R$-statistikut.
+
+```{r}
+#| label: fig-digi-ahelad
+#| fig-cap: "Nelja MCMC ahela trajektoorid ja esimese ahela autokorrelatsioon (välistamispiiranguta mudel)."
+#| fig-width: 7
+#| fig-height: 5
+op <- par(mfrow=c(2,1),mar=c(4,4,2,1))
+matplot(sapply(chains_vaba,function(x) 100*x[,"tau"]),
+        type="l",lty=1,col=c("steelblue","seagreen","grey40","darkorange"),
+        xlab="Iteratsioon pärast soojendusperioodi",ylab="Kutse mõju (pp)")
+acf(chains_vaba[[1]][,"tau"],lag.max=200,main="Autokorrelatsioon")
+par(op)
+```
+
+```{r}
+#| label: digi-diagnostika
+# Soovi korral paigalda pakett posterior: install.packages("posterior")
+# Pakett ei ole peatüki renderdamiseks vajalik.
+if (requireNamespace("posterior",quietly=TRUE)) {
+  diag_ahelad <- function(chains) {
+    n <- nrow(chains[[1]])
+    p <- ncol(chains[[1]])
+    arr <- array(NA_real_,dim=c(n,length(chains),p),
+      dimnames=list(NULL,NULL,colnames(chains[[1]])))
+    for (j in seq_along(chains)) arr[,j,] <- chains[[j]]
+    posterior::summarise_draws(posterior::as_draws_array(arr),
+      "rhat","ess_bulk","ess_tail","mcse_mean")
+  }
+  print(diag_ahelad(chains_vaba))
+  print(diag_ahelad(chains_iv))
+}
+```
+
+### Mis juhtub, kui valim muutub väga suureks?
+
+Korrutame kõik tabeli sagedused sajaga. Nüüd on andmestikus 20 000 ettevõtet, kuid kõik osakaalud jäävad samaks. Punktina identifitseeritud parameetrite valimimääramatus väheneb, aga osaliselt identifitseeritud parameetri määramatus ei pruugi kaduda.
+
+Latentsete osalemistüüpidega Gibbsi ahel võib suure valimi korral liikuda piki identifitseeritud hulka väga aeglaselt. Seetõttu kasutame selleks võrdluseks järgnevat otsest valimivõttu koos tähtsuskaaludega (importance sampling), mitte lühikest Gibbsi ahelat, mille koondumist ei saa eeldada.
+
+Kutse saanud rühmast saadakse sõltumatute ühtlaste eeljaotuste korral otse beeta-jaotused $w_c$, $\eta_{c1}$ ja $\eta_{n1}$ jaoks. Kontrollrühma edukuse tõenäosuse $r_0$ genereerime ettepanekujaotusest $Beta(1+40k,1+60k)$, kus $k$ on sageduste kordaja. Ilma välistamispiiranguta on antud $r_0,w_c$ korral $\eta_{n0}$ ühtlane lubatud vahemikus ning teisenduse Jacobi tegur on $1/w_c$. Seetõttu kaalume ettepanekut lubatud vahemiku pikkuse ja teguri $1/w_c$ korrutisega. Välistamispiirangu korral on $\eta_{n0}=\eta_{n1}$ ning sama tegur kehtib ainult siis, kui tuletatud $\eta_{c0}$ on lubatud vahemikus.
+
+```{r}
+#| label: digi-suur-valim
+otsene_digi <- function(k=1,S=100000,exclusion=FALSE,seed=42) {
+  set.seed(seed)
+  wc <- rbeta(S,1+50*k,1+50*k)
+  eta_c1 <- rbeta(S,1+35*k,1+15*k)
+  eta_n1 <- rbeta(S,1+15*k,1+35*k)
+  r0 <- rbeta(S,1+40*k,1+60*k)
+  if (exclusion) {
+    eta_n0 <- eta_n1
+    eta_c0 <- (r0-(1-wc)*eta_n0)/wc
+    weights <- ifelse(eta_c0>=0 & eta_c0<=1,1/wc,0)
+  } else {
+    lower <- pmax(0,(r0-wc)/(1-wc))
+    upper <- pmin(1,r0/(1-wc))
+    eta_n0 <- runif(S,lower,upper)
+    eta_c0 <- (r0-(1-wc)*eta_n0)/wc
+    weights <- (upper-lower)/wc
+  }
+  # Tähtsuskaaludega uuesti valimine
+  ind <- sample.int(S,S,replace=TRUE,prob=weights)
+  (eta_c1-eta_c0)[ind]
+}
+
+# Võrdleme sama mudelit erineva valimi suuruse korral
+suurused <- c(1,100)
+valim_results <- do.call(rbind,lapply(suurused,function(k) {
+  rbind(data.frame(N=200*k,mudel="Ilma välistamispiiranguta",
+                   t(kokkuvote(otsene_digi(k)))),
+        data.frame(N=200*k,mudel="Välistamispiirang mitteosalejatele",
+                   t(kokkuvote(otsene_digi(k,exclusion=TRUE)))) )
+}))
+valim_results
+```
+
+```{r}
+#| label: fig-digi-suur-valim
+#| fig-cap: "Valimi suurenemine kitsendab punktina identifitseeritud parameetri järeljaotust. Ilma välistamispiiranguta jääb alles identifitseerimisega seotud määramatus."
+#| fig-width: 7
+#| fig-height: 4.5
+op <- par(mfrow=c(1,2),mar=c(4,4,3,1))
+for (excl in c(FALSE,TRUE)) {
+  d_small <- density(100*otsene_digi(1,exclusion=excl))
+  d_large <- density(100*otsene_digi(100,exclusion=excl))
+  plot(d_small,xlim=range(d_small$x,d_large$x),
+       ylim=c(0,max(d_small$y,d_large$y)),lwd=2,col="grey45",
+       main=if(excl) "Välistamispiirang" else "Ilma välistamispiiranguta",
+       xlab="Kutse mõju (pp)",ylab="Tihedus")
+  lines(d_large,col="steelblue",lwd=2)
+  abline(v=20,lty=3)
+  legend("topright",c("N = 200","N = 20 000"),
+         col=c("grey45","steelblue"),lwd=2,bty="n",cex=0.8)
+}
+par(op)
+```
+
+Suurte registriandmete puhul on see eristus eriti tähtis. Suur vaatluste arv võib kõrvaldada peaaegu kogu valimimääramatuse, kuid see ei kõrvalda puuduvatest kontrafaktuaalsetest tulemustest või ebapiisavatest identifitseerivatest eeldustest tingitud määramatust.
+
+## Tulemuste kokkuvõte
+
+| Meetod | Hinnatav suurus | Tulemus (pp, kui pole märgitud teisiti) |
+|---|---|---:|
+| Naiivne võrdlus | Edukuse erinevus osalemise järgi | +33,3 |
+| Manski piirid | ATE | [−35; +65] |
+| ITT | Koolituse pakkumise mõju | +10 |
+| Osaline identifitseerimine ilma välistamispiiranguta | Kutse mõju kutse mõjul osalejatele | [−10; +70] |
+| Wald / 2SLS | LATE kõigi IV eelduste korral | +20 |
+| IV piirid | ATE kehtiva instrumendi korral | [−5; +45] |
+| Bayesi osaline identifitseerimine, ühtlane eeljaotus | Kutse mõju kutse mõjul osalejatele, järeljaotuse keskväärtus suures valimis | +30 |
+| Bayesi osaline identifitseerimine, ühtlane eeljaotus | Positiivse kutse mõju tõenäosus suures valimis | 87,5% |
+
+Põhiline õppetund on, et ühe ja sama andmestiku korral sõltub järeldus nii hinnatavast suurusest (estimand) kui ka identifitseerivatest eeldustest. Bayesi meetod võimaldab kirjeldada ebakindlust tõenäosusjaotuse kaudu, kuid ei muuda andmetest mitteidentifitseeritud parameetrit automaatselt identifitseerituks.
+
+## Teised võimalikud rakendused
+
+Sama ülesehitusega näidet saab kasutada järgmistes olukordades, kui pakkumine määratakse juhuslikult ja ilma pakkumiseta ei saa vastavas programmis osaleda.
+
+| Sekkumine | Instrument $Z$ | Osalemine $D$ | Binaarne tulemus $Y$ |
+|---|---|---|---|
+| Ettevõtlusnõustamine | Nõustamisteenuse pakkumine | Nõustamisel osalemine | Ettevõte alustab eksporti |
+| Tööturukoolitus | Koolituse pakkumine | Koolitusel osalemine | Töötamine 12 kuu pärast |
+| E-kaubanduse soodustus | Sooduskupongi juhuslik pakkumine | Kupongi kasutamine | Uus ost järgmise 30 päeva jooksul |
+| Finantskirjaoskuse programm | Finantshariduse pakkumine | Programmis osalemine | Regulaarse säästmise alustamine |
+| Ettevõtete digitaliseerimine | Tarkvaralitsentsi pakkumine | Tarkvara kasutuselevõtt | Tootlikkuse kasv |
+| Laenuprogramm | Sooduslaenu pakkumine | Laenu võtmine | Ettevõte teeb investeeringu |
+| Energiatõhususe programm | Energiaauditi pakkumine | Auditi läbiviimine | Energiatarbimise vähenemine |
+| Karjäärinõustamine | Juhuslik kutse nõustamisele | Nõustamisel osalemine | Töötamine pärast lõpetamist |
+| Juhtimiskoolitus | Koolituse pakkumine | Koolitusel osalemine | Ametikõrgendus kahe aasta jooksul |
+
+Iga näite puhul tuleb eraldi põhjendada välistamispiirangut, võimalikku selektsiooni ja sekkumise üheselt defineeritavust.
+
+## Küsimused üliõpilastele
+
+1. Miks ei anna osalenud ja mitteosalenud ettevõtete võrdlus tingimata põhjuslikku mõju?
+2. Millised on Manski piirid, kui kõik ülejäänud arvud jäävad samaks, kuid koolitusel osalenud ettevõtetest on edukad 40?
+3. Millist hinnatavat suurust (ITT, LATE või ATE) peaks eelistama poliitikakujundaja, kes saab ettevõtetele koolitust pakkuda, kuid mitte osalemist kohustuslikuks teha?
+4. Miks ei ole kutse mõjul osalejate mõju ilma välistamispiiranguta punktina identifitseeritud? Millistel juhtudel võiks välistamispiirang olla rikutud?
+5. Kas positiivsest LATE-st järeldub positiivne ATE? Põhjenda arvulise näite abil.
+6. Kuidas mõjutab eeljaotuse muutmine Bayesi järeljaotust juhul, kui valim on väga suur?
+7. Miks ei ole identifitseerimispiirid sama asi mis usaldusvahemik või Bayesi usutavusvahemik?
+
+## Kirjandus
+
+- Manski, C. F. (1990). Nonparametric bounds on treatment effects. *American Economic Review*, 80(2), 319–323.
+- Imbens, G. W. ja Angrist, J. D. (1994). Identification and estimation of local average treatment effects. *Econometrica*, 62(2), 467–475.
+- Imbens, G. W. ja Rubin, D. B. (1997). Bayesian inference for causal effects in randomized experiments with noncompliance. *Annals of Statistics*, 25(1), 305–327.
+- Balke, A. ja Pearl, J. (1997). Bounds on treatment effects from studies with imperfect compliance. *Journal of the American Statistical Association*, 92(439), 1171–1176.
+- Gustafson, P. (2010). Bayesian inference for partially identified models. *International Journal of Biostatistics*, 6(2), Article 17.
+- Kline, B. ja Tamer, E. (2016). Bayesian inference in a class of partially identified models. *Quantitative Economics*, 7(2), 329–366.

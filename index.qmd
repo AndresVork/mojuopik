@@ -1,19 +1,20 @@
 # Sissejuhatus {.unnumbered}
 
-Käesolev lühikonspekt on mõeldud tutvustamaks mõju hindamise meetodeid (*causal inference*) Tartu Ülikooli majandustudengitele. Konspekt on mõeldud aine "Põhuse ja tagajärje seosed" õppematerjaliks.
+Käesolev lühikonspekt on mõeldud tutvustamaks mõju hindamise meetodeid (*causal inference*) Tartu Ülikooli majandustudengitele. Konspekt on mõeldud aine "Põhjuse ja tagajärje seosed" õppematerjaliks.
 
-Õpik annab alguses ülevaate graafilistest ja matemaatilistest abivahenditest (DAG, POM) ning seejärel keskendub mõju hindamise meetoditele majanduses. Esmalt vaadatakse, kuidas arvestada jälgitavate taustatunnuste $X$ erinevust (alloleval joonisel sinine osa). Õpik vaatab arvutamist alamrühmades, sobitamist (*matching*), regressioonimudeleid, kaalumismeetodeid ja sünteetilise kontrolli meetodit. Seejärel tutvustatakse meetodeid, kuidas elimineerida mittejälgitavate tunnuste $u$ mõju (joonisel punane ja roheline.) Esmalt vaatame paneelandmete mudeleid (DIF-DIF olemus ja nende kaasaegsed lähenemised), seejärel regressioon katkemise meetodit (RDD). Samuti anname ülevaate instrumentmuutuja meetodist.
+Õpik annab alguses ülevaate graafilistest ja matemaatilistest abivahenditest (DAG, POM) ning seejärel keskendub mõju hindamise meetoditele majanduses. Esmalt vaadatakse, kuidas arvestada jälgitavate taustatunnuste $X$ erinevust (alloleval joonisel sinine osa). Õpik vaatab arvutamist alamrühmades, sobitamist (*matching*), regressioonimudeleid, kaalumismeetodeid ja sünteetilise kontrolli meetodit. Seejärel tutvustatakse meetodeid, kuidas elimineerida mittejälgitavate tunnuste $u$ mõju (joonisel punane ja roheline.) Esmalt vaatame paneelandmete mudeleid (DIF-DIF olemus ja nende kaasaegsed lähenemised), seejärel regressiooni katkemise meetodit (RDD). Samuti anname ülevaate instrumentmuutuja meetodist.
 
 ![Õpikus kirjeldatud meetodid](images/Meetoditevalik.png){#fig-methods width="80%"}
 
-Õpiku lõpuosas on ka näited masinõppemeetodite kasutamisest, nii selgitavate tunnuste arvesse võtmisel (*causal forests*) kui ka instrumentide valimisel (LASSO). Õpikus ei käsitleta eraldi eksperimentide läbiviimise teemat.
+Õpiku lõpuosas on ka näited masinõppemeetodite kasutamisest, nii selgitavate tunnuste arvesse võtmisel (*causal forests,* LASSO) kui ka instrumentmeetodi kasutamisel (LASSO). Õpikus ei käsitleta eraldi eksperimentide läbiviimise teemat.
 
-Konspektis kasutatakse näiteid tarkvaraga R. Konspektis kasutatud näiteandmestikud on anonümiseeritud, avaandmed või simuleeritud andmed.
+Konspektis kasutatakse näiteid tarkvaraga R. Konspektis kasutatud näiteandmestikud on anonümiseeritud, simuleeritud või avaandmed.
 
 Konspekt on jooksvalt täienev õppetöö käigus.
 
 Konspekti kirjutamisel on kasutatud ka erinevate keelemudelite abi, mistõttu kõik asjad ei ole veel korrektselt viidatud algallikatele ja võib esineda veel kontrollimata apse tekstis või ebaühtlusi tähistustes eri peatükkide vahel. Seega kasutamine väljaspool TÜ majandusteaduskonna õppetööd on hetkel omal vastutusel.
 
-<!-- Konspekti valmimisele on finantsiliselt kaasa aidanud Tartu Ülikooli majandusteaduskond ja Tartu Ülikooli Sotsiaalteaduskonna arengufond. Ettevõtlusvaldkonna meetmete mõju hindamise näidete sissetoomist on toetanud Ettevõtluse ja Innovatsiooni Sihtasutus. -->
+Konspekti valmimisele on finantsiliselt kaasa aidanud Tartu Ülikooli majandusteaduskond ja Tartu Ülikooli Sotsiaalteaduskonna arengufond. 
+<!-- Ettevõtlusvaldkonna meetmete mõju hindamise näidete sissetoomist on toetanud Ettevõtluse ja Innovatsiooni Sihtasutus. -->
 
 Märkused saata meilile andres.vork\@ut.ee

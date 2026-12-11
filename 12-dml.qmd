@@ -1,6 +1,6 @@
-# Kahekordne masinõpe (DML)
+# Kahekordne masinõpe (DML) üldisemalt
 
-Kahekordne masinõpe (*Double Machine Learning (DML)*) ehk võimaldab ühendada põhjusliku mõju hindamise paindlike masinõppemeetoditega. Selle keskne idee on kasutada **ortogonaalseid momenttingimusi** (*Neyman orthogonal scores*), mis vähendavad masinõppega hinnatud abifunktsioonide (nt seos väljundtunnuse Y ja selgitavate tunnuste X, või meetmes osalemise tunnuse D ja selgitavate tunnuste X vahel) vigade mõju meid huvitava põhjusliku parameetri hinnangule (D mõju Y-le).
+Kahekordne masinõpe (*Double Machine Learning (DML)*) võimaldab ühendada põhjusliku mõju hindamise paindlike masinõppemeetoditega. Selle keskne idee on kasutada **ortogonaalseid momenttingimusi** (*Neyman orthogonal scores*), mis vähendavad masinõppega hinnatud abifunktsioonide (nt seos väljundtunnuse Y ja selgitavate tunnuste X, või meetmes osalemise tunnuse D ja selgitavate tunnuste X vahel) vigade mõju meid huvitava põhjusliku parameetri hinnangule (D mõju Y-le).
 
 DML tugineb kahele olulisele põhimõttele:
 
@@ -10,7 +10,7 @@ DML tugineb kahele olulisele põhimõttele:
 
 Näiteks, vaatame neid põhimõtteid instrumentmuutuja meetodi näitel.
 
-### Instrumentmuutuja momenttingimus
+## Instrumentmuutuja momenttingimus
 
 Oletame, et meid huvitab muutuja $D_i$ põhjuslik mõju tulemusele $Y_i$:
 
@@ -36,7 +36,7 @@ $$
 
 Koos instrumendi relevantsuse tingimusega (st, et instrument mõjutab muutujat D) võimaldab see leida IV hinnangu.
 
-### Kui mudelis on palju selgitavaid tunnuseid
+## Kui mudelis on palju selgitavaid tunnuseid
 
 Oletame nüüd, et tulemust mõjutavad lisaks endogeensele muutujale $D_i$ ka hulk eksogeensed tunnused $X_i$:
 
@@ -94,7 +94,6 @@ $$
 \sum_{i=1}^{n}\widetilde Z_i\widetilde D_i
 }
 $$
-
 
 See sarnaneb tavalise IV hinnanguga, kuid siin on muutujatest $Y$, $D$ ja $Z$ eemaldatud kontrollmuutujate $X$ mõju masinõppe abil.
 
@@ -172,13 +171,13 @@ DML ei muuda instrumentmuutuja meetodi põhjuslikke eeldusi. Endiselt on vajalik
 DML-i eelis seisneb aga selles, et kontrollmuutujate mõju saab hinnata paindlikult, säilitades sobivatel tingimustel põhjusliku parameetri statistiliseks järeldamiseks vajalikud asümptootilised omadused.
 
 ::: {.callout-tip title="Peamine järeldus"}
-**Double Machine Learning ühendab masinõppe ja ökonomeetrilise põhjusliku analüüsi.**
+**Kahekordne masinõpe ühendab masinõppe ja ökonomeetrilise põhjusliku analüüsi.**
 
 - Masinõpe hindab kontrollmuutujate (X) keerukad seosed uuritava tulemuse (Y) , poliitikameetme (D) ja instrumendi (Z) vahel.
 - Ortogonaalne momenttingimus vähendab nende hinnangute väikeste vigade mõju põhjusliku parameetri hinnangule.
 - Cross-fitting aitab vältida sama vaatluse kasutamisest treenimisel ja hindamisel tekkivat ülesobitamise mõju.
 
-Sobivate eelduste korral võimaldab see saada asümptootiliselt normaalseid põhjusliku mõju hinnanguid ka keerukate masinõppemudelite kasutamisel.
+Sobivate eelduste korral võimaldab see saada asümptootiliselt normaaljaotusega põhjusliku mõju hinnanguid ka keerukate masinõppemudelite kasutamisel.
 :::
 
 Chernozhukov, V., Chetverikov, D., Demirer, M., Duflo, E., Hansen, C., Newey, W., & Robins, J. (2018). Double/debiased machine learning for treatment and structural parameters. *The Econometrics Journal*, 21(1), C1–C68. https://doi.org/10.1111/ectj.12097

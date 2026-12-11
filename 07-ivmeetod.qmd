@@ -1,7 +1,5 @@
 # Instrumentmuutuja meetod
 
-<!-- TODO: Kontrollida, miks natuke erinvad ivreg, control function ja käsitsi 2SLS -->
-
 Selles peatükis käsitleme instrumentmuutuja meetodit, ühte peamist tööriista, mida majandusinimesed kasutavad põhjusliku mõju hindamiseks.
 
 ![Peatükis kirjeldatud meetodid](images/IVylevaade.png){#fig-ivmethods width="80%"}
@@ -506,7 +504,7 @@ Kui mõju $\beta^{IV}$ ei ole kõigi inimeste jaoks sama (esinevad heterogeensed
 
 - *never-takers* – ei osale kunagi meetmes sõltumata instrumendi väärtusest;
 - *always-takers* – alati osalevad meetmes sõltumata instrumendi väärtusest;
-- *defiers* – käituvad vastupidiselt (neid ei tohiks olla).
+- *defiers* – käituvad vastupidiselt (me eeldame LATE hindamisel, et neid ei ole).
 
 Ülejäänud rühmade kohta IV meetod otseselt infot ei anna. Ainult juhul, kui eeldame ühesugust mõju kõigile, siis on $\beta^{IV}$ võrdne keskmise mõjuga ATE.
 
@@ -560,6 +558,7 @@ Praktikas on suurim probleem leida **hea instrument**. Mõned tüüpilised allik
 - poliitikamuutused ja institutsionaalsed reeglid\
   (näiteks muutus toetuse tingimustes, mis sõltub ainult sünniaastast, piirkonnast või mõnest teisest välistunnusest);
 - ajaline varieeruvus: meetmed, mis rakenduvad erineval ajal erinevates piirkondades;
+- väline sündmus: looduskatastroof, COVID, sõda;
 - minevikuväärtused paneelandmetes (*lagged variables*), kui need on usutavalt eksogeensed;
 - randomiseeritud eksperimendid: ideaalne, “täiuslik” instrument.
 

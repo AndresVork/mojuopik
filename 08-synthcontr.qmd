@@ -717,4 +717,3 @@ mspe.test(placebos2)
 ```
 
 Mis on järeldus?
-

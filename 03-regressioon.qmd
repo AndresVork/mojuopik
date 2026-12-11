@@ -6,17 +6,17 @@ Selles peatükis vaatame, kuidas hinnata põhjuslikku mõju regressioonimudeli a
 
 Meeldetuletuseks, põhjusliku mõju leidmiseks regressioonimudeliga peab endiselt kehtima tingliku sõltumatuse eeldus (CIA - *conditional independence assumption*).
 
-$$E[Y^0 | D=1, \mathbf{X}] = E[Y^0 | D=0, \mathbf{X}]$$ ja $$E[Y^1 | D=1, \mathbf{X}] = E[Y^1 | D=0, \mathbf{X}]$$
+$$E[Y(0)| D=1, \mathbf{X}] = E[Y(0)| D=0, \mathbf{X}]$$ ja $$E[Y(1) | D=1, \mathbf{X}] = E[Y(1) | D=0, \mathbf{X}]$$
 
-See tähendab, et pärast kõigi oluliste segavate tegurite $\mathbf{X}$ ($X \rightarrow D$ ja $X \rightarrow Y$) arvesse võtmist ei ole potentsiaalsetel tulemustel $Y^0$ ja $Y^1$ ning meetmes osalemisel $D$ enam seost. Seega on meil osalejad ja mitteosalejad tehtud sarnaseks ja omavahel võrreldavaks.
+See tähendab, et pärast kõigi oluliste segavate tegurite $\mathbf{X}$ ($X \rightarrow D$ ja $X \rightarrow Y$) arvesse võtmist ei ole potentsiaalsetel tulemustel $Y(0)$ ja $Y(1)$ ning meetmes osalemisel $D$ enam seost. Seega on meil osalejad ja mitteosalejad tehtud sarnaseks ja omavahel võrreldavaks.
 
 ## Tavaline regressioonimudel
 
-Kõige lihtsam mudel eeldab, et meetme mõju $\delta$ on homogeenne, st sama kõigi $\mathbf{X}$ väärtuste korral ja aditiivne.
+Kõige lihtsam mudel eeldab, et meetme mõju $\tau$ on homogeenne, st sama kõigi $\mathbf{X}$ väärtuste korral ja aditiivne.
 
-$$Y_i = \alpha + \delta D_i + \beta_1 X_{1i} + \beta_2 X_{2i} + \dots + \epsilon_i$$
+$$Y_i = \alpha + \tau D_i + \beta_1 X_{1i} + \beta_2 X_{2i} + \dots + \epsilon_i$$
 
-$\hat{\delta}$ on hinnang keskmisele mõjule (ATE - *Average Treatment Effect*). Antud mudel tegelikult eeldab, et ATE = ATT = ATU ehk mõju on kõigile ühesugune.
+$\hat{\tau}$ on hinnang keskmisele mõjule (ATE - *Average Treatment Effect*). Antud mudel tegelikult eeldab, et ATE = ATT = ATU ehk mõju on kõigile ühesugune.
 
 Regressioonimudeli parameetrid hindame vähimruutude meetodi abil ja kasutame standardvigu, mis lubaksid ka heteroskedastiivsust (nn robustsed standardvead).
 
@@ -24,7 +24,7 @@ Sellise meetodi tugevuseks on tema lihtsus ning võimalus hinnata ka seose param
 
 Sageli paneme regressioonimudelisse sisse ka sõltuva tunnuse väärtuse enne meedet, et võtta arvesse tunnuste inertsi, näiteks inimese varasem palk või ettevõtte varasem läbimüük.
 
-$$Y_{iPost} = \alpha + \delta D_i + \beta_1 X_{1i} + \beta_2 X_{2i} + \gamma Y_{iPre} \dots + \epsilon_i$$ kus $Y_{iPost}$ on tulemus peale meedet ja $Y_{iPre}$ tulemus enne meedet.
+$$Y_{iPost} = \alpha + \tau D_i + \beta_1 X_{1i} + \beta_2 X_{2i} + \gamma Y_{iPre} \dots + \epsilon_i$$ kus $Y_{iPost}$ on tulemus peale meedet ja $Y_{iPre}$ tulemus enne meedet.
 
 See lähenemine on üsna sarnane erinevuste vahe meetodiga (*difference-in-differences*), millest tuleb eraldi juttu hiljem. Pangem aga tähele, et kui panna mudelisse viitajaga sõltuv muutuja, siis peab selle väärtus olema piisavalt enne meedet, et seda ei mõjutaks inimeste ootused meetme tuleku kohta, nii-nimetatud „*pre-treatment dip*“ (*lisada viide Ashenfelter (1978) artiklile*). Näiteks, kui töötav inimene teab, et teda varsti koondatakse ja ta peab minema kahe kuu pärast täiendõppekoolitusele, et õppida uus amet, siis juba praegusel kuul ta võib pingutada vähem ja saada vähem palka.
 
@@ -32,9 +32,9 @@ See lähenemine on üsna sarnane erinevuste vahe meetodiga (*difference-in-diffe
 
 Kui on alust arvata, et meetme mõju $D$ sõltub mõnest tunnusest $X_k$ (st mõju on heterogeenne), siis saab seda arvesse võtta lisades mudelisse interaktsiooniliikme.
 
-$$Y_i = \alpha + \delta D_i + \gamma (D_i \cdot X_{ki}) + \mathbf{X}_i \beta + \epsilon_i$$
+$$Y_i = \alpha + \tau D_i + \gamma (D_i \cdot X_{ki}) + \mathbf{X}_i \beta + \epsilon_i$$
 
-Mõju sõltub nüüd inimese tunnustest. Väärtuse $X_{ki}$ korral on seega mõju hinnang $\hat{\delta} + \hat{\gamma} X_{ki}$.
+Mõju sõltub nüüd inimese tunnustest. Väärtuse $X_{ki}$ korral on seega mõju hinnang $\hat{\tau} + \hat{\gamma} X_{ki}$.
 
 Ülal on kasutatud kompaktsemaks kirjutamiseks tähistusi, kus paksus kirjas $\mathbf{X}_i$ on selgitavate tunnuste reavektor $i$-nda inimese jaoks $(X_{1i}, X_{2i}, ...)$, ja $\beta$ on parameetrite veeruvektor $(\beta_1, \beta_2, ...)'$
 
@@ -46,9 +46,9 @@ Seda mudelit kasutades hindame CATE (*Conditional Average Treatment Effect*), st
 
 Ülaltoodud mudel eeldas, et meetmes osalemise mõju varieerub vaid ühe tunnuse lõikes. Paindlikum lähenemine lubab meetmel olla erineva mõjuga kõigi tunnuste lõikes, st me korrutame iga selgitava tunnuse $X$ läbi meetmes osalemise tunnusega $D$:
 
-$$Y_i = \alpha + \delta D_i + \mathbf{X}_i \beta  + (D_i \cdot \mathbf{X}_{i}) \gamma + \epsilon_i$$
+$$Y_i = \alpha + \tau D_i + \mathbf{X}_i \beta  + (D_i \cdot \mathbf{X}_{i}) \gamma + \epsilon_i$$
 
-See võimaldab heterogeenset funktsionaalset seost $\mathbf{X}$ ja $Y^0$ ning $Y^1$ vahel.
+See võimaldab heterogeenset funktsionaalset seost $\mathbf{X}$ ja $Y(0)$ ning $Y(1)$ vahel.
 
 Keskmise mõju leidmiseks taolisest mudelist (nt ATE), peame leidma meetmes osalemise mõju iga vaatluse jaoks ja siis leidma keskmise. Seda saab teha erinevate Ri pakettidega (vt empiirilist näidet allpool).
 
@@ -56,18 +56,18 @@ Interaktsiooniliikme lisamine igale selgitavale tunnusele on tegelikult samavä�
 
 1.  **Mudel osalejate andmetel** ($D=1$): $$Y_i = \alpha_1 + \mathbf{X}_i \beta_1 + \epsilon_{i1} \quad \text{kui } D_i=1$$
 
-    Prognoosime saadud regressioonimudeli parameetrite abile potentsiaalse tulemuse meetmes osalemise korral **kõigile** vaatlustele: $\hat{Y}^1_{i} = \hat{\alpha}_1 + \mathbf{X}_i \hat{\beta}_1$.
+    Prognoosime saadud regressioonimudeli parameetrite abile potentsiaalse tulemuse meetmes osalemise korral **kõigile** vaatlustele: $\hat{Y}_{i}(1) = \hat{\alpha}_1 + \mathbf{X}_i \hat{\beta}_1$.
 
 2.  **Mudel mitteosalejate andmetel** ($D=0$):
 
 $$Y_i = \alpha_0 + \mathbf{X}_i \beta_0 + \epsilon_{i0} \quad \text{kui } D_i=0$$
 
-Taas prognoosime **kõigile** vaatlustele potentsiaalse tulemuse meetmes mitteosalemise korral : $\hat{Y}^0_{i} = \hat{\alpha}_0 + \mathbf{X}_i \hat{\beta}_0$.
+Taas prognoosime **kõigile** vaatlustele potentsiaalse tulemuse meetmes mitteosalemise korral : $\hat{Y}_{i}(0) = \hat{\alpha}_0 + \mathbf{X}_i \hat{\beta}_0$.
 
-3.  **Mõju arvutamine** : Mõju hinnang iga isiku jaoks on prognoositud potentsiaalsete tulemuste erinevus: $\hat{\Delta}_i = \hat{Y}^1_{i} - \hat{Y}^0_{i}$. Arvutades välja nende erinevuste keskmised väärtused erinevates rühmades, saame leida meid huvitavad näitajad.
-    -   ATE (kogu populatsiooni keskmine): $\text{ATE} = \frac{1}{N} \sum_{i=1}^N \hat{\Delta}_i$
-    -   ATT (meetmes tegelikult osalejate keskmine): $\text{ATT} = \frac{1}{N_T} \sum_{i: D_i=1} \hat{\Delta}_i$
-    -   ATU (võrdlusrühma keskmine, kui nad oleks osalenud): $\text{ATU} = \frac{1}{N_C} \sum_{i: D_i=0} \hat{\Delta}_i$,
+3.  **Mõju arvutamine** : Mõju hinnang iga isiku jaoks on prognoositud potentsiaalsete tulemuste erinevus: $\hat{\tau}_i = \hat{Y}_{i}(1) - \hat{Y}_{i}(0)$. Arvutades välja nende erinevuste keskmised väärtused erinevates rühmades, saame leida meid huvitavad näitajad.
+    - ATE (kogu populatsiooni keskmine): $\text{ATE} = \frac{1}{N} \sum_{i=1}^N \hat{\tau}_i$
+    - ATT (meetmes tegelikult osalejate keskmine): $\text{ATT} = \frac{1}{N_T} \sum_{i: D_i=1} \hat{\tau}_i$
+    - ATU (võrdlusrühma keskmine, kui nad oleks osalenud): $\text{ATU} = \frac{1}{N_C} \sum_{i: D_i=0} \hat{\tau}_i$,
 
 kus $N$, $N_T$ ja $N_C$ on vastavalt vaatluste arv kokku, osalusrühmas ja võrdlusrühmas.
 
@@ -81,35 +81,23 @@ Eelnevat toodud lähemist nimetatakse ka G-arvutuseks (*G-computation*). See on 
 
 ## Empiiriline näide
 
-Me kasutame näidisandmetena Poliitikauuringute Keskuse Praxis 2002. aastal läbiviidud uuringut aktiivse tööpoliitika mõju hindamise kohta. (Vt Leetmaa, R., Võrk, A., Eamets, R., Sõstra, K. (2003) *Aktiivse tööpoliitika tulemuslikkuse analüüs Eestis*. Tallinn: Praxis, 108 lk. Vt ka: [Praxis töö](https://www.praxis.ee/tood/aktiivse-toopoliitika-tulemuslikkuse-hindamine-eestis/) ja [Leetmaa & Võrk (2004)](https://www.researchgate.net/publication/268371718_Evaluation_of_Active_Labour_Market_Programmes_in_Estonia))
+Me kasutame näidisandmetena anonümiseeritud küsitlusandmestikku Poliitikauuringute Keskuse Praxis 2002. aastal läbiviidud uuringust aktiivse tööpoliitika mõju hindamise kohta . (Vt Leetmaa, R., Võrk, A., Eamets, R., Sõstra, K. (2003) *Aktiivse tööpoliitika tulemuslikkuse analüüs Eestis*. Tallinn: Praxis, 108 lk. Vt ka: [Praxis töö](https://www.praxis.ee/tood/aktiivse-toopoliitika-tulemuslikkuse-hindamine-eestis/) ja [Leetmaa & Võrk (2004)](https://www.researchgate.net/publication/268371718_Evaluation_of_Active_Labour_Market_Programmes_in_Estonia))
 
-Anonümiseeritud andmestik asub failis:\
-<http://kodu.ut.ee/~avork/files/oppetoo/micro/atp.csv>
-
-### Muutujate selgitused
+\
+Muutujate selgitused
 
 | Muutuja | Selgitus |
-|---------------------|---------------------------------------------------|
+|-----------------------|-------------------------------------------------|
 | `training` | Tunnus kas sai tööturukoolitust või ei 2000. aasta esimeses pooles |
-| `nwage` | Netopalk 2002. aasta septembris. (Tegelikult on tegemist kroonidega, aga all tekstis kasutan sageli eurot) |
+| `nwage` | Netopalk 2002. aasta septembris. (Tegelikult on tegemist kroonidega, aga all tekstis kasutan sageli eurot.) |
 | `employed` | Hõiveseisund 2002. aasta septembris (1 – hõivatud, 0 – töötu või mitteaktiivne) |
-| `status` | Tööturustaatus 2002. aasta septembris (1 – hõivatud, 2 – töötu, 3 – mitteaktiivne) |
-| `kaal` | Vaatluse statistiline kaal |
 | `male` | Mees (1), naine (0) |
 | `est` | Eestlane (1), mitte-eestlane (0) |
 | `age` | Vanus aastates 2002. aastal |
-| `langest` | Kas oskab eesti keelt? (1 - oskab, 0 - ei oska) |
 | `emplbefore` | Kas oli töökogemus enne töötuks registreerimist 2000. aastal? (1 - oli, 0 - ei olnud) |
 | `educ` | Haridustase: 1 – ISCED 0,1,2 (põhiharidus); 2 – ISCED 3 (keskharidus); 3 – ISCED 3,4 (kutsekeskharidus); 4 – ISCED 5,6 (kõrgharidus) |
-| `county` | Maakond: Tallinn, Viljandimaa, Tartumaa, Ida-Virumaa |
+| `county` | Maakond |
 | `town` | Elab linnas (1) või maal (0) |
-| `children` | Laste arv töötuks registreerimise hetkel |
-| `marital` | Perekonna seis töötuks registreerimise hetkel: 0 – vallaline; 1 – abielus; 2 – vabaabielu; 3 – lahutatud; 4 – lesk |
-| `training1` | Osalusrühm tingimusel, et ei nõutud tõendit hilisema töö saamise kohta – kellelt nõuti, neil puuduv väärtus |
-| `training2` | Võrdlusgrupp, kes soovisid, kuid ei saanud/soovinud osaleda mingil põhjusel |
-| `training3` | Kombinatsioon training2 ja training3: need osalusgrupist, kellelt ei nõutud töökohta; need võrdlusgrupist, kes uurisid koolitust, kuid ei osalenud |
-| `training4` | Koolituse osalusrühmas ja võrdlusrühmas mõlemas ainult need, kes ise uurisid |
-| `training5` | Koolituse põhirühmas ja võrdlusrühmas mõlemas ainult need, kes ise uurisid ja kellelt ei nõutud tõendit |
 
 ### Vajalikud paketid
 
@@ -437,12 +425,12 @@ boot.ci(
 
 Tulemuseks on erinevad usaldusvahemikud:
 
--   Normal - kasutab normaaljaotuse eeldust ja leiab usalduspiirid kui pluss-miinus 1.96 korda simuleeritud standardviga. See on lihtne, aga eeldab, et jaotus on sümmeetriline.
+- Normal - kasutab normaaljaotuse eeldust ja leiab usalduspiirid kui pluss-miinus 1.96 korda simuleeritud standardviga. See on lihtne, aga eeldab, et jaotus on sümmeetriline.
 
--   Percentile - leiab simuleeritud andmetest 95%lise usalduspiiri võttes mõlemast jaotuse otsast 2.5% vaatlusi maha. See sobib hästi, kui jaotus on ebasümmeetriline.
+- Percentile - leiab simuleeritud andmetest 95%lise usalduspiiri võttes mõlemast jaotuse otsast 2.5% vaatlusi maha. See sobib hästi, kui jaotus on ebasümmeetriline.
 
--   Basic - võtab esialgse "percentile" usalduspiirid ja paneb selle esialgse punkthinnangu ümber.
+- Basic - võtab esialgse "percentile" usalduspiirid ja paneb selle esialgse punkthinnangu ümber.
 
--   BCa - "bias corrected" ja "accelerated" - parandab "percentile" usalduspiire. Võiks pidada parimaks lähenemiseks. Nihutab protsentiile.
+- BCa - "bias corrected" ja "accelerated" - parandab "percentile" usalduspiire. Võiks pidada parimaks lähenemiseks. Nihutab protsentiile.
 
 Taolist lähenemist saame kasutada palju keerulisemate mudelite puhul.

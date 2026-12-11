@@ -260,7 +260,7 @@ See tähendab, et oleme eemaldanud (*partial out*) $X$-de mõju nii tulemusest k
 Mõju hindamisel eeldame endiselt tinglikku sõltumatust (CIA)
 
 $$
-(Y^0_i, Y^1_i) \perp D_i \mid X_i
+(Y_i(0), Y_i(1)) \perp D_i \mid X_i
 $$ Kui see eeldus kehtib, siis on meetme keskmine mõju identifitseeritud mudelis
 
 $$
@@ -429,19 +429,19 @@ siis muutub klassikaline 2SLS ebastabiilseks. Siin tulebki appi LASSO, mis aitab
 
 ### Jääkide meetod IV-kontekstis
 
-LASSOga IV-metoodika põhineb jääkide ideel, mida vaatasime eelnevalt, kuid nüüd rakendame seda nii $Y$, \$D kui ka $Z$ suhtes.
+LASSOga IV-metoodika põhineb jääkide ideel, mida vaatasime eelnevalt, kuid nüüd rakendame seda nii $Y$, $D$ kui ka $Z$ suhtes.
 
 Üldised sammud:
 
 1.  Leia post-LASSOga jääkliikmed $Y$ seosest $X$ suhtes:
 
-$$\hat{m}_Y(X_i) = \hat{\mathbb{E}}[Y_i \mid X_i], \quad rY_i = Y_i - \hat{m}_Y(X_i)$$ 2. Leia post-LASSOga jääkliikmed (D) seosest (X) suhtes:
+$$\hat{m}_Y(X_i) = \hat{\mathbb{E}}[Y_i \mid X_i], \quad rY_i = Y_i - \hat{m}_Y(X_i)$$ 2. Leia post-LASSOga jääkliikmed $D$ seosest $X$ suhtes:
 
-$$ \hat{m}_D(X_i) = \hat{\mathbb{E}}[D_i \mid X_i], \quad rD_i = D_i - \hat{m}_D(X_i)$$ 3. Leia LASSOga jääkliikmed (Z) seosest (X) suhtes:
+$$ \hat{m}_D(X_i) = \hat{\mathbb{E}}[D_i \mid X_i], \quad rD_i = D_i - \hat{m}_D(X_i)$$ 3. Leia LASSOga jääkliikmed $Z$ seosest $X$ suhtes:
 
 $$ \hat{m}_Z(X_i) = \hat{\mathbb{E}}[Z_i \mid X_i], \quad rZ_i = Z_i - \hat{m}_Z(X_i)$$
 
-Kui instrumente on mitu, tehakse see iga Z jaoks eraldi.
+Kui instrumente on mitu, tehakse see iga $Z$ jaoks eraldi.
 
 4.  Rakenda IV regressioonimudelit jääkide vahel. Kahesammulisena tehes oleks see järgmine: (päriselt teeb arvuti selle maatriksarvutusena korraga)
 
@@ -489,23 +489,22 @@ Tulemuseks on hinnang $\hat{\alpha}$, mis kirjeldab muutuja D mõju Y-le, võtte
 
 LASSOga IV-lähenemine sobib eriti siis, kui:
 
-- instrumente ja kontrollmuutujaidon palju, sh paljud võimalikud interaktsioonid ja polünoomid;
+- instrumente ja kontrollmuutujaid on palju, sh paljud võimalikud interaktsioonid ja polünoomid;
 - eeldame, et tegelik „tõeline“ mudel on hõre (*sparse*), st vaid väike osa tunnustest omab olulist mõju;
 - soovime teha põhjuslikku järeldamist, mitte leida prognoosimudelit.
 
-Oluline on:
+Oluline on sellisel juhul:
 
-- kasutada teooriapõhist $\lambda$ valikut (mis ongi Ri käsu `rlasso` vaikeseaded),
-- kontrollida instrumentide tugevust (esimese sammu F-statistika jmt),
-- mitte tugineda ainult CV-põhisele glmnet-LASSOle, kui eesmärk on põhjuslik mõju.
+- kasutada pigem teooriapõhist $\lambda$ valikut (mis ongi Ri käsu `rlasso` vaikeseaded),
+- kontrollida instrumentide tugevust (esimese sammu F-statistik jmt).
 
-## Double machine learning ja laiendused
+## LASSO kui kahekordne masinõppe meetod
 
-Jääkide meetod ja topeltvalik on erijuhud üldisemast **double machine learning** (DML) raamistikust, kus:
+Jääkide meetod ja topeltvalik on erijuhud üldisemast kahekordsest masinõppe raamistikust (double machine learning, DML), kus:
 
 - $Y$ ja $D$ seosed $X$-dega modelleeritakse masinõppega (LASSO, juhumetsad, boosting, närvivõrgud),
 - meetme mõju hinnatakse seejärel regressiooniga jääkide vahel,
-- andmed jagatakse sageli osadeks, et vähendada üle-sobitamise nihet (cross-fitting).
+- andmed jagatakse sageli osadeks, et vähendada üle-sobitamise nihet (*cross-fitting*).
 
 Üldine idee:
 
@@ -542,7 +541,7 @@ Kokkuvõtlikud juhised:
   - kasuta kas:
     - jääkide meetodit *(partialling out*),
     - topeltvalikut (*double selection*),
-    - või jääkide meetodit instrumentmuutuja jaoks (`rlassoIV`).
+    - või vajadusel jääkide meetodit instrumentmuutuja jaoks (`rlassoIV`).
 
 - Jääkide meetod:
 
@@ -576,10 +575,10 @@ require(hdm)    # LASSO mõju hindamiseks
 
 ### LASSOga prognoosimine
 
-Analüüsime tööpoliitika meetme mõju inimese palgale.
+Analüüsime tööpoliitika meetme mõju töötu olnud inimese palgale. Kasutame selleks kunstlikke andmeid
 
 ```{r}
-load(url("http://kodu.ut.ee/~avork/files/oppetoo/pohjustagajarg/atp.RData"))
+load(url("http://kodu.ut.ee/~avork/files/oppetoo/pohjustagajarg/atpml.RData"))
 
 ```
 
@@ -587,15 +586,17 @@ Teeme andmemaatriksid
 
 ```{r}
 #sõltuvad tunnused
+#Hõivatus 24 kuud peale töötuks jäämist
 employed <- atp$employed24
+#Palk 24 kuud peale töötuks jäämist
 wage <- atp$wage24
 
-#Meetme muutuja
+#Koolituses osalemine töötuse perioodil
 training <- atp$training
 
 #selgitavad tunnused
-# workload jääb ka välja, see instrument
-xw <- model.matrix(~ training + year + age + gender + collar + immigrant + rural + region + educ + lastemp + benefit, data = atp)
+# workload jääb ka välja, seda kasutame hiljem võimaliku instrumendina
+xw <- model.matrix(~ training + year + age + gender + collar + immigrant + rural + region + educ + benefit, data = atp)
 #viskame vabaliikme välja, selle paneb mudel is
 xw <- xw[, colnames(xw) != "(Intercept)", drop = FALSE]
 
@@ -614,7 +615,11 @@ lassomodel
 
 ```
 
-Kus - Df - nullist erinevate parameetrite arv (lisaks vabaliikmele) - %Dev - mitu protsenti mudel kirjeldab ära sõltuvas muutujas - valimisisene $R^2$ - Lambda - karistusteguri väärtus
+Kus
+
+- Df - nullist erinevate parameetrite arv (lisaks vabaliikmele)
+- %Dev - mitu protsenti mudel kirjeldab ära sõltuvas muutujas - valimisisene $R^2$
+- Lambda - karistusteguri väärtus
 
 Näiteks, vaatame, mis tunnuseid jäid sisse, kui lambda on 8 p
 
@@ -714,7 +719,7 @@ summary(postlassools)
 
 ```
 
-Näeme, et tööturukoolituses osalemine suurendab töötasu 24 kuud peale töötust 116 eurot.
+Näeme, et tööturukoolituses osalemine suurendab töötasu 24 kuud peale töötust ca 116 eurot.
 
 LASSO ja post-LASSO hinnangute võrdlemisest on ka kohe näha, kuidas LASSO kordajad on nulli suunas nihkega.
 
@@ -785,7 +790,7 @@ summary(full.fit)$coef["training", 1:2]
 
 ```
 
-Koolituses osalemine tõstab hilisemat palka 115 eurot
+Koolituses osalemine tõstab hilisemat palka 116 eurot
 
 ## Jääkliikmete meetod OLSiga
 
@@ -867,7 +872,6 @@ summary(Effpartialwage)$coef[, 1:2]
 
 **Leidke ise mõju töötamise tõenäosusele.**
 
-
 ## Mõju hindamine LASSOga - topeltvaliku meetod
 
 (1) Vali Lasso abil kontrollmuutujad $X_{i}$, mis ennustavad väljundtunnust $Y_i$.
@@ -938,7 +942,6 @@ Sarnased efektid: koolitus tõstab hilisemat palka 124.46 eurot. Pangem tähele,
 
 **Leidke ise mõju töötamise tõenäosusele.**
 
-
 ```{r}
 #| eval: false
 #| include: false
@@ -949,15 +952,15 @@ summary(Effdoubleemployed)
 
 ### Instrument-muutuja meetod
 
-Kasutame instrumendina tunnust `workload`, mis iseloomustab Töötukassa konsultandi tööintensiivsust. Mida suurem see on, seda rohkem on ühe konsultandi kohta töötuid ja seda raskem võiks olla inimesel jõuda tööturukoolituseni.
+Kasutame instrumendina tunnust `workload`, mis iseloomustagu tööturuasutuse konsultandi tööintensiivsust. Mida suurem see on, seda rohkem on ühe konsultandi kohta töötuid ja seda raskem võiks olla inimesel jõuda tööturukoolituseni.
 
 Kasutame jääkide meetodit. Ühe käsuga teeb selle ära järgmine käsk:
 
 ```{r}
 ivlasso = rlassoIV(wage ~ training + year + age + gender + collar + 
-                     immigrant + rural + region+ educ + lastemp + benefit | 
+                     immigrant + rural + region+ educ + benefit | 
                      workload +  year + age + gender + collar + 
-                     immigrant + rural + region+ educ + lastemp + benefit, data = atp, select.X = TRUE, select.Z = FALSE)
+                     immigrant + rural + region+ educ + benefit, data = atp, select.X = TRUE, select.Z = FALSE)
 
 summary(ivlasso)
 ```
@@ -967,9 +970,9 @@ Näeme, et sellisel juhul palgal ei ole mõju koolitusele. Õppe eesmärgil teem
 ```{r}
 library(ivreg)
 #Leiame jääkliikmed
-rY = rlasso(wage ~ year + age + gender + collar + immigrant + rural + region+ educ + lastemp + benefit, data = atp)$res
-rD = rlasso(training ~ year + age + gender + collar + immigrant + rural + region+ educ + lastemp + benefit, data = atp)$res
-rZ = rlasso(workload ~ year + age + gender + collar + immigrant + rural + region+ educ + lastemp + benefit, data = atp)$res
+rY = rlasso(wage ~ year + age + gender + collar + immigrant + rural + region+ educ + benefit, data = atp)$res
+rD = rlasso(training ~ year + age + gender + collar + immigrant + rural + region+ educ + benefit, data = atp)$res
+rZ = rlasso(workload ~ year + age + gender + collar + immigrant + rural + region+ educ + benefit, data = atp)$res
 
 #Ja nüüd instrument-muutuja meetod
 tempivregmanually <- ivreg(rY ~ rD | rZ)

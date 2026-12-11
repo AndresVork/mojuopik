@@ -67,7 +67,7 @@ $$
 Osalejate kaal on ATT puhul 1. Pärast kaalumist on võrdlusrühma efektiivne piirkondlik koosseis sama mis osalejatel:
 
 | Piirkond    | Osalejaid | Võrdlusrühmas | Võrdlusrühma kaal | Kaalutud võrdlusrühm |
-|--------------|-------------:|-------------:|-------------:|---------------:|
+|---------------|--------------:|--------------:|--------------:|--------------:|
 | Põhja-Eesti |        40 |            30 |           $40/30$ |                   40 |
 | Lõuna-Eesti |        20 |            10 |           $20/10$ |                   20 |
 | **Kokku**   |    **60** |        **40** |                   |               **60** |
@@ -194,9 +194,9 @@ Näeme, et ATE, ATT ja ATU ei pea olema võrdsed. Need kasutavad erinevat **siht
 Olgu
 
 - $D_i\in\{0,1\}$ -- osalemise indikaator;
-- $Y^1_i$ -- isiku $i$ potentsiaalne tulemus osalemise korral;
-- $Y^0_i$ -- isiku $i$ potentsiaalne tulemus mitteosalemise korral;
-- $Y_i=D_iY^1_i+(1-D_i)Y^0_i$ -- vaadeldav tulemus;
+- $Y_i(1)$ -- isiku $i$ potentsiaalne tulemus osalemise korral;
+- $Y_i(0)$ -- isiku $i$ potentsiaalne tulemus mitteosalemise korral;
+- $Y_i=D_iY_i(1)+(1-D_i)Y_i(0)$ -- vaadeldav tulemus;
 - $X_i$ -- enne meetmes osalemist mõõdetud taustatunnused;
 - $p(X_i)=P(D_i=1\mid X_i)$ -- tõenäosusskoor (*propensity score*).
 
@@ -215,7 +215,7 @@ IPW tugineb samadele identifitseerimise eeldustele nagu tõenäosusskooril põhi
 **1. Tinglik sõltumatus** (*conditional independence*, *unconfoundedness*)
 
 $$
-\{Y^1,Y^0\}\perp D\mid X.
+\{Y(1),Y(0)\}\perp D\mid X.
 $$
 
 Pärast $X$ arvesse võtmist ei tohi olla järelejäänud mõõtmata segajaid, mis mõjutavad nii osalemist kui ka tulemust.
@@ -251,13 +251,13 @@ Kaalumine tasakaalustab ainult neid tunnuseid, mis on kaasatud $X$ hulka või mi
 Keskmine põhjuslik mõju kogu üldkogumis on
 
 $$
-ATE=E[Y^1-Y^0].
+ATE=E[Y(1)-Y(0)].
 $$
 
 Tingliku sõltumatuse korral saame esimese potentsiaalse tulemuse keskmise kirjutada
 
 $$
-E[Y^1]
+E[Y(1)]
 =
 E\left[\frac{DY}{p(X)}\right],
 $$
@@ -265,7 +265,7 @@ $$
 ja teise
 
 $$
-E[Y^0]
+E[Y(0)]
 =
 E\left[\frac{(1-D)Y}{1-p(X)}\right].
 $$
@@ -288,22 +288,22 @@ $$
 \begin{aligned}
 E\left[\frac{DY}{p(X)}\mid X\right]
 &=
-\frac{1}{p(X)}E[D Y^1\mid X] \\
+\frac{1}{p(X)}E[D Y(1)\mid X] \\
 &=
-\frac{P(D=1\mid X)}{p(X)}E[Y^1\mid X] \\
+\frac{P(D=1\mid X)}{p(X)}E[Y(1)\mid X] \\
 &=
-E[Y^1\mid X].
+E[Y(1)\mid X].
 \end{aligned}
 $$
 
-Viimases sammus kasutasime tinglikku sõltumatust. Keskmistades üle $X$ jaotuse saame $E[Y^1]$.
+Viimases sammus kasutasime tinglikku sõltumatust. Keskmistades üle $X$ jaotuse saame $E[Y(1)]$.
 
 ### ATT
 
 ATT on
 
 $$
-ATT=E[Y^1-Y^0\mid D=1].
+ATT=E[Y(1)-Y(0)\mid D=1].
 $$
 
 Olgu
@@ -332,7 +332,7 @@ ATT puhul ei ole osalejaid vaja ümber kaaluda: nemad **ongi sihtrühm**. Ümber
 ATU on
 
 $$
-ATU=E[Y^1-Y^0\mid D=0].
+ATU=E[Y(1)-Y(0)\mid D=0].
 $$
 
 Olgu $1-\pi=P(D=0)$. Siis
@@ -353,7 +353,7 @@ ATU puhul on mitteosalejad ise sihtrühm ning ümber kaalutakse osalejad.
 ### Kolm hinnangut ühe tabelina
 
 | Hinnatav mõju | Osaleja $(D=1)$ kaal | Mitteosaleja $(D=0)$ kaal | Sihtrühm      |
-|----------------|-----------------:|---------------------:|----------------|
+|------------------|-----------------:|-------------------:|------------------|
 | ATE           |             $1/p(X)$ |              $1/[1-p(X)]$ | kogu üldkogum |
 | ATT           |                  $1$ |           $p(X)/[1-p(X)]$ | osalejad      |
 | ATU           |      $[1-p(X)]/p(X)$ |                       $1$ | mitteosalejad |
@@ -615,7 +615,7 @@ AIPW alustab samast prognoosist, kuid **parandab prognoosi seal, kus tegelik tul
 Osalemise korral defineerime korrigeeritud potentsiaalse tulemuse
 
 $$
-\tilde Y^1_i
+\tilde Y_i(1)
 =
 \hat m_1(X_i)
 +
@@ -626,7 +626,7 @@ $$
 Mitteosalemise korral
 
 $$
-\tilde Y^0_i
+\tilde Y_i(0)
 =
 \hat m_0(X_i)
 +
@@ -641,7 +641,7 @@ $$
 =
 \frac{1}{n}\sum_{i=1}^n
 \left[
-\tilde Y^1_i-\tilde Y^0_i
+\tilde Y_i(1)-\tilde Y_i(0)
 \right].
 $$
 
@@ -707,7 +707,7 @@ $$
 \text{regressiooniga parandustermin}.
 $$
 
-Need kaks esitust on algebrailiselt täpselt samad. Esimene kuju on tavaliselt intuitiivsem, kui oleme juba õppinud regressiooniga korrigeerimist. Teine kuju näitab paremini, miks meetodi nimes on sõna **augmented**: tavalisele IPW-le lisatakse tulemusemudelist tulev parandustermin.
+Need kaks esitust on algebrailiselt täpselt samad. Esimene kuju on tavaliselt intuitiivsem, kui oleme juba õppinud regressiooniga korrigeerimist. Teine kuju näitab paremini, miks meetodi nimes on sõna *augmented*: tavalisele IPW-le lisatakse tulemusemudelist tulev parandustermin.
 
 ### Miks AIPW on topeltrobustne?
 
@@ -715,7 +715,7 @@ AIPW oluline omadus on **topeltrobustsus** (*double robustness*). Lihtsustatult:
 
 - kui osalemismudel $p(X)$ on õigesti määratud, võib tulemusemudel olla valesti määratud;
 - kui tulemusemudelid $m_1(X)$ ja $m_0(X)$ on õigesti määratud, võib osalemismudel olla valesti määratud;
-- hinnang on endiselt kooskõlaline (*consistent*), kui vähemalt üks neist kahest mudeliosast on korrektne.
+- hinnang on endiselt mõjus (*consistent*), kui vähemalt üks neist kahest mudeliosast on korrektne.
 
 Näiteks kui $p(X)$ on korrektne, siis
 
@@ -727,10 +727,10 @@ E\left[
 \mid X
 \right]
 =
-E[Y^1\mid X]
+E[Y(1)\mid X]
 $$
 
-ka siis, kui $\hat m_1(X)$ ise pole õige regressioonifunktsioon. See on tuleneb sellest, et korrektselt spetsifitseeritud $p(X)$ korral prognoosib mudel täpselt meetmes osalejate iga $X$ korral ja nad taanduvad välja.
+ka siis, kui $\hat m_1(X)$ ise pole õige regressioonifunktsioon. See on tuleneb sellest, et korrektselt spetsifitseeritud $p(X)$ korral prognoosib mudel täpselt meetmes osalejate iga $X$ korral ja nad taanduvad välja ning $\hat m_1(X)$ kaob ära.
 
 $$
 E\left[{p(X)} \mid X \right] = E\left[D \mid X \right] 
@@ -742,7 +742,7 @@ $$
 Y-m_1(X)
 $$
 
-tinglik keskmine on null ja korrigeerimistermini ootus kaob.
+tinglik keskmine on null ja korrigeerimistermini oodatav väärtus kaob ära.
 
 ::: callout-warning
 ## Topeltrobustne ei tähenda „vigade suhtes immuunne”
@@ -883,7 +883,7 @@ ess <- function(w) {
 ess(atp$ate_w)
 ```
 
-Soovi korral saab tasakaalu kontrollida paketiga `cobalt`, mida kasutasime ka sobitamise juures.
+Soovi korral saab tasakaalu kontrollida paketiga `cobalt`.
 
 ```{r}
 #| eval: false
@@ -920,7 +920,7 @@ c(
 )
 ```
 
-Selle andmestiku varasemas analüüsis saime ligikaudu
+Saame:
 
 $$
 \widehat{ATE}_{H}=0.1055,
@@ -945,7 +945,7 @@ ate_ipw_ht <- mean(
 ate_ipw_ht
 ```
 
-Sama andmestiku varasemas analüüsis oli tulemuseks ligikaudu
+Leiame:
 
 $$
 \widehat{ATE}_{HT}=0.1015.
@@ -1130,7 +1130,7 @@ $$
 
 Kõigi nende meetodite puhul jäävad keskseks samad küsimused: kas oleme mõõtnud olulised segajad, kas rühmadel on piisav kattuvus ning kas kaalumine tõepoolest tasakaalustab taustatunnused.
 
-## Kontrollküsimused
+## Kontrollküsimused tudengile mõtlemiseks
 
 1.  Miks on ATT korral osalejate kaal 1?
 2.  Miks saab ATT võrdlusrühma kaalu $p(X)/(1-p(X))$ tõlgendada kui täpse sobitamise rühmasuuruste suhet?
@@ -1209,7 +1209,7 @@ Kõige suurema ATE-kaalu saavad B ja C. B on osaleja, kelle osalemistõenäosus 
 
 ### Kirjandus
 
-TODO:! Kontrollida
+*TODO:! Kontrollida*
 
 Hájek, J. (1971). Comment on “an essay on the logical foundations of survey sampling”. In Godambe, V. P. and Sprott, D. A., editors, Foundations of Statistical Inference, pages 236–242. Holt, Rinehart and Winston.
 

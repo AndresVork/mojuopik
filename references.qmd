@@ -1,4 +1,500 @@
-# References {.unnumbered}
+# Kasutatud kirjandus {.unnumbered}
 
-::: {#refs}
-:::
+## Algallikad QMD-failide kaupa {.unnumbered}
+
+Iga failirühma juures on neli kuni viis allikat. Märksõna viite järel näitab, millist osa peatükist allikas toetab. Meetodite ajaloo juures on nii esmatutvustusi, varaseid rakendusi kui ka hilisemaid metoodilisi täiendusi. Eesti ja ettevõtlusmeetmete lisades on valitud empiirilised rakendused.
+
+### Identifitseerimine {#allikad-01-identifitseerimine .unnumbered}
+
+`01-identifitseerimine.qmd`
+
+- [Wright, 1928](#allikas-wright28) — Nõudlus ja pakkumine
+- [Rubin, 1974](#allikas-rub74) — Potentsiaalsed tulemused
+- [Heckman, 1979](#allikas-heck79) — Valikunihe
+- [LaLonde, 1986](#allikas-lal86) — Tööturukoolitus
+- [Imbens & Angrist, 1994](#allikas-ia94) — Lokaalne mõju
+
+### Põhjuslikud graafid {#allikad-02-dag .unnumbered}
+
+`02-dag.qmd`
+
+- [Wright, 1921](#allikas-wright21) — Rajaanalüüs
+- [Berkson, 1946](#allikas-berk46) — Põrgutist tingitud valikunihe
+- [Pearl, 1995](#allikas-pearl95) — Tagauksekriteerium
+- [Jöreskog, 1969](#allikas-jor69) — Kinnitav faktoranalüüs
+
+### Potentsiaalsete tulemuste mudel {#allikad-02-pomate .unnumbered}
+
+`02-pomate.qmd`
+
+- [Splawa-Neyman, 1923/1990](#allikas-ney90) — Randomiseeritud katsed
+- [Roy, 1951](#allikas-roy51) — Enesevalik
+- [Quandt, 1958](#allikas-qu58) — Kahe režiimiga regressioon
+- [Rubin, 1974](#allikas-rub74) — Vaatlusuuringud
+- [Imbens & Angrist, 1994](#allikas-ia94) — LATE
+
+### Regressiooniga kohandamine {#allikad-03-regressioon .unnumbered}
+
+`03-regressioon.qmd`
+
+- [Frisch & Waugh, 1933](#allikas-fwl33) — Osaregressioon
+- [Rubin, 1974](#allikas-rub74) — Kohandamine vaatlusuuringutes
+- [Robins, 1986](#allikas-robs86) — G-arvutus
+- [Lin, 2013](#allikas-lin13) — Regressioon interaktsioonidega
+- [Efron, 1979](#allikas-efron79) — Bootstrap
+
+### Juurdekasvude erinevus {#allikad-04-difdif .unnumbered}
+
+`04-difdif.qmd`
+
+- [Snow, 1855](#allikas-snow55) — Ajalooline eelkäija
+- [Card & Krueger, 1994](#allikas-ck94) — Miinimumpalga rakendus
+- [Goodman-Bacon, 2021](#allikas-gb21) — TWFE kaalud
+- [Callaway & Sant’Anna, 2021](#allikas-cs21) — Rühma- ja ajapõhised mõjud
+- [Sun & Abraham, 2021](#allikas-sa21) — Sündmusuuring
+
+### Regressiooni katkemine {#allikad-05-rdd .unnumbered}
+
+`05-rdd.qmd`
+
+- [Thistlethwaite & Campbell, 1960](#allikas-tc60) — Algne disain
+- [Hahn et al., 2001](#allikas-hahn01) — Järsu ja hägusa disaini identifitseerimine
+- [McCrary, 2008](#allikas-mcc08) — Tihedustest
+- [Calonico et al., 2014](#allikas-cct14) — Robustsed usaldusvahemikud
+
+### Ruumiline RDD {#allikad-05-ruumiline-rdd .unnumbered}
+
+`05-ruumiline-rdd.qmd`
+
+- [Black, 1999](#allikas-black99) — Koolipiirid
+- [Dell, 2010](#allikas-dell10) — Kaevandustöö kohustuse piir
+- [Dube et al., 2010](#allikas-dube10) — Osariigipiirid DiD-võrdluses
+- [Keele & Titiunik, 2015](#allikas-keele15) — Disaini formaliseerimine
+
+### Regressiooni katkemine ajas {#allikad-06-rdit .unnumbered}
+
+`06-rdit.qmd`
+
+- [Box & Tiao, 1975](#allikas-box75) — Katkestatud aegrida
+- [Davis, 2008](#allikas-davis08) — Varane rakendus sõidupiirangutele
+- [Auffhammer & Kellogg, 2011](#allikas-ak11) — Varane rakendus kütuseregulatsioonile
+- [Hausman & Rapson, 2018](#allikas-hr18) — RDiT metoodiline käsitlus
+
+### Sobitamine {#allikad-06-sobitamine .unnumbered}
+
+`06-sobitamine.qmd`
+
+- [Mahalanobis, 1936](#allikas-mah36) — Mahalanobise kaugus
+- [Rubin, 1973](#allikas-rub73) — Sobitamine vaatlusuuringutes
+- [Rosenbaum & Rubin, 1983](#allikas-rr83) — Tõenäosusskoor
+- [Abadie & Imbens, 2006](#allikas-ai06) — Lähima naabri hinnangute omadused
+
+### IPW ja AIPW {#allikad-07-ipw-aipw .unnumbered}
+
+`07-ipw-aipw.qmd`
+
+- [Horvitz & Thompson, 1952](#allikas-ht52) — Pöördtõenäosusega kaalumise alus
+- [Hájek, 1971](#allikas-haj71) — Normaliseeritud kaalumine
+- [Rosenbaum & Rubin, 1983](#allikas-rr83) — Tõenäosusskoor
+- [Robins et al., 1994](#allikas-rrz94) — Laiendatud kaalumishinnangud
+- [Bang & Robins, 2005](#allikas-br05) — Topeltrobustsus
+
+### Instrumentmuutuja meetod {#allikad-07-ivmeetod .unnumbered}
+
+`07-ivmeetod.qmd`
+
+- [Wright, 1928](#allikas-wright28) — Varane IV rakendus
+- [Wald, 1940](#allikas-wald40) — Waldi hinnangu eelkäija
+- [Basmann, 1957](#allikas-bas57) — Kaheastmeline hindamine
+- [Imbens & Angrist, 1994](#allikas-ia94) — LATE
+- [Angrist et al., 1996](#allikas-aih96) — IV potentsiaalsete tulemuste raamistikus
+
+### Sünteetiline kontroll {#allikad-08-synthcontr .unnumbered}
+
+`08-synthcontr.qmd`
+
+- [Abadie & Gardeazabal, 2003](#allikas-ag03) — Algne rakendus Baskimaal
+- [Abadie et al., 2010](#allikas-adh10) — California tubakapoliitika ja platseebovõrdlus
+- [Abadie et al., 2015](#allikas-adh15) — Saksamaa taasühinemine
+- [Doudchenko & Imbens, 2016](#allikas-di16) — Kaalupiirangute üldistus
+
+### Sünteetiline DiD {#allikad-09-synthdid .unnumbered}
+
+`09-synthdid.qmd`
+
+- [Arkhangelsky et al., 2021](#allikas-ark21) — Algne SDID hinnang ja rakendus
+- [Card & Krueger, 1994](#allikas-ck94) — Klassikaline DiD rakendus
+- [Abadie et al., 2010](#allikas-adh10) — Sünteetiline kontroll California andmetel
+- [Doudchenko & Imbens, 2016](#allikas-di16) — DiD ja sünteetilise kontrolli ühisraamistik
+- [Athey et al., 2021](#allikas-athey21) — Maatriksi täiendamine
+
+### Kohandatud sünteetiline kontroll {#allikad-09-synthascm .unnumbered}
+
+`09-synthascm.qmd`
+
+- [Ben-Michael et al., 2021](#allikas-bfr21) — Algne ASCM hinnang ja rakendus
+- [Abadie et al., 2010](#allikas-adh10) — Sünteetiline kontroll California andmetel
+- [Abadie & Gardeazabal, 2003](#allikas-ag03) — Sünteetilise kontrolli varane rakendus
+- [Hoerl & Kennard, 1970](#allikas-ridge70) — Kantregressioon
+- [Doudchenko & Imbens, 2016](#allikas-di16) — Sünteetilise kontrolli kaalupiirangute üldistus
+
+### Otsustuspuud ja kausaalmets {#allikad-09-masinope-kausaalmets .unnumbered}
+
+`09-masinope-kausaalmets.qmd`
+
+- [Breiman et al., 1984](#allikas-cart84) — Klassifitseerimis- ja regressioonipuud
+- [Breiman, 2001](#allikas-brei01) — Juhumets
+- [Athey & Imbens, 2016](#allikas-athey16) — Ausad põhjuslikud puud
+- [Wager & Athey, 2018](#allikas-wa18) — Kausaalmets
+- [Athey et al., 2019](#allikas-grf19) — Üldistatud juhumets
+
+### LASSO mõju hindamisel {#allikad-10-mllasso .unnumbered}
+
+`10-mllasso.qmd`
+
+- [Hoerl & Kennard, 1970](#allikas-ridge70) — Kantregressioon
+- [Tibshirani, 1996](#allikas-tib96) — LASSO
+- [Zou & Hastie, 2005](#allikas-zou05) — Elastic net
+- [Belloni et al., 2014](#allikas-bell14) — Topeltvalik
+- [Belloni et al., 2012](#allikas-bell12) — LASSO instrumentide valikul
+
+### Kavandatud teemad {#allikad-11-tehajaideed .unnumbered}
+
+`11-tehajaideed.qmd`
+
+- [Hirano & Imbens, 2004](#allikas-hir04) — Pideva sekkumise tõenäosusskoor
+- [Imai & van Dyk, 2004](#allikas-imai04) — Üldistatud tõenäosusskoor
+- [McCrary, 2008](#allikas-mcc08) — RDD tihedustest
+- [Keele & Titiunik, 2015](#allikas-keele15) — Ruumiline RDD
+- [Gavrilova et al., 2025](#allikas-gav25) — DiD-kausaalmets paneelandmetele
+
+### DML ja ortogonaalne IV {#allikad-12-dml .unnumbered}
+
+`12-dml.qmd`, `13-dml.qmd`
+
+- [Chernozhukov et al., 2018](#allikas-dml18) — DML ja ristsobitamine
+- [Neyman, 1959](#allikas-ney59) — Ortogonaalsuse statistiline eelkäija
+- [Robinson, 1988](#allikas-robin88) — Semiparameetriline jääkide meetod
+- [Newey, 1994](#allikas-new94) — Abifunktsioonide mõju asümptootikale
+- [Belloni et al., 2012](#allikas-bell12) — Paljude instrumentidega IV
+
+### Eesti empiirilised rakendused {#allikad-eesti-mojuhindamised .unnumbered}
+
+`eesti_mojuhindamised.qmd`
+
+- [Leetmaa et al., 2015](#allikas-leet15) — Täiskasvanute koolitus
+- [Ferraro et al., 2023](#allikas-ferr23) — Innovatsioonitoetused
+- [Vildo & Masso, 2009](#allikas-vildo09) — Starditoetused
+- [Hartšenko & Sauga, 2013](#allikas-hart13) — VKEde rahastamine
+- [Tinits & Fey, 2022](#allikas-tin22) — Eksporditoetuste ajastus
+
+### Õpiku põhilised meetodid {#allikad-index .unnumbered}
+
+`index.qmd`
+
+- [Pearl, 1995](#allikas-pearl95) — Graafiline identifitseerimine
+- [Rubin, 1974](#allikas-rub74) — Potentsiaalsed tulemused
+- [Card & Krueger, 1994](#allikas-ck94) — DiD
+- [Thistlethwaite & Campbell, 1960](#allikas-tc60) — RDD
+- [Wright, 1928](#allikas-wright28) — IV
+
+### Valikunihe ja mõju heterogeensus {#allikad-jaagid .unnumbered}
+
+`jaagid.qmd`
+
+- [Roy, 1951](#allikas-roy51) — Enesevalik ja erinevad tulemused
+- [Rubin, 1974](#allikas-rub74) — Mõju definitsioon
+- [Heckman, 1979](#allikas-heck79) — Valikunihe
+- [Rosenbaum & Rubin, 1983](#allikas-rr83) — Tingimuslik võrreldavus
+
+### Ettevõtlusmeetmete empiirilised rakendused {#allikad-lisa-eis-ettevotlusmeetmete-mojuhindamine .unnumbered}
+
+`lisa_eis_ettevotlusmeetmete_mojuhindamine.qmd`
+
+- [Bruhn et al., 2018](#allikas-bruhn18) — Randomiseeritud nõustamiskatse
+- [Bronzini & Iachini, 2014](#allikas-bron14) — Teadus- ja arendustoetuste RDD
+- [Criscuolo et al., 2019](#allikas-cr19) — Regionaalpoliitika IV
+- [Ferraro et al., 2023](#allikas-ferr23) — Eesti innovatsioonitoetuste kaalumine
+- [Hanson & Rohlin, 2024](#allikas-hanrod24) — Ettevõtlustoetuste sünteetiline kontroll
+
+### Põhimõisted ja valemid {#allikad-pohimoistedkordamiseks .unnumbered}
+
+`pohimoistedkordamiseks.qmd`, `pohimoistedkordamiseks_ver2.qmd`, `ritabelitenamoisted.qmd`, `valemideksamiks.qmd`
+
+- [Rubin, 1974](#allikas-rub74) — Potentsiaalsed tulemused
+- [Pearl, 1995](#allikas-pearl95) — DAG
+- [Card & Krueger, 1994](#allikas-ck94) — DiD
+- [Thistlethwaite & Campbell, 1960](#allikas-tc60) — RDD
+- [Rosenbaum & Rubin, 1983](#allikas-rr83) — Sobitamine
+
+### Põhjuslikud graafid {#allikad-testpold .unnumbered}
+
+`testpold.qmd`
+
+- [Wright, 1921](#allikas-wright21) — Rajaanalüüs
+- [Berkson, 1946](#allikas-berk46) — Põrgutist tingitud valikunihe
+- [Pearl, 1995](#allikas-pearl95) — Graafiline identifitseerimine
+- [Rubin, 1974](#allikas-rub74) — Potentsiaalsed tulemused
+
+### Harjutused potentsiaalsete tulemuste kohta {#allikad-jaagid-02-pohimoisted-ylesanded .unnumbered}
+
+`jaagid/02-pohimoisted_ylesanded.qmd`, `jaagid/testpold2.qmd`
+
+- [Splawa-Neyman, 1923/1990](#allikas-ney90) — Randomiseerimine
+- [Roy, 1951](#allikas-roy51) — Enesevalik
+- [Rubin, 1974](#allikas-rub74) — Potentsiaalsed tulemused
+- [Rosenbaum & Rubin, 1983](#allikas-rr83) — Tingimuslik võrreldavus
+
+### Potentsiaalsete tulemuste mudeli varasem versioon {#allikad-jaagid-02-pom-valealgne .unnumbered}
+
+`jaagid/02-pom_valealgne.qmd`
+
+- [Splawa-Neyman, 1923/1990](#allikas-ney90) — Randomiseerimine
+- [Roy, 1951](#allikas-roy51) — Enesevalik
+- [Quandt, 1958](#allikas-qu58) — Kahe režiimiga regressioon
+- [Rubin, 1974](#allikas-rub74) — Potentsiaalsed tulemused
+- [Imbens & Angrist, 1994](#allikas-ia94) — LATE
+
+### DiD varasem versioon {#allikad-jaagid-04-difdif-taiendatud .unnumbered}
+
+`jaagid/04-difdif-taiendatud.qmd`
+
+- [Snow, 1855](#allikas-snow55) — Ajalooline eelkäija
+- [Card & Krueger, 1994](#allikas-ck94) — Miinimumpalga rakendus
+- [Goodman-Bacon, 2021](#allikas-gb21) — TWFE kaalud
+- [Callaway & Sant’Anna, 2021](#allikas-cs21) — Rühma- ja ajapõhised mõjud
+- [Sun & Abraham, 2021](#allikas-sa21) — Sündmusuuring
+
+### LASSO varasem versioon {#allikad-jaagid-10-mllasso-ennevalemitelihtsustamist .unnumbered}
+
+`jaagid/10-mllasso_ennevalemitelihtsustamist.qmd`
+
+- [Hoerl & Kennard, 1970](#allikas-ridge70) — Kantregressioon
+- [Tibshirani, 1996](#allikas-tib96) — LASSO
+- [Belloni & Chernozhukov, 2013](#allikas-bc13) — Post-LASSO
+- [Belloni et al., 2014](#allikas-bell14) — Topeltvalik
+- [Belloni et al., 2012](#allikas-bell12) — Instrumentide valik
+
+### Põhjuslikud graafid ja nende näited {#allikad-jaagid-dag-quarto-peatukk-et .unnumbered}
+
+`jaagid/dag_quarto_peatukk_et.qmd`, `jaagid/dag_sem_cfa_quarto_et.qmd`, `jaagid/ettevotluse_dag_naiteid.qmd`, `jaagid/testmermaid.qmd`
+
+- [Wright, 1921](#allikas-wright21) — Rajaanalüüs
+- [Pearl, 1995](#allikas-pearl95) — Põhjuslikud graafid
+- [Berkson, 1946](#allikas-berk46) — Põrgutist tingitud valikunihe
+- [Jöreskog, 1969](#allikas-jor69) — Kinnitav faktoranalüüs
+
+### Ettevõtlusmeetmete lisa varasem versioon {#allikad-jaagid-lisa-eis-ettevotlusmeetmete-mojuhindamine .unnumbered}
+
+`jaagid/lisa_eis_ettevotlusmeetmete_mojuhindamine.qmd`
+
+- [Bruhn et al., 2018](#allikas-bruhn18) — Randomiseeritud nõustamiskatse
+- [Bronzini & Iachini, 2014](#allikas-bron14) — Teadus- ja arendustoetuste RDD
+- [Criscuolo et al., 2019](#allikas-cr19) — Regionaalpoliitika IV
+- [Ferraro et al., 2023](#allikas-ferr23) — Eesti innovatsioonitoetuste kaalumine
+- [Hanson & Rohlin, 2024](#allikas-hanrod24) — Ettevõtlustoetuste sünteetiline kontroll
+
+### Järsk RDD {#allikad-jaagid-rdd-sharp-hindamine .unnumbered}
+
+`jaagid/rdd_sharp_hindamine.qmd`
+
+- [Thistlethwaite & Campbell, 1960](#allikas-tc60) — Algne disain
+- [Hahn et al., 2001](#allikas-hahn01) — Identifitseerimine
+- [McCrary, 2008](#allikas-mcc08) — Tihedustest
+- [Calonico et al., 2014](#allikas-cct14) — Robustsed usaldusvahemikud
+
+### Regressiooni katkemine ajas {#allikad-jaagid-rdit-alapeatukk .unnumbered}
+
+`jaagid/rdit_alapeatukk.qmd`
+
+- [Box & Tiao, 1975](#allikas-box75) — Katkestatud aegrida
+- [Davis, 2008](#allikas-davis08) — Sõidupiirangud
+- [Auffhammer & Kellogg, 2011](#allikas-ak11) — Kütuseregulatsioon
+- [Hausman & Rapson, 2018](#allikas-hr18) — RDiT metoodiline käsitlus
+
+### Teooriapõhine LASSO {#allikad-jaagid-rigorous-lasso-lambda .unnumbered}
+
+`jaagid/rigorous_lasso_lambda.qmd`
+
+- [Tibshirani, 1996](#allikas-tib96) — LASSO
+- [Belloni & Chernozhukov, 2013](#allikas-bc13) — Post-LASSO
+- [Belloni et al., 2012](#allikas-bell12) — Andmepõhised karistuskaalud
+- [Belloni et al., 2014](#allikas-bell14) — Paljude kontrolltunnustega regressioon
+
+### SDID regressioonina {#allikad-jaagid-sdid-regressioonimudel .unnumbered}
+
+`jaagid/SDID_regressioonimudel.qmd`
+
+- [Arkhangelsky et al., 2021](#allikas-ark21) — Kaalutud regressioon SDID-s
+- [Card & Krueger, 1994](#allikas-ck94) — Klassikaline DiD rakendus
+- [Abadie et al., 2010](#allikas-adh10) — Sünteetiline kontroll
+- [Doudchenko & Imbens, 2016](#allikas-di16) — DiD ja sünteetilise kontrolli ühisraamistik
+
+### Sünteetilise kontrolli varasem versioon {#allikad-jaagid-synthcontr2 .unnumbered}
+
+`jaagid/synthcontr2.qmd`
+
+- [Abadie & Gardeazabal, 2003](#allikas-ag03) — Baskimaa
+- [Abadie et al., 2010](#allikas-adh10) — California
+- [Abadie et al., 2015](#allikas-adh15) — Saksamaa
+- [Doudchenko & Imbens, 2016](#allikas-di16) — Kaalupiirangute üldistus
+
+`summary.qmd` ja `jaagid/01-sissejuhatus.qmd` sisaldavad kohatäiteid. `jaagid/eessona.qmd` kirjeldab kursust ja `references.qmd` koondab viiteid. Neis failides puudub meetodikäsitlus.
+
+## Allikaloend {.unnumbered}
+
+Abadie, A., & Gardeazabal, J. (2003). The economic costs of conflict: A case study of the Basque Country. *American Economic Review, 93*(1), 113–132. <https://doi.org/10.1257/000282803321455188>
+
+Abadie, A., & Imbens, G. W. (2006). Large sample properties of matching estimators for average treatment effects. *Econometrica, 74*(1), 235–267. <https://doi.org/10.1111/j.1468-0262.2006.00655.x>
+
+Abadie, A., Diamond, A., & Hainmueller, J. (2010). Synthetic control methods for comparative case studies: Estimating the effect of California’s tobacco control program. *Journal of the American Statistical Association, 105*(490), 493–505. <https://doi.org/10.1198/jasa.2009.ap08746>
+
+Abadie, A., Diamond, A., & Hainmueller, J. (2015). Comparative politics and the synthetic control method. *American Journal of Political Science, 59*(2), 495–510. <https://doi.org/10.1111/ajps.12116>
+
+Angrist, J. D., Imbens, G. W., & Rubin, D. B. (1996). Identification of causal effects using instrumental variables. *Journal of the American Statistical Association, 91*(434), 444–455. <https://doi.org/10.1080/01621459.1996.10476902>
+
+Arkhangelsky, D., Athey, S., Hirshberg, D. A., Imbens, G. W., & Wager, S. (2021). Synthetic difference-in-differences. *American Economic Review, 111*(12), 4088–4118. <https://doi.org/10.1257/aer.20190159>
+
+Athey, S., & Imbens, G. (2016). Recursive partitioning for heterogeneous causal effects. *Proceedings of the National Academy of Sciences, 113*(27), 7353–7360. <https://doi.org/10.1073/pnas.1510489113>
+
+Athey, S., Bayati, M., Doudchenko, N., Imbens, G., & Khosravi, K. (2021). Matrix completion methods for causal panel data models. *Journal of the American Statistical Association, 116*(536), 1716–1730. <https://doi.org/10.1080/01621459.2021.1891924>
+
+Athey, S., Tibshirani, J., & Wager, S. (2019). Generalized random forests. *The Annals of Statistics, 47*(2), 1148–1178. <https://doi.org/10.1214/18-AOS1709>
+
+Auffhammer, M., & Kellogg, R. (2011). Clearing the air? The effects of gasoline content regulation on air quality. *American Economic Review, 101*(6), 2687–2722. <https://doi.org/10.1257/aer.101.6.2687>
+
+Bang, H., & Robins, J. M. (2005). Doubly robust estimation in missing data and causal inference models. *Biometrics, 61*(4), 962–973. <https://doi.org/10.1111/j.1541-0420.2005.00377.x>
+
+Basmann, R. L. (1957). A generalized classical method of linear estimation of coefficients in a structural equation. *Econometrica, 25*(1), 77–83. <https://doi.org/10.2307/1907743>
+
+Belloni, A., & Chernozhukov, V. (2013). Least squares after model selection in high-dimensional sparse models. *Bernoulli, 19*(2), 521–547. <https://doi.org/10.3150/11-BEJ410>
+
+Belloni, A., Chen, D., Chernozhukov, V., & Hansen, C. (2012). Sparse models and methods for optimal instruments with an application to eminent domain. *Econometrica, 80*(6), 2369–2429. <https://doi.org/10.3982/ECTA9626>
+
+Belloni, A., Chernozhukov, V., & Hansen, C. (2014). Inference on treatment effects after selection among high-dimensional controls. *The Review of Economic Studies, 81*(2), 608–650. <https://doi.org/10.1093/restud/rdt044>
+
+Ben-Michael, E., Feller, A., & Rothstein, J. (2021). The augmented synthetic control method. *Journal of the American Statistical Association, 116*(536), 1789–1803. <https://doi.org/10.1080/01621459.2021.1929245>
+
+Berkson, J. (1946). Limitations of the application of fourfold table analysis to hospital data. *Biometrics Bulletin, 2*(3), 47–53. <https://doi.org/10.2307/3002000>
+
+Black, S. E. (1999). Do better schools matter? Parental valuation of elementary education. *The Quarterly Journal of Economics, 114*(2), 577–599. <https://doi.org/10.1162/003355399556070>
+
+Box, G. E. P., & Tiao, G. C. (1975). Intervention analysis with applications to economic and environmental problems. *Journal of the American Statistical Association, 70*(349), 70–79. <https://doi.org/10.1080/01621459.1975.10480264>
+
+Breiman, L. (2001). Random forests. *Machine Learning, 45*(1), 5–32. <https://doi.org/10.1023/A:1010933404324>
+
+Breiman, L., Friedman, J. H., Olshen, R. A., & Stone, C. J. (1984). *Classification and regression trees*. Wadsworth International Group. <https://doi.org/10.1201/9781315139470>
+
+Bronzini, R., & Iachini, E. (2014). Are incentives for R&D effective? Evidence from a regression discontinuity approach. *American Economic Journal: Economic Policy, 6*(4), 100–134. <https://doi.org/10.1257/pol.6.4.100>
+
+Bruhn, M., Karlan, D., & Schoar, A. (2018). The impact of consulting services on small and medium enterprises: Evidence from a randomized trial in Mexico. *Journal of Political Economy, 126*(2), 635–687. <https://doi.org/10.1086/696154>
+
+Callaway, B., & Sant’Anna, P. H. C. (2021). Difference-in-differences with multiple time periods. *Journal of Econometrics, 225*(2), 200–230. <https://doi.org/10.1016/j.jeconom.2020.12.001>
+
+Calonico, S., Cattaneo, M. D., & Titiunik, R. (2014). Robust nonparametric confidence intervals for regression-discontinuity designs. *Econometrica, 82*(6), 2295–2326. <https://doi.org/10.3982/ECTA11757>
+
+Card, D., & Krueger, A. B. (1994). Minimum wages and employment: A case study of the fast-food industry in New Jersey and Pennsylvania. *American Economic Review, 84*(4), 772–793. <https://www.jstor.org/stable/2118030>
+
+Chernozhukov, V., Chetverikov, D., Demirer, M., Duflo, E., Hansen, C., Newey, W., & Robins, J. (2018). Double/debiased machine learning for treatment and structural parameters. *The Econometrics Journal, 21*(1), C1–C68. <https://doi.org/10.1111/ectj.12097>
+
+Criscuolo, C., Martin, R., Overman, H. G., & Van Reenen, J. (2019). Some causal effects of an industrial policy. *American Economic Review, 109*(1), 48–85. <https://doi.org/10.1257/aer.20160034>
+
+Davis, L. W. (2008). The effect of driving restrictions on air quality in Mexico City. *Journal of Political Economy, 116*(1), 38–81. <https://doi.org/10.1086/529398>
+
+Dell, M. (2010). The persistent effects of Peru’s mining mita. *Econometrica, 78*(6), 1863–1903. <https://doi.org/10.3982/ECTA8121>
+
+Doudchenko, N., & Imbens, G. W. (2016). *Balancing, regression, difference-in-differences and synthetic control methods: A synthesis* (Working Paper No. 22791). National Bureau of Economic Research. <https://doi.org/10.3386/w22791>
+
+Dube, A., Lester, T. W., & Reich, M. (2010). Minimum wage effects across state borders: Estimates using contiguous counties. *The Review of Economics and Statistics, 92*(4), 945–964. <https://doi.org/10.1162/REST_a_00039>
+
+Efron, B. (1979). Bootstrap methods: Another look at the jackknife. *The Annals of Statistics, 7*(1), 1–26. <https://doi.org/10.1214/aos/1176344552>
+
+Ferraro, S., Männasoo, K., & Tasane, H. (2023). How the EU Cohesion Policy targeted at R&D and innovation impacts the productivity, employment and exports of SMEs in Estonia. *Evaluation and Program Planning, 97*, Article 102221. <https://doi.org/10.1016/j.evalprogplan.2022.102221>
+
+Frisch, R., & Waugh, F. V. (1933). Partial time regressions as compared with individual trends. *Econometrica, 1*(4), 387–401. <https://doi.org/10.2307/1907330>
+
+Gavrilova, E., Langørgen, A., & Zoutman, F. T. (2025). Difference-in-difference causal forests with an application to payroll tax incidence in Norway. *Journal of Applied Econometrics, 40*(7), 727–740. <https://doi.org/10.1002/jae.70001>
+
+Goodman-Bacon, A. (2021). Difference-in-differences with variation in treatment timing. *Journal of Econometrics, 225*(2), 254–277. <https://doi.org/10.1016/j.jeconom.2021.03.014>
+
+Hahn, J., Todd, P., & Van der Klaauw, W. (2001). Identification and estimation of treatment effects with a regression-discontinuity design. *Econometrica, 69*(1), 201–209. <https://doi.org/10.1111/1468-0262.00183>
+
+Hájek, J. (1971). Comment on “An essay on the logical foundations of survey sampling, part one.” In V. P. Godambe & D. A. Sprott (Eds.), *Foundations of statistical inference* (p. 236). Holt, Rinehart and Winston.
+
+Hanson, A., & Rohlin, S. (2024). Local employment multipliers for large publicly subsidized firms: Evidence from a synthetic control approach. *Journal of Regional Science, 64*(2), 491–526. <https://doi.org/10.1111/jors.12680>
+
+Hartšenko, J., & Sauga, A. (2013). The role of financial support in SME and economic development in Estonia. *Business and Economic Horizons, 9*(2), 10–22. <https://doi.org/10.15208/beh.2013.6>
+
+Hausman, C., & Rapson, D. S. (2018). Regression discontinuity in time: Considerations for empirical applications. *Annual Review of Resource Economics, 10*, 533–552. <https://doi.org/10.1146/annurev-resource-121517-033306>
+
+Heckman, J. J. (1979). Sample selection bias as a specification error. *Econometrica, 47*(1), 153–161. <https://doi.org/10.2307/1912352>
+
+Hirano, K., & Imbens, G. W. (2004). The propensity score with continuous treatments. In A. Gelman & X.-L. Meng (Eds.), *Applied Bayesian modeling and causal inference from incomplete-data perspectives* (pp. 73–84). Wiley. <https://doi.org/10.1002/0470090456.ch7>
+
+Hoerl, A. E., & Kennard, R. W. (1970). Ridge regression: Biased estimation for nonorthogonal problems. *Technometrics, 12*(1), 55–67. <https://doi.org/10.1080/00401706.1970.10488634>
+
+Horvitz, D. G., & Thompson, D. J. (1952). A generalization of sampling without replacement from a finite universe. *Journal of the American Statistical Association, 47*(260), 663–685. <https://doi.org/10.1080/01621459.1952.10483446>
+
+Imai, K., & van Dyk, D. A. (2004). Causal inference with general treatment regimes: Generalizing the propensity score. *Journal of the American Statistical Association, 99*(467), 854–866. <https://doi.org/10.1198/016214504000001187>
+
+Imbens, G. W., & Angrist, J. D. (1994). Identification and estimation of local average treatment effects. *Econometrica, 62*(2), 467–475. <https://doi.org/10.2307/2951620>
+
+Jöreskog, K. G. (1969). A general approach to confirmatory maximum likelihood factor analysis. *Psychometrika, 34*(2), 183–202. <https://doi.org/10.1007/BF02289343>
+
+Keele, L. J., & Titiunik, R. (2015). Geographic boundaries as regression discontinuities. *Political Analysis, 23*(1), 127–155. <https://doi.org/10.1093/pan/mpu014>
+
+LaLonde, R. J. (1986). Evaluating the econometric evaluations of training programs with experimental data. *American Economic Review, 76*(4), 604–620. <https://www.jstor.org/stable/1806062>
+
+Leetmaa, R., Võrk, A., Kupts, M., & Kirss, L. (2015). *Programmi „Täiskasvanute tööalane koolitus ja arendustegevused” võrdlusrühmapõhine mõju hindamine*. Poliitikauuringute Keskus Praxis. <https://www.praxis.ee/uploads/2015/02/Praxis_CIE_Estonia_31Oct2015_EE.pdf>
+
+Lin, W. (2013). Agnostic notes on regression adjustments to experimental data: Reexamining Freedman’s critique. *The Annals of Applied Statistics, 7*(1), 295–318. <https://doi.org/10.1214/12-AOAS583>
+
+Mahalanobis, P. C. (1936). On the generalized distance in statistics. *Proceedings of the National Institute of Sciences of India, 2*(1), 49–55.
+
+McCrary, J. (2008). Manipulation of the running variable in the regression discontinuity design: A density test. *Journal of Econometrics, 142*(2), 698–714. <https://doi.org/10.1016/j.jeconom.2007.05.005>
+
+Newey, W. K. (1994). The asymptotic variance of semiparametric estimators. *Econometrica, 62*(6), 1349–1382. <https://doi.org/10.2307/2951752>
+
+Neyman, J. (1959). Optimal asymptotic tests of composite statistical hypotheses. In U. Grenander (Ed.), *Probability and statistics: The Harald Cramér volume* (pp. 213–234). Almqvist & Wiksell.
+
+Pearl, J. (1995). Causal diagrams for empirical research. *Biometrika, 82*(4), 669–688. <https://doi.org/10.1093/biomet/82.4.669>
+
+Quandt, R. E. (1958). The estimation of the parameters of a linear regression system obeying two separate regimes. *Journal of the American Statistical Association, 53*(284), 873–880. <https://doi.org/10.1080/01621459.1958.10501484>
+
+Robins, J. (1986). A new approach to causal inference in mortality studies with a sustained exposure period—Application to control of the healthy worker survivor effect. *Mathematical Modelling, 7*(9–12), 1393–1512. <https://doi.org/10.1016/0270-0255(86)90088-6>
+
+Robins, J. M., Rotnitzky, A., & Zhao, L. P. (1994). Estimation of regression coefficients when some regressors are not always observed. *Journal of the American Statistical Association, 89*(427), 846–866. <https://doi.org/10.1080/01621459.1994.10476818>
+
+Robinson, P. M. (1988). Root-N-consistent semiparametric regression. *Econometrica, 56*(4), 931–954. <https://doi.org/10.2307/1912705>
+
+Rosenbaum, P. R., & Rubin, D. B. (1983). The central role of the propensity score in observational studies for causal effects. *Biometrika, 70*(1), 41–55. <https://doi.org/10.1093/biomet/70.1.41>
+
+Roy, A. D. (1951). Some thoughts on the distribution of earnings. *Oxford Economic Papers, 3*(2), 135–146. <https://doi.org/10.1093/oxfordjournals.oep.a041827>
+
+Rubin, D. B. (1973). Matching to remove bias in observational studies. *Biometrics, 29*(1), 159–183. <https://doi.org/10.2307/2529684>
+
+Rubin, D. B. (1974). Estimating causal effects of treatments in randomized and nonrandomized studies. *Journal of Educational Psychology, 66*(5), 688–701. <https://doi.org/10.1037/h0037350>
+
+Snow, J. (1855). *On the mode of communication of cholera* (2nd ed.). John Churchill. <https://archive.org/details/b28985266>
+
+Splawa-Neyman, J. (1990). On the application of probability theory to agricultural experiments: Essay on principles. Section 9 (D. M. Dabrowska & T. P. Speed, Trans.). *Statistical Science, 5*(4), 465–472. (Original work published 1923). <https://doi.org/10.1214/ss/1177012031>
+
+Sun, L., & Abraham, S. (2021). Estimating dynamic treatment effects in event studies with heterogeneous treatment effects. *Journal of Econometrics, 225*(2), 175–199. <https://doi.org/10.1016/j.jeconom.2020.09.006>
+
+Thistlethwaite, D. L., & Campbell, D. T. (1960). Regression-discontinuity analysis: An alternative to the ex post facto experiment. *Journal of Educational Psychology, 51*(6), 309–317. <https://doi.org/10.1037/h0044319>
+
+Tibshirani, R. (1996). Regression shrinkage and selection via the lasso. *Journal of the Royal Statistical Society: Series B (Methodological), 58*(1), 267–288. <https://doi.org/10.1111/j.2517-6161.1996.tb02080.x>
+
+Tinits, P., & Fey, C. F. (2022). The effects of timing and order of government support mechanisms for SME exports. *Management International Review, 62*, 285–323. <https://doi.org/10.1007/s11575-022-00465-2>
+
+Vildo, S., & Masso, J. (2009). The impact of start-up grants on firm performance in Estonia. *Estonian Discussions on Economic Policy, 17*. <https://doi.org/10.15157/tpep.v17i0.927>
+
+Wager, S., & Athey, S. (2018). Estimation and inference of heterogeneous treatment effects using random forests. *Journal of the American Statistical Association, 113*(523), 1228–1242. <https://doi.org/10.1080/01621459.2017.1319839>
+
+Wald, A. (1940). The fitting of straight lines if both variables are subject to error. *The Annals of Mathematical Statistics, 11*(3), 284–300. <https://doi.org/10.1214/aoms/1177731868>
+
+Wright, P. G. (1928). *The tariff on animal and vegetable oils*. The Macmillan Company.
+
+Wright, S. (1921). Correlation and causation. *Journal of Agricultural Research, 20*(7), 557–585. <https://books.google.com/books/about/Correlation_and_Causation.html?id=U2w3YgEACAAJ>
+
+Zou, H., & Hastie, T. (2005). Regularization and variable selection via the elastic net. *Journal of the Royal Statistical Society: Series B (Statistical Methodology), 67*(2), 301–320. <https://doi.org/10.1111/j.1467-9868.2005.00503.x>

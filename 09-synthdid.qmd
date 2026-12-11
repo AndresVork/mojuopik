@@ -1,6 +1,6 @@
-# Sünteetiline erinevuste-vahe meetod (SDID)
+# Sünteetiline erinevuste-erinevuse meetod (SDID)
 
-Sünteetiline erinevuste-vahe meetod (*synthetic difference-in-differences*, SDID) ühendab sünteetilise kontrolli ja erinevuste-vahe meetodi ideid. Meetodi töötasid välja Arkhangelsky jt (2021; varasem tööversioon 2018–2019). Sarnaselt sünteetilise kontrolli meetodile leitakse ka siin võrdlusüksustele kaalud, mis aitavad kirjeldada käsitletava üksuse sekkumiseelset arengut. Sarnaselt erinevuste-vahe meetodile võrreldakse sekkumisjärgset erinevust sekkumiseelse erinevusega. Lisaks aga kaalutakse sekkumiseelseid ajaperioode.
+Sünteetiline erinevuste-erinevuse meetod (*synthetic difference-in-differences*, SDID) ühendab sünteetilise kontrolli ja erinevuste-erinevuse meetodi ideid. Meetodi töötasid välja Arkhangelsky jt (2021; varasem tööversioon 2018–2019). Sarnaselt sünteetilise kontrolli meetodile leitakse ka siin võrdlusüksustele kaalud, mis aitavad kirjeldada käsitletava üksuse sekkumiseelset arengut. Sarnaselt erinevuste-erinevuse meetodile võrreldakse sekkumisjärgset erinevust sekkumiseelse erinevusega. Lisaks aga kaalutakse sekkumiseelseid ajaperioode.
 
 ## Meetodi idee
 
@@ -18,7 +18,7 @@ $$
 -\sum_{t\leq T_0}\hat\lambda_t\left(Y_{1t}-Y_{0t}^{\mathrm{syn}}\right).
 $$
 
-Siin on $\hat\lambda_t$ sekkumiseelsete perioodide kaalud: need on mittenegatiivsed ja nende summa on üks. Valem väljendab seega sekkumisjärgset ($t>T_0$) keskmist erinevust, millest lahutatakse sekkumiseelne ($t\leq T_0$) **kaalutud** erinevus. Mitme samaaegselt meetmes osaleva üksuse korral võrreldakse vastavalt osalevate üksuste keskmist ja kaalutud kontrollüksusi.
+Siin on $\hat\lambda_t$ sekkumiseelsete perioodide kaalud: need on mittenegatiivsed ja nende summa on üks. Valem väljendab seega sekkumisjärgset ($t>T_0$) keskmist erinevust, millest lahutatakse sekkumiseelne ($t\leq T_0$) kaalutud erinevus. Mitme samaaegselt meetmes osaleva üksuse korral võrreldakse vastavalt osalevate üksuste keskmist ja kaalutud kontrollüksusi.
 
 Üksuste kaalude leidmisel püütakse sobitada uuritava üksuse sekkumiseelne areng kontrollüksuste omaga; lubatud on ka püsiv tasemete erinevus. Ajakaalude $\lambda_t$ leidmisel püütakse kontrollüksuste sekkumiseelseid perioode kaaludes kirjeldada nende sekkumisjärgset keskmist. Täpne hinnang leitakse kaalutud kahe fikseeritud efektiga regressioonimudelina; kaalude optimeerimine ja regulariseerimine on kirjeldatud algartiklis. Ülaltoodud valem selgitab tulemuse arvutust, kuid ei kirjelda kõiki kaalude leidmise üksikasju.
 
@@ -150,6 +150,7 @@ sdid_andmed$N0       # kontrollosariikide arv
 sdid_andmed$T0       # sekkumiseelsete aastate arv
 
 ```
+
 Hinnangu leiame käsuga `synthdid_estimate`.
 
 ```{r}
@@ -175,7 +176,7 @@ Negatiivne hinnang tähendab, et sigarettide müük inimese kohta oli California
 Ühe käsitletava üksuse korral kasutame taas platseebopõhist standardviga. Platseebomeetodi usaldusväärsus sõltub muu hulgas kontrollüksuste sobivusest ja sellest, kas nende varieeruvus kirjeldab käsitletava üksuse määramatust.
 
 ```{r}
-#See on aeglane
+#See on aeglane(!)
 set.seed(123)
 sdid_se <- sqrt(vcov(sdid_hinnang, method = "placebo"))
 sdid_ci <- as.numeric(sdid_hinnang) + c(-1, 1) * 1.96 * as.numeric(sdid_se)
@@ -186,7 +187,6 @@ c(hinnang = as.numeric(sdid_hinnang),
 ```
 
 See on ligikaudne normaaljaotusel põhinev 95% usaldusvahemik. Näeme, et usalduspiirid sisaldavad ka nulli.
-
 
 Arkhangelsky, D., Athey, S., Hirshberg, D. A., Imbens, G. W. ja Wager, S. (2021). *Synthetic Difference-in-Differences*. American Economic Review, 111(12), 4088–4118. <https://doi.org/10.1257/aer.20190159>.
 

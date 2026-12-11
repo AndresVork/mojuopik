@@ -26,7 +26,7 @@ $$
 
 kus $x_i$ ja $z_i$ on tasapinnalised koordinaadid. Näiteks võivad need tähistada ida-lääne ja põhja-lõuna suunalist asukohta kilomeetrites. Tegelikes kaardiandmetes tuleb kauguste leidmiseks kasutada sobivat koordinaatsüsteemi või geodeetilisi kaugusi: pikkus- ja laiuskraadi erinevused ei ole otse kilomeetrid.
 
-Geograafiline piir $\mathcal{B}$ eraldab meetme ala $\mathcal{A}_1$ võrdlusalast $\mathcal{A}_0$. Järsku (*sharp*) ruumilise RDD korral on meetmes osalemine
+Geograafiline piir $\mathcal{B}$ eraldab meetme ala $\mathcal{A}_1$ võrdlusalast $\mathcal{A}_0$. Järsu (*sharp*) ruumilise RDD korral on meetmes osalemine
 
 $$
 D_i=\mathbb{1}\{S_i\in\mathcal{A}_1\}.
@@ -35,10 +35,10 @@ $$
 Vaadeldav tulemus on
 
 $$
-Y_i=D_iY_i^1+(1-D_i)Y_i^0,
+Y_i=D_iY_i(1)+(1-D_i)Y_i(0),
 $$
 
-kus $Y_i^1$ ja $Y_i^0$ on potentsiaalsed tulemused vastavalt meetmega ja meetmeta.
+kus $Y_i(1)$ ja $Y_i(0)$ on potentsiaalsed tulemused vastavalt meetmega ja meetmeta.
 
 Piir koosneb paljudest punktidest. Seetõttu võib meetme mõju piiri eri osades olla erinev. Näiteks võib sama ühistranspordimeede avaldada linnalähedases piirilõigus suuremat mõju kui hõredalt asustatud piirkonnas.
 
@@ -73,7 +73,7 @@ Kaks piiri vastaskülgedel asuvat majapidamist võivad paikneda lähestikku, kui
 
 ### Elukoha või ettevõtte asukoha valik
 
-Kui inimesed kolivad teadlikult meetme poolele, võivad piiri vastaskülgede elanikud erineda juba enne tulemuse mõõtmist. Näiteks võivad parema kooli piirkonda kolida jõukamad pered. Siis ei saa laste tulemuste hüpet omistada üksnes koolile.
+Kui inimesed kolivad teadlikult meetme poolele, võivad piiri vastaskülgede elanikud erineda juba enne tulemuse mõõtmist. Näiteks võivad parema kooli piirkonda kolida jõukamad pered. Siis ei saa laste hinnete paranemist hüpet omistada üksnes koolile.
 
 Oluline on teada, millal piir ja meede tekkisid, millal asukoht määrati ning kas inimesed või ettevõtted said sellele reageerida. Võimaluse korral saab kasutada meetme-eelset asukohta ja meetme-eelseid tunnuseid. Ka ajalooline piir ei taga iseenesest võrreldavust: ränne ja muud ajaloolised protsessid võivad rühmade koosseisu muuta.
 
@@ -103,7 +103,7 @@ Pidevuse ja teiste vajalike eelduste korral on mõju piiripunktis $b$
 $$
 \begin{aligned}
 \tau(b)
-&=\mathbb{E}[Y_i^1-Y_i^0\mid S_i=b]\\
+&=\mathbb{E}[Y_i(1)-Y_i(0) \mid S_i=b]\\
 &=\lim_{\substack{s\to b\\s\in\mathcal{A}_1}}
 \mathbb{E}[Y_i\mid S_i=s]
 -\lim_{\substack{s\to b\\s\in\mathcal{A}_0}}
@@ -211,9 +211,9 @@ Koordinaat $x_i$ mõõdab asukohta üle piiri ning $z_i$ asukohta piki piiri. M�
 Genereerime tulemuse mudelist
 
 $$
-Y_i^0=50+2x_i+3z_i+\varepsilon_i,
+Y_i(0)=50+2x_i+3z_i+\varepsilon_i,
 \qquad
-Y_i^1=Y_i^0+5,
+Y_i(1)=Y_i(0)+5,
 \qquad
 \varepsilon_i\sim N(0,3^2).
 $$
@@ -355,7 +355,7 @@ Kõik hinnangud on tegeliku mõju ümbruses. Siin on mudel lineaarne kogu piirko
 1.  Ka meetmeta tulemus sõltub koordinaadist $x$. Kogu alade keskmiste erinevus sisaldab lisaks meetme mõjule ida-lääne suunalist trendi. Piiril hindame mõlema poole tulemuse piirväärtusi.
 2.  `z` arvestab tulemuse muutumist piki piiri. Üksnes kaugus piirist ei kirjelda täielikku asukohta.
 3.  Ohus oleks potentsiaalsete tulemuste pidevus, sest elanike koosseis võiks piiril järsult muutuda.
-4.  Ei. Piiri lähedal elavad inimesed ja meetme toime võivad erineda piirkonna sisemusest. Simulatsioonis on mõju kõikjal sama üksnes seetõttu, et määrasime selle nii andmeid genereerides.
+4.  Ei. Piiri lähedal elavad inimesed ja meetme toime võivad erineda piirkonna sisemusest. (Simulatsioonis on mõju kõikjal sama üksnes seetõttu, et määrasime selle nii andmeid genereerides.) 
 :::
 
 ## Kirjandus

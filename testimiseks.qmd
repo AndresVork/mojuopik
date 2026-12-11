@@ -1,0 +1,17 @@
+---
+title: "Untitled"
+---
+
+
+DAG koosneb muutujatest ja nendevahelistest nooltest.
+
+Kui kirjutame
+
+```{dot}
+digraph {
+    rankdir=LR
+    node [shape=box, width=0.3, height=0.3]
+    D -> Y
+}
+```
+

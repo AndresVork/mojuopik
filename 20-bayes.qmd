@@ -1,0 +1,574 @@
+# Bayesi meetodid mõju hindamisel
+
+Selles lisapeatükis tutvume põgusalt Bayesi (*Bayesian*) statistika ja ökonomeetria põhimõtetega ning vaatame, kuidas neid saab kasutada põhjusliku mõju hindamisel. Peatükk eeldab, et lugeja tunneb eelnevalt käsitletud potentsiaalse tulemuse mudelit, regressioonanalüüsi ning õpikus käsitletud peamisi põhjusliku mõju hindamise meetodeid.
+
+Põhjusliku mõju hindamisel eristame kahte küsimust:
+
+1.  Põhjusliku mõju identifitseerimine (*causal identification*) – millistel eeldustel on meil võimalik vaadeldavate andmete põhjal teha järeldusi põhjusliku mõju kohta?
+2.  Statistiline hindamine ja järeldamine (*estimation and inference*) – kuidas hinnata põhjusliku mõju suurust ning kirjeldada hinnanguga kaasnevat ebakindlust?
+
+Bayesi ökonomeetria pakub alternatiivset raamistikku teisele küsimusele vastamiseks. Bayesi meetodite kasutamine ei kõrvalda automaatselt mittejälgitavatest teguritest tingitud segavat mõju, valikunihet ega näiteks erinevuste erinevuse (DiD) meetodi paralleelsete trendide eelduse rikkumist.
+
+Bayesi lähenemise üks võimalus on aga sõnastada täiendavad eeldused tundmatute või siis nõrgalt identifitseeritud parameetrite kohta tõenäosusjaotuste abil.
+
+Näiteks, kui instrumentmuutuja meetodi korral on meil eeldus, et instrument ($Z$) ei tohi mõjutada otse uuritavat tunnust ($Y$). Nüüd aga laseme selle eelduse vabaks ja vaatame, kuidas meie mõjuhinnangu jaotus muutub, kui see eeldus on pisut rikutud.
+
+::: callout-note
+## Peamine idee
+
+Bayesi meetod ei asenda põhjusliku mõju identifitseerimise strateegiat. See võimaldab kombineerida varasemaid teadmisi ja andmetest saadavat informatsiooni ning kirjeldada põhjusliku mõju ebakindlust tõenäosusjaotuse abil.
+:::
+
+## Bayesi lähenemise seos õpiku meetoditega
+
++-----------------------------------------+-------------------------------------------------------------------------------------------+
+| Meetod                                  | Bayesi lähenemise võimalik lisaväärtus                                                    |
++=========================================+===========================================================================================+
+| Suunatud atsüklilised graafid (DAG)     | DAGiga kooskõlas oleva tõenäosusmudeli koostamine                                         |
++-----------------------------------------+-------------------------------------------------------------------------------------------+
+| Potentsiaalse tulemuse mudel            | Mittejälgitavate potentsiaalsete tulemuste ebakindluse kirjeldamine                       |
++-----------------------------------------+-------------------------------------------------------------------------------------------+
+| Regressiooniga kohandamine ja G-arvutus | Keskmise põhjusliku mõju järeljaotuse leidmine                                            |
++-----------------------------------------+-------------------------------------------------------------------------------------------+
+| Sobitamine                              | Osalemise tõenäosuse ja tulemusmudeli ebakindluse arvestamine sobivate Bayesi meetoditega |
++-----------------------------------------+-------------------------------------------------------------------------------------------+
+| IPW ja AIPW                             | Abimudelite ebakindluse arvestamine                                                       |
++-----------------------------------------+-------------------------------------------------------------------------------------------+
+| DiD                                     | Tundlikkus paralleelsete trendide eelduse suhtes                                          |
++-----------------------------------------+-------------------------------------------------------------------------------------------+
+| RDD ja RKD                              | Katkemise järeljaotus, paindlikud funktsionaalsed kujud                                   |
++-----------------------------------------+-------------------------------------------------------------------------------------------+
+| IV                                      | Endogeense tunnuse (D) ja tulemustunnuse (Y) ühine mudel                                  |
++-----------------------------------------+-------------------------------------------------------------------------------------------+
+| Sünteetiline kontroll                   | Vastandstsenaariumi prognoosi jaotus                                                      |
++-----------------------------------------+-------------------------------------------------------------------------------------------+
+| LASSO ja Ridge                          | Regulariseerimise tõlgendamine eeljaotuste kaudu                                          |
++-----------------------------------------+-------------------------------------------------------------------------------------------+
+| Kausaalmetsad                           | Bayesi regressioonipuud, BART ja BCF                                                      |
++-----------------------------------------+-------------------------------------------------------------------------------------------+
+
+Vaata põhjalikumalt Bayesi meetodi kohta on-line õpikust Andrés Ramírez-Hassan ["Introduction to Bayesian Econometrics. A GUIded toolkit using R"](https://andresramirezhassan-introduction-bayesian-econometrics-gui.share.connect.posit.cloud/).
+
+## Bayesi statistika olulisemad mõisted
+
++----------------------------------------+-------------------------------------------------------------------------------+
+| Mõiste                                 | Selgitus või seos klassikalise statistikaga                                   |
++========================================+===============================================================================+
+| Eeljaotus (*prior distribution*)       | Varasem informatsioon või eeldused tundmatute parameetrite kohta              |
++----------------------------------------+-------------------------------------------------------------------------------+
+| Tõepära (*likelihood*)                 | Sama funktsioon, mida kasutatakse suurima tõepära meetodis (ML)               |
++----------------------------------------+-------------------------------------------------------------------------------+
+| Järeljaotus (*posterior distribution*) | Parameetrite ebakindluse kirjeldus pärast andmete analüüsimist                |
++----------------------------------------+-------------------------------------------------------------------------------+
+| Tõenäosusvahemik (*credible interval*) | Vahemik, mis sisaldab etteantud osa järeljaotuse tõenäosusmassist, sageli 95% |
++----------------------------------------+-------------------------------------------------------------------------------+
+| MCMC (Monte Carlo Markov Chain)        | Simulatsioonimeetod järeljaotuse omaduste numbriliseks hindamiseks            |
++----------------------------------------+-------------------------------------------------------------------------------+
+| Järelprognoosijaotus                   | Uute või mittevaadeldud tulemuste prognoos koos parameetrite ebakindlusega    |
++----------------------------------------+-------------------------------------------------------------------------------+
+
+## Bayesi meetodite põhimõte
+
+### Klassikaline ja Bayesi lähenemine
+
+Oletame, et soovime hinnata tööturukoolitusel osalemise mõju inimese kuupalgale. Kasutame lineaarset regressioonimudelit:
+
+$$
+Y_i=\alpha+\tau D_i+X_i'\beta+\varepsilon_i,
+$$
+
+kus $Y_i$ on inimese kuupalk, $D_i$ näitab koolitusel osalemist, $X_i$ on teiste selgitavate tunnuste vektor ning $\tau$ on koolitusega seotud palgaerinevust kirjeldav parameeter. Seda saab tõlgendada põhjusliku mõjuna, kui vastavad identifitseerimise ja mudeli eeldused kehtivad.
+
+Klassikalises ehk sageduslikus (*frequentist*) statistikas käsitletakse parameetrit $\tau$ kui fikseeritud, kuid tundmatut suurust. Erinevate juhuvalimite korral saaksime erinevad hinnangud $\hat\tau$.
+
+Bayesi statistikas kirjeldame oma ebakindlust tundmatu parameetri suhtes tõenäosusjaotuse abil. Näiteks võime enne andmete analüüsimist eeldada, et
+
+$$
+\tau\sim N(0,200^2).
+$$
+
+See on parameetri a priori jaotus ehk eeljaotus (*prior distribution*). Antud juhul on eeljaotuse keskväärtus null eurot ja standardhälve 200 eurot. Positiivsed ja negatiivsed mõjud on enne andmete nägemist võrdselt tõenäolised. Ligikaudu 95% eeljaotuse tõenäosusmassist (1.96\*200) jääb vahemikku $[-392;392]$ eurot.
+
+Bayesi valemi abil ühendame eeljaotuse andmetest saadava informatsiooniga. Olgu $\theta$ kõigi mudeli tundmatute parameetrite vektor ja $\mathcal D$ vaadeldud andmed. Siis
+
+$$
+p(\theta\mid\mathcal D)=
+\frac{p(\mathcal D\mid\theta)p(\theta)}
+{p(\mathcal D)},
+$$
+
+kus
+
+- $p(\theta)$ on eeljaotus (*prior*);
+- $p(\mathcal D\mid\theta)$ on tõepärafunktsioon (*likelihood function*), kui seda käsitleda parameetrite funktsioonina fikseeritud andmete korral;
+- $p(\theta\mid\mathcal D)$ on a posteriori jaotus ehk järeljaotus (*posterior distribution*);
+- $p(\mathcal D)=\int p(\mathcal D\mid\theta)p(\theta)\,d\theta$ on normeeriv tegur (pidevate parameetrite korral).
+
+Kuna nimetaja ei sõltu parameetrist $\theta$, kirjutatakse Bayesi valem sageli kujul
+
+$$
+\underbrace{p(\theta\mid\mathcal D)}_{\text{järeljaotus}}
+\propto
+\underbrace{p(\mathcal D\mid\theta)}_{\text{tõepära}}
+\times
+\underbrace{p(\theta)}_{\text{eeljaotus}}.
+$$
+
+Järeljaotus võtab kokku meie teadmised parameetrite kohta pärast andmete analüüsimist, tingimusel et valitud mudel ja eeljaotused kehtivad.
+
+### Arvuline näide: koolituse mõju palgale
+
+Oletame lihtsustatult, et klassikalise regressioonanalüüsi põhjal saime koolituse mõju hinnanguks 150 eurot ja selle standardveaks 80 eurot. Kasutame normaaljaotuse lähendust:
+
+$$
+\hat\tau\mid\tau\sim N(\tau,s^2), \qquad \hat\tau=150,\quad s=80.
+$$
+
+Eeljaotus olgu $\tau\sim N(\mu_0,\sigma_0^2)$, kus $\mu_0=0$ ja $\sigma_0=200$. Selles lihtsustatud näites käsitleme hinnangu standardviga teadaolevana. Normaaljaotusega eeljaotuse ja normaaljaotusega tõepära korral saame samuti normaaljaotusega järeljaotuse (:
+
+$$
+\tau\mid\hat\tau\sim N(\mu_1,\sigma_1^2),
+$$
+
+kus
+
+$$
+\sigma_1^2=\left(\frac{1}{\sigma_0^2}+\frac{1}{s^2}\right)^{-1},
+$$
+
+$$
+\mu_1=\sigma_1^2\left(\frac{\mu_0}{\sigma_0^2}+\frac{\hat\tau}{s^2}\right)
+=\frac{s^2}{s^2+\sigma_0^2}\mu_0+
+\frac{\sigma_0^2}{s^2+\sigma_0^2}\hat\tau.
+$$
+
+Seega on järeljaotuse keskväärtus eeljaotuse keskväärtuse ja andmetest saadud hinnangu kaalutud keskmine. Suurema täpsusega informatsioon saab suurema kaalu.
+
+```{r}
+#| label: fig-bayes-prior-posterior
+#| fig-cap: "Eeljaotus, normeeritud tõepärafunktsioon ja järeljaotus koolituse mõju näitel."
+#| fig-width: 7
+#| fig-height: 4
+mu0 <- 0
+sd0 <- 200
+tau_hat <- 150
+se <- 80
+
+var1 <- 1 / (1 / sd0^2 + 1 / se^2)
+mu1 <- var1 * (mu0 / sd0^2 + tau_hat / se^2)
+sd1 <- sqrt(var1)
+
+x <- seq(-600, 600, length.out = 1000)
+prior <- dnorm(x, mu0, sd0)
+likelihood <- dnorm(x, tau_hat, se)
+posterior <- dnorm(x, mu1, sd1)
+
+plot(x, prior, type = "l", lwd = 2, lty = 2,
+     col = "grey45", ylim = c(0, max(prior, likelihood, posterior) * 1.1),
+     xlab = "Koolituse mõju kuupalgale (eurot)", ylab = "Tihedus")
+lines(x, likelihood, col = "darkorange3", lwd = 2)
+lines(x, posterior, col = "steelblue4", lwd = 2)
+abline(v = 0, lty = 3, col = "grey65")
+legend("topleft", c("Eeljaotus", "Normeeritud tõepära", "Järeljaotus"),
+       col = c("grey45", "darkorange3", "steelblue4"),
+       lty = c(2, 1, 1), lwd = 2, bty = "n", cex = 0.85)
+```
+
+```{r}
+round(c(keskvaartus = mu1, standardhalve = sd1,
+        alumine_piir = qnorm(0.025, mu1, sd1),
+        ulemine_piir = qnorm(0.975, mu1, sd1),
+        toenaosus_pos = pnorm(0, mu1, sd1, lower.tail = FALSE),
+        toenaosus_ule100 = pnorm(100, mu1, sd1, lower.tail = FALSE)), 3)
+```
+
+Järeljaotuse keskväärtus on ligikaudu 129 eurot ning standardhälve 74 eurot. Järeljaotuse 95% tõenäosusvahemik (*credible interval*) on ligikaudu $[-16;275]$ eurot.
+
+Selle näite põhjal saab teha kolm olulist järeldust:
+
+- Kui andmetest saadav hinnang on väga täpne, on eeljaotuse mõju suhteliselt väike.
+- Kui andmetest saadav hinnang on ebatäpne, mõjutab eeljaotus järeljaotust rohkem.
+- Mida väiksem on nulli ümber koondunud eeljaotuse standardhälve, seda tugevamalt tõmmatakse hinnangut nulli poole (*shrinkage*). TODO:! Näidata seost regulariseerimisega (vt peatükki LASSO mudeli kohta).
+
+### Usaldusvahemik ja Bayesi tõenäosusvahemik
+
+Klassikalise ja Bayesi statistika üks olulisi erinevusi on vahemikhinnangute tõlgendamine.
+
+Klassikalise 95% usaldusvahemiku (*confidence interval*) koostamise meetod annab korduvates juhuvalimites vahemikke, millest 95% sisaldab tegelikku parameetri väärtust, kui vajalikud eeldused kehtivad. Konkreetse juba arvutatud vahemiku korral ei omistata fikseeritud parameetrile 95% tõenäosust.
+
+Bayesi 95% tõenäosusvahemik sisaldab seevastu 95% parameetri järeljaotuse tõenäosusmassist. Tõlgendus kehtib tingimusel, et kasutatud mudel, eeljaotused ja andmed on antud.
+
++---------------------------------------+----------------------------------------------+----------------------------------------------------+
+| Küsimus                               | Klassikaline lähenemine                      | Bayesi lähenemine                                  |
++=======================================+==============================================+====================================================+
+| Kui suur on hinnatud mõju?            | Punkthinnang 150 eurot                       | Järeljaotuse keskväärtus 129 eurot                 |
++---------------------------------------+----------------------------------------------+----------------------------------------------------+
+| Kui suur on ebakindlus?               | 95% usaldusvahemik, ligikaudu $[-7;307]$     | 95% tõenäosusvahemik, ligikaudu $[-16;275]$        |
++---------------------------------------+----------------------------------------------+----------------------------------------------------+
+| Kas mõju on positiivne?               | Ühepoolne hüpoteesi test \                   | $P(\tau>0\mid\mathcal D)\approx 0.959$             |
+|                                       | $p=0.0304$                                   |                                                    |
++---------------------------------------+----------------------------------------------+----------------------------------------------------+
+| Kas mõju ületab 100 eurot?            | Hüpoteesitest läve väärtuse suhtes $p=0.266$ | $P(\tau>100\mid\mathcal D)\approx 0.653$           |
++---------------------------------------+----------------------------------------------+----------------------------------------------------+
+| Kas programm on majanduslikult tasuv? | Mõju ja kulude täiendav analüüs              | Näiteks positiivse netotulu järeljaotuse tõenäosus |
++---------------------------------------+----------------------------------------------+----------------------------------------------------+
+
+: Klassikalise ja Bayesi lähenemise võrdlus koolituse mõju näitel.
+
+Statistiline olulisus ei tähenda tingimata majanduslikku olulisust. Poliitikakujundajatele võib olla kasulik teadmine, kui tõenäoliselt ületab programmi mõju mingi majanduslikult olulise läve, selleks, et arvutada koolituse kulu-tulusus. .
+
+## Bayesi meetodid ja potentsiaalse tulemuse mudel
+
+Potentsiaalse tulemuse mudeli kohaselt on inimese individuaalne põhjuslik mõju
+
+$$
+\tau_i=Y_i(1)-Y_i(0).
+$$
+
+Põhjusliku mõju hindamise fundamentaalne probleem seisneb selles, et sama inimese kohta saame vaadelda ainult ühte potentsiaalset tulemust. Teine on puudu. Bayesi statistikas saab seda käsitleda puuduva informatsiooni probleemina ning kirjeldada mittevaadeldava potentsiaalse tulemuse ebakindlust prognoosijaotuse abil (TODO:! Rubin, 1978; Li, Ding ja Mealli, 2023).
+
+Näiteks eeldame tinglikku sõltumatust (CIA) ja ühist tuge:
+
+$$
+(Y_i(0),Y_i(1))\perp D_i\mid X_i,
+\qquad 0<P(D_i=1\mid X_i)<1.
+$$
+
+Lisaks eeldame kooskõlalisust (*consistency*, see tähendab, et jälgimegi seda potentsiaalset tulemust andmetes, vastavalt kas meede oli) ning mõju puudumist objektide vahel (*no interference*, SUTVA). Sel juhul saame keskmise põhjusliku mõju identifitseerida tulemuse tingimuslike keskväärtuste abil:
+
+$$
+ATE=E_X\left[E(Y\mid D=1,X)-E(Y\mid D=0,X)\right].
+$$
+
+Bayesi regressioonimudelist genereeritud parameetrite järeljaotuse iga tõmbe $s$ korral saame arvutada tingimuslikud oodatavad potentsiaalsed tulemused $m_1^{(s)}(X_i)$ ja $m_0^{(s)}(X_i)$ ning nende keskmise erinevuse:
+
+$$
+ATE^{(s)}=\frac{1}{n}\sum_{i=1}^{n}
+\left[m_1^{(s)}(X_i)-m_0^{(s)}(X_i)\right].
+$$
+
+Siin standardiseerime mõju valimi selgitavate tunnuste jaotuse suhtes. See on Bayesi G-arvutuse (*Bayesian G-computation*) üks võimalus. Näiteks 4000 järeljaotusest võetud tõmbe põhjal saame 4000 ATE väärtust, mille alusel arvutame järeljaotuse keskväärtuse, standardhälbe, kvantiilid ja tõenäosused.
+
+Kui soovime selle asemel hinnata konkreetses lõplikus valimis realiseerunud individuaalsete mõjude keskmist, saame simuleerida ka puuduvaid potentsiaalseid tulemusi, mitte ainult nende tingimuslikke keskväärtusi. Individuaalsete mõjude jaotus ja kahe potentsiaalse tulemuse ühine jaotus ei ole üldjuhul andmetest ilma täiendavate eeldusteta identifitseeritud.
+
+## Bayesi erinevuste erinevuse meetod (DiD)
+
+### Lihtne regressioonimudel
+
+Kahe rühma ja kahe perioodi korral saame kasutada juba tuttavat regressioonimudelit:
+
+$$
+Y_{it}=\alpha+\beta D_i+\gamma Post_t+
+\tau(D_i\times Post_t)+\varepsilon_{it}.
+$$
+
+Kordaja $\tau$ kirjeldab erinevuste erinevust. Põhjuslik tõlgendus eeldab muu hulgas paralleelseid trende sekkumise puudumisel, ennetava käitumise puudumist ning sobivat võrdlusrühma.
+
+Bayesi lähenemise korral määrame mudeli tundmatutele parameetritele eeljaotused ning hindame nende järeljaotused.
+
+### Heterogeensed mõjud ja osaline koondamine
+
+Oletame, et soovime hinnata ettevõtlustoetuse mõju erinevates majandusharudes. Võiksime hinnata iga haru kohta eraldi DiD-mudeli. Mõnes harus võib aga olla vähe ettevõtteid, mistõttu hinnangud on ebatäpsed.
+
+Hierarhilises Bayesi mudelis võime eeldada, et haruspetsiifilised mõjud pärinevad ühisest jaotusest:
+
+$$
+\tau_j\mid\mu_\tau,\sigma_\tau\sim N(\mu_\tau,\sigma_\tau^2),
+$$
+
+kus $j$ tähistab majandusharu, $\mu_\tau$ üldist keskmist mõju ja $\sigma_\tau$ mõjude varieeruvust harude vahel. Ka hüperparameetritele saab määrata eeljaotused.
+
+Selline mudel võimaldab osalist koondamist (*partial pooling*). Väiksema täpsusega hinnangud liiguvad üldise keskväärtuse poole rohkem kui täpsemad hinnangud. Erinevalt täielikust koondamisest ei eeldata, et mõjud on kõikides harudes võrdsed.
+
+```{r}
+#| label: fig-bayes-pooling
+#| fig-cap: "Osaline koondamine: illustratiivsed majandusharude mõjuhinnangud enne ja pärast koondamist."
+#| fig-width: 7
+#| fig-height: 4
+haru <- c("Tööstus", "Jaekaubandus", "IT-teenused", "Ehitus", "Turism")
+hinnang <- c(185, 100, 360, 40, -60)
+standardviga <- c(20, 45, 130, 80, 170)
+# Näites käsitleme hüperparameetreid teadaolevatena.
+mu_tau <- 150
+sd_tau <- 75
+kaal <- sd_tau^2 / (sd_tau^2 + standardviga^2)
+koondatud <- kaal * hinnang + (1 - kaal) * mu_tau
+
+y <- rev(seq_along(haru))
+oldpar <- par(mar = c(4, 8, 2, 1))
+plot(hinnang, y, xlim = c(-100, 400), ylim = c(0.5, 5.8),
+     yaxt = "n", ylab = "", xlab = "Mõjuhinnang", pch = 16,
+     col = "darkorange3", cex = 1.2)
+axis(2, at = y, labels = haru, las = 1, tick = FALSE)
+abline(v = mu_tau, col = "grey45", lty = 2)
+segments(hinnang, y, koondatud, y, col = "grey65", lwd = 2)
+points(hinnang, y, col = "darkorange3", pch = 16, cex = 1.2)
+points(koondatud, y, col = "steelblue4", pch = 16, cex = 1.2)
+legend("topright", c("Eraldi hinnang", "Osaliselt koondatud"),
+       col = c("darkorange3", "steelblue4"), pch = 16, bty = "n", cex = 0.8)
+par(oldpar)
+```
+
+Sellist koondamist saab kasutada ka klassikalistes mitmetasandilistes mudelites. Bayesi raamistik võimaldab mugavalt edasi kanda ebakindlust kõigi mudeli parameetrite ja hüperparameetrite kohta.
+
+Ajaliselt erineva sekkumise algusega (*staggered adoption*) DiD korral ei lahenda Bayesi hindamine iseenesest tavapärase kahepoolsete fikseeritud efektidega regressiooni (TWFE) probleeme. Endiselt tuleb valida sobivad võrdlusrühmad ning defineerida ja identifitseerida huvipakkuvad rühma- ja perioodispetsiifilised mõjud.
+
+## Bayesi instrumentaalmuutujate meetod (IV)
+
+Tavalises instrumentaalmuutujate meetodis kasutame sageli kaheastmelist vähimruutude meetodit (2SLS). Bayesi lähenemise üks võimalus on kirjeldada endogeense selgitava tunnuse ja tulemustunnuse tekkimist ühise tõenäosusmudeliga:
+
+$$
+\begin{aligned}
+D_i&=Z_i'\pi+X_i'\gamma+v_i,\\
+Y_i&=\tau D_i+X_i'\beta+u_i.
+\end{aligned}
+$$
+
+Näiteks võime pideva endogeense tunnuse korral eeldada, et tingimuslikult eksogeensetele tunnustele kehtib
+
+$$
+\begin{pmatrix}u_i\\v_i\end{pmatrix}
+\sim N\left(
+\begin{pmatrix}0\\0\end{pmatrix},
+\begin{pmatrix}
+\sigma_u^2 & \rho\sigma_u\sigma_v\\
+\rho\sigma_u\sigma_v & \sigma_v^2
+\end{pmatrix}
+\right).
+$$
+
+Kui $\rho\neq 0$, on $D_i$ tulemusvõrrandis endogeenne. Bayesi meetodi korral määrame eeljaotused nii regressioonikordajatele kui ka vealiikmete kovariatsioonimaatriksi parameetritele ning hindame nende ühise järeljaotuse.
+
+Selline lähenemine võib olla kasulik keerulisemate mittelineaarsete mudelite korral või siis, kui instrumendid on nõrgad. Binaarse endogeense tunnuse korral tuleb kasutada sobivat mudelit, näiteks latentse tunnusega probit-mudelit, mitte rakendada eespool toodud normaaljaotuse eeldust otse binaarsele tunnusele.
+
+Oluline on aga meeles pidada, et Bayesi meetod ei muuda nõrka instrumenti tugevaks ega mittekehtivat instrumenti kehtivaks. Nõrkade instrumentide korral võib järeljaotus sõltuda olulisel määral eeljaotusest. Instrumendi relevantsuse, eksogeensuse ja välistava kitsenduse eeldused tuleb endiselt sisuliselt põhjendada. Samuti ei ole konstantse mõjuga struktuurimudeli kordaja automaatselt sama mis binaarse instrumendiga identifitseeritud lokaalne keskmine põhjuslik mõju (LATE).
+
+Õpikus käsitletud Card (1995) hariduse tasuvuse näites saaks võrrelda klassikalise IV-meetodi tulemusi Bayesi ühise regressioonimudeli tulemustega ning uurida nende tundlikkust eeljaotuste suhtes.
+
+Endale: IV meetodi puhul saame Bayesi puhul hinnata ka
+
+## Bayesi regressioonikatkestuse meetod (RDD)
+
+Olgu $R_i$ sekkumise määramise tunnus (*running variable*), $c$ läviväärtus ja $D_i=\mathbb{1}(R_i\geq c)$ sekkumises osalemise tunnus terava regressioonikatkestuse disaini korral.
+
+Läviväärtuse ümbruses võime kasutada lokaalset lineaarset mudelit
+
+$$
+Y_i=\alpha+\beta_1(R_i-c)+\tau D_i+
+\beta_2D_i(R_i-c)+\varepsilon_i,
+\qquad |R_i-c|\leq h,
+$$
+
+kus $h$ on akna laius (*bandwidth*). Parameeter $\tau$ kirjeldab tulemusnäitaja tingimusliku keskväärtuse hüpet läviväärtusel.
+
+Bayesi mudelis saame määrata regressioonikordajatele eeljaotused ja leida $\tau$ järeljaotuse. Keerukamates mudelites saab kasutada paindlikumaid seosefunktsioone ja analüüsida tulemuste tundlikkust näiteks funktsionaalse kuju või akna laiuse suhtes.
+
+Hägusa regressioonikatkestuse (*fuzzy RDD*) korral on mõju tavapäraste IV-eelduste kehtimisel identifitseeritud tulemuse ja sekkumises osalemise tõenäosuse hüpete suhtena:
+
+$$
+\tau_{FRD}=\frac{\Delta_Y}{\Delta_D}.
+$$
+
+Ühise Bayesi mudeli korral saab iga järeljaotuse tõmbe põhjal arvutada nende hüpete suhte $\tau_{FRD}^{(s)}=\Delta_Y^{(s)}/\Delta_D^{(s)}$. Kui sekkumises osalemise tõenäosuse hüpe on nullilähedane, võib suhte järeljaotus olla väga hajus või raskesti kokkuvõetav.
+
+Bayesi regressioon ei kõrvalda RDD põhilisi identifitseerimise eeldusi: potentsiaalsete tulemuste tingimuslike keskväärtuste pidevust läviväärtusel ning hägusa disaini puhul vajalikke täiendavaid instrumentaalmuutuja eeldusi. Ka klassikalise lokaalse regressiooni nihke ja akna valikuga seotud probleemid ei kao pelgalt Bayesi hindamise kasutuselevõtuga.
+
+## Bayesi sünteetiline kontroll ja vastandstsenaariumi prognoosimine
+
+Sünteetilise kontrolli meetodis (SCM) konstrueerime teiste objektide põhjal sekkumises osalenud objekti jaoks vastandstsenaariumi ehk hinnangu sellele, milline oleks olnud tulemus ilma sekkumiseta.
+
+Tavalises SCM-mudelis prognoosime sekkumises osalenud objekti tulemust ilma sekkumiseta järgmiselt:
+
+$$
+\widehat Y_{1t}(0)=\sum_{j=2}^{J+1}\widehat w_jY_{jt},
+\qquad \widehat w_j\geq 0,\qquad \sum_j\widehat w_j=1.
+$$
+
+Bayesi sünteetilise kontrolli mudelites saab näiteks kirjeldada kaalude ja prognoosivea ebakindlust ning genereerida mittevaadeldava tulemuse järelprognoosijaotuse (*posterior predictive distribution*).
+
+Teine, sellega seotud lähenemine on Bayesi struktuursete aegridade mudel (*Bayesian structural time series*, BSTS), mida kasutatakse näiteks R-paketis `CausalImpact` (Brodersen jt, 2015). See ei ole tingimata sama mudel mis klassikaline SCM: vastandstsenaariumi võib kirjeldada trendi, sesoonsuse ja kontrollaegridade regressioonimudeli abil.
+
+Iga järelprognoosijaotuse tõmbe $s$ korral saame arvutada sekkumise mõju:
+
+$$
+\tau_t^{(s)}=Y_{1t}-Y_{1t}^{(s)}(0).
+$$
+
+Selle põhjal saab kirjeldada nii perioodispetsiifilise kui ka kumulatiivse mõju ebakindlust.
+
+```{r}
+#| label: fig-bayes-counterfactual
+#| fig-cap: "Illustratiivne vastandstsenaarium koos 95% järelprognoosivahemikuga. Tegemist on näidisandmete, mitte tegelikult hinnatud mudeliga."
+#| fig-width: 7
+#| fig-height: 4
+aeg <- 1:11
+T0 <- 6
+y <- c(86, 92, 89, 101, 98, 117, 127, 137, 147, 152, 166)
+cf <- c(y[1:T0], 116, 117, 119, 122, 126)
+cf_sd <- c(0, 0, 0, 0, 0, 0, 5, 8, 11, 14, 17)
+post <- (T0 + 1):length(aeg)
+lo <- cf - 1.96 * cf_sd
+hi <- cf + 1.96 * cf_sd
+
+plot(aeg, y, type = "n", ylim = range(y, lo, hi),
+     xlab = "Aeg", ylab = "Tulemusnäitaja")
+polygon(c(aeg[c(T0, post)], rev(aeg[c(T0, post)])),
+        c(lo[c(T0, post)], rev(hi[c(T0, post)])),
+        col = adjustcolor("steelblue", alpha.f = 0.22), border = NA)
+lines(aeg, y, lwd = 2, col = "grey25")
+lines(aeg[c(T0, post)], cf[c(T0, post)], lwd = 2,
+      lty = 2, col = "steelblue4")
+abline(v = T0 + 0.5, lty = 3)
+legend("topleft", c("Vaadeldud tulemus", "Vastandstsenaarium",
+                   "95% järelprognoosivahemik"),
+       col = c("grey25", "steelblue4", adjustcolor("steelblue", 0.22)),
+       lty = c(1, 2, 1), lwd = c(2, 2, 8), bty = "n", cex = 0.8)
+```
+
+Ka siin sõltub põhjuslik tõlgendus sellest, kas sekkumiseelsel perioodil hinnatud seos sobib kirjeldama vastandstsenaariumi sekkumisjärgsel perioodil. Kontrollobjektid ei tohi olla uuritava sekkumise poolt mõjutatud ning muid samaaegseid šokke tuleb arvesse võtta.
+
+Õpikus kasutatud Saksamaa taasühinemise näites võiks võrrelda nelja meetodit: klassikaline sünteetiline kontroll (SCM), sünteetiline DiD (SDID), laiendatud sünteetiline kontroll (ASCM) ja Bayesi vastandstsenaariumi mudel.
+
+## Bayesi meetodid, regulariseerimine ja masinõpe
+
+### Ridge ja LASSO seos Bayesi meetoditega
+
+Bayesi järeljaotuse moodi ehk maksimaalse a posteriori hinnangu (*maximum a posteriori*, MAP) saame leida maksimeerides järeljaotuse tihedust:
+
+$$
+\widehat\theta_{MAP}=\arg\max_\theta
+\{\log p(\mathcal D\mid\theta)+\log p(\theta)\}.
+$$
+
+Kui lineaarse normaaljaotusega regressiooni korral on vealiikme dispersioon fikseeritud, vastab regressioonikordajate sõltumatu nullkeskmisega normaalne eeljaotus Ridge'i ruutkaristusele ja Laplace'i eeljaotus LASSO absoluutväärtuskaristusele (vastava skaleerimise korral).
+
++------------------------+-------------------------------+-------------------+
+| Regulariseerimismeetod | Regressioonikordaja eeljaotus | Karistusliige     |
++========================+===============================+===================+
+| Ridge                  | $\beta_j\sim N(0,a^2)$        | $\sum_j\beta_j^2$ |
++------------------------+-------------------------------+-------------------+
+| LASSO                  | $\beta_j\sim Laplace(0,b)$    | $\sum_j|\beta_j|$ |
++------------------------+-------------------------------+-------------------+
+
+See samaväärsus puudutab MAP-hinnangut, mitte kogu järeljaotust ega tingimata järeljaotuse keskväärtust. Näiteks pideva Laplace'i eeljaotuse korral ei ole kordaja järeljaotuse tõenäosusmass täpselt nullis üldjuhul positiivne, kuigi LASSO punkthinnang võib olla null.
+
+Bayesi masinõppes kasutatakse ka teisi eeljaotusi, näiteks *horseshoe*-eeljaotust, mis võimaldab väikseid kordajaid tugevalt nulli poole tõmmata ja samal ajal suuri kordajaid vähem mõjutada. Põhjusliku mõju hindamisel tuleb endiselt pöörata tähelepanu segavate tunnuste kontrollimisele ning vältida huvipakkuva mõjuhinnangu sobimatut regulariseerimist. Bayesi eeljaotuse valik ei ole iseenesest samaväärne õpikus käsitletud range LASSO (*rigorous LASSO*) või topeltvaliku meetodiga.
+
+### Bayesi kausaalmetsad
+
+Õpikus käsitletud regressioonipuude ja kausaalmetsade kõrval on võimalik kasutada Bayesi regressioonipuid (*Bayesian additive regression trees*, BART) ning spetsiaalselt põhjusliku mõju hindamiseks välja töötatud Bayesi kausaalmetsi (*Bayesian causal forests*, BCF; Hahn, Murray ja Carvalho, 2020).
+
+BCF-mudeli üks tüüpiline kuju on
+
+$$
+Y_i=\mu(X_i,\widehat e(X_i))+D_i\tau(X_i)+\varepsilon_i,
+$$
+
+kus
+
+- $\widehat e(X_i)$ on hinnatud sekkumises osalemise tõenäosus (*propensity score*);
+- $\mu(X_i,\widehat e(X_i))$ kirjeldab oodatavat tulemust ilma sekkumiseta;
+- $\tau(X_i)$ kirjeldab tunnuste $X_i$ järgi varieeruvat tingimuslikku keskmist põhjuslikku mõju (CATE), kui identifitseerimise eeldused kehtivad.
+
+Mõlemat funktsiooni kirjeldatakse eraldi Bayesi regressioonipuude kogumiga. See võimaldab kasutada baasprognoosi ja mõjude heterogeensuse jaoks erineva tugevusega regulariseerimist. Hinnatud osalemise tõenäosuse lisamine baasprognoosi mudelisse aitab vähendada teatavat regulariseerimisest tingitud segavate tegurite mõju (*regularization-induced confounding*).
+
+Bayesi kausaalmetsa abil saame kirjeldada nii keskmise mõju kui ka eri tunnustega inimeste või ettevõtete tingimuslike keskmiste mõjude järeljaotust. Tavapärases rakenduses on endiselt vaja tingimusliku sõltumatuse ja ühise toetuse eeldusi.
+
+R-is saab Bayesi kausaalmetsi hinnata paketiga [`bcf`](https://cran.r-project.org/package=bcf) ning võrrelda tulemusi näiteks õpikus kasutatud paketiga `grf`.
+
+## Bayesi regressiooni praktiline näide R-is
+
+Bayesi mudelite hindamiseks kasutatakse sageli simulatsioonimeetodeid. Markovi ahelate Monte Carlo meetodite (MCMC) idee on genereerida omavahel sõltuvaid tõmbeid ahelast, mille statsionaarne jaotus on soovitud järeljaotus. Pärast piisavat kohanemist ja konvergentsi saab nende tõmmete põhjal lähendada järeljaotuse omadusi.
+
+Üks võimalus Bayesi regressioonimudelite hindamiseks on R-pakett [`brms`](https://paulbuerkner.com/brms/), mis kasutab Stan-i ja R-i regressioonimudelite tuttavat süntaksit. Allpool on lihtne kahe rühma ja kahe perioodi DiD näide. Tegemist on simuleeritud korduvate ristandmetega, kus igas rühma ja perioodi kombinatsioonis on sõltumatud vaatlused. Palka mõõdame sadades eurodes.
+
+```{r}
+set.seed(123)
+n <- 400
+df <- expand.grid(treated = 0:1, post = 0:1,
+                  observation = seq_len(n / 4))
+df$wage <- with(df, 15 + 1 * treated + 0.5 * post +
+                  1.5 * treated * post + rnorm(n, sd = 4))
+
+model_ols <- lm(wage ~ treated * post, data = df)
+summary(model_ols)
+```
+
+Bayesi mudelis määrame regressioonikordajatele eeljaotused. Näiteks eeldame enne andmete analüüsimist, et DiD-kordaja standardhälve on 2 ehk 200 eurot. Teiste parameetrite eeljaotused on samuti illustratiivsed ning lähtuvad palga mõõtühikust. Tegelikus uuringus tuleb eeljaotusi põhjendada.
+
+Järgmiste koodiplokkide automaatne käivitamine õpiku renderdamisel on välja lülitatud (`eval: false`), sest Stan-i mudeli kompileerimine ja MCMC hindamine võib võtta aega ning eeldab vastava tarkvara olemasolu. Koodi saab käivitada R-is.
+
+**EI TÖÖTA**
+
+```{r}
+#| eval: false
+#install.packages("brms", dependencies = TRUE)
+library(BH)
+library(brms)
+
+model_bayes <- brm(
+  wage ~ treated * post,
+  data = df,
+  family = gaussian(),
+  prior = c(
+    prior(normal(15, 5), class = "Intercept"),
+    prior(normal(0, 2), class = "b"),
+    prior(exponential(0.25), class = "sigma")
+  ),
+  chains = 4,
+  iter = 1000,
+  seed = 123
+)
+
+summary(model_bayes)
+plot(model_bayes)
+pp_check(model_bayes)
+```
+
+Funktsioon `summary()` esitab regressioonikordajate järeljaotuse keskväärtused, standardhälbed ja tõenäosusvahemikud ning MCMC diagnostika näitajad. Funktsioon `plot()` võimaldab vaadata järeljaotusi ja simulatsiooniahelate käitumist. Funktsioon `pp_check()` aitab hinnata, kas mudeli genereeritud andmed sarnanevad tegelike andmetega.
+
+Kordaja `b_treated:post` järeljaotuse põhjal arvutame DiD-mõju eurodes, selle 95% tõenäosusvahemiku ning tõenäosuse, et mõju on positiivne või ületab 100 eurot.
+
+```{r}
+#| eval: false
+library(posterior)
+draws <- as_draws_df(model_bayes)
+tau <- 100 * draws[["b_treated:post"]]
+
+mean(tau)
+sd(tau)
+quantile(tau, c(0.025, 0.975))
+mean(tau > 0)
+mean(tau > 100)
+```
+
+Enne järeljaotuse põhjal järelduste tegemist tuleb kontrollida simulatsiooniahelate konvergentsi. Näiteks peaks $\widehat R$ olema ligikaudu 1 (soovitatavalt alla 1,01) ja efektiivne valimi maht (*effective sample size*, ESS) piisavalt suur. Stan-i korral tuleb tähelepanu pöörata ka divergentsetele iteratsioonidele. Samuti tuleb teha eeljaotuste tundlikkuse analüüsi ja kontrollida mudeli sobivust.
+
+Paneelandmete korral tuleks arvestada sama objekti korduvate vaatluste sõltuvusega ning vajaduse korral ka kõrgema taseme klasterdumisega. Käesolev lihtne mudel ei ole üldine paneelandmete DiD lahendus.
+
+## Kokkuvõte ja aruteluküsimused
+
+Bayesi statistika võimaldab ühendada varasema informatsiooni vaadeldud andmetega ning väljendada ebakindlust põhjusliku mõju kohta tõenäosusjaotusena. Eriti kasulik võib see olla heterogeensete mõjude analüüsis, väikese valimi või ebatäpsete hinnangute korral, keeruliste mudelite hindamisel ning majanduspoliitiliste otsuste tegemisel ebakindluse tingimustes.
+
+Bayesi meetodite peamine piirang põhjusliku mõju hindamisel on sama mis klassikaliste meetodite korral: hinnangu põhjuslik tõlgendus sõltub uurimisdisainist ja identifitseerimise eeldustest. Kui andmed ei võimalda mõju identifitseerida, võib täpne järeljaotus tuleneda tugevatest eeljaotustest või muudest mudeli eeldustest. Seda tuleb tulemuste esitamisel selgelt kirjeldada.
+
+Aruteluküsimused:
+
+1.  Muuda koolituse mõju näites eeljaotuse standardhälve 200 eurolt 50 eurole. Kuidas muutuvad järeljaotuse keskväärtus, tõenäosusvahemik ja positiivse mõju tõenäosus? Miks?
+2.  Miks võib osaline koondamine olla kasulik tööturumeetmete mõju hindamisel eri vanuserühmades?
+3.  Miks ei lahenda Bayesi regressioon iseenesest DiD paralleelsete trendide eelduse rikkumist ega IV-meetodi nõrga instrumendi probleemi?
+4.  Mille poolest erineb klassikalise sünteetilise kontrolli punkthinnang Bayesi vastandstsenaariumi järelprognoosijaotusest?
+5.  Milliseid eeljaotusi kasutaksid ettevõtlustoetuse mõju hindamisel juhul, kui varasemad uuringud annavad vastuolulisi tulemusi? Kuidas kontrolliksid tulemuste tundlikkust?
+6.  Oletame, et koolitusprogramm maksab 1000 eurot inimese kohta ja suurendab palka 12 kuu jooksul. Kuidas arvutaksid järeljaotuse tõmmete põhjal tõenäosuse, et palgatõus ületab koolituse maksumuse? Milliseid täiendavaid eeldusi ja andmeid vajaksid tegeliku sotsiaalmajandusliku tasuvuse analüüsiks?
+
+## Soovituslik kirjandus ja materjalid
+
+- Brodersen, K. H., Gallusser, F., Koehler, J., Remy, N. ja Scott, S. L. (2015). Inferring causal impact using Bayesian structural time-series models. *Annals of Applied Statistics*, 9(1), 247–274. <https://doi.org/10.1214/14-AOAS788>
+- Card, D. (1995). Using geographic variation in college proximity to estimate the return to schooling. Teoses L. N. Christofides, E. K. Grant ja R. Swidinsky (toim.), *Aspects of Labour Market Behaviour: Essays in Honour of John Vanderkamp*. University of Toronto Press.
+- Hahn, P. R., Murray, J. S. ja Carvalho, C. M. (2020). Bayesian regression tree models for causal inference: Regularization, confounding, and heterogeneous effects. *Bayesian Analysis*, 15(3), 965–1056. <https://doi.org/10.1214/19-BA1195>
+- Li, F., Ding, P. ja Mealli, F. (2023). Bayesian causal inference: A critical review. *Philosophical Transactions of the Royal Society A*, 381, 20220153. <https://doi.org/10.1098/rsta.2022.0153>
+- McElreath, R. (2020). *Statistical Rethinking: A Bayesian Course with Examples in R and Stan*. 2. trükk. CRC Press. [Õppematerjalid](https://xcelab.net/rm/).
+- Rubin, D. B. (1978). Bayesian inference for causal effects: The role of randomization. *Annals of Statistics*, 6(1), 34–58. <https://doi.org/10.1214/aos/1176344064>
+- R-paketi `brms` [dokumentatsioon](https://paulbuerkner.com/brms/).
+- R-paketi `bcf` [dokumentatsioon](https://cran.r-project.org/package=bcf).
+- R-paketi `CausalImpact` [dokumentatsioon](https://google.github.io/CausalImpact/).

@@ -9,10 +9,10 @@ Selles peatükis vaatame, kuidas saab masinõppemeetodeid kasutada põhjusliku m
 Põhiidee on liikuda samm-sammult prognoosimisest mõju hindamiseni. Kõigepealt õpime, kuidas puu ja juhumets prognoosivad tulemust $Y$. Seejärel kasutame juhumetsa regressiooniga kohandamise ehk *g-computation* loogikas: prognoosime iga inimese tulemuse nii meetmes osalemise kui mitteosalemise korral. Viimaks jõuame kausaalmetsani, mille eesmärk ei ole enam prognoosida $Y$-d, vaid otse tingimuslikku põhjuslikku mõju
 
 $$
-\tau(x)=E[Y^1-Y^0\mid X=x].
+\tau(x)=E[Y(1)-Y(0)\mid X=x].
 $$
 
-Peatüki lõpus seome kausaalmetsa peatükis õpitud **AIPW**-hinnanguga.
+Peatüki lõpus seome kausaalmetsa peatükis õpitud AIPW-hinnanguga.
 
 Peatüki lõpuks peaksid oskama:
 
@@ -79,12 +79,12 @@ $$
 Lineaarne regressioon on ainult üks võimalus funktsioonide $\mu_1(x)$ ja $\mu_0(x)$ hindamiseks. Nende asemel võime kasutada ka masinõppemeetodeid, näiteks juhumetsa.
 
 ::: callout-important
-## Masinõpe ei lahenda põhjusliku identifitseerimise probleemi
+### Masinõpe ei lahenda põhjusliku identifitseerimise probleemi
 
 Oluline on meeles pidada, et paindlikum prognoosimudel ei muuda korrelatsiooni automaatselt põhjuslikuks mõjuks. Vaatlusandmete korral vajame endiselt tingliku sõltumatuse eeldust (CIA)
 
 $$
-\{Y^1,Y^0\}\perp D\mid X
+\{Y(1),Y(0)\}\perp D\mid X
 $$
 
 ning ühist tuge
@@ -149,12 +149,10 @@ $$
 Puu prognoos on seega sammfunktsioon
 
 $$
-\boxed{
 \hat m(x)
 =
 \sum_{l=1}^L
 \bar Y_l I(x\in R_l)
-}
 $$
 
 Kõigil sama lehe inimestel on sama prognoos.
@@ -178,9 +176,9 @@ Valitakse jaotus, mille korral see viga on kõige väiksem.
 Seejärel korratakse sama protsessi eraldi mõlemas harus.
 
 ::: callout-note
-## Puu on ahne algoritm
+### Puu on ahne algoritm
 
-Puu ei proovi korraga kõiki võimalikke lõplikke puustruktuure. Igas sõlmes valitakse sellel hetkel parim järgmine jaotus. Seetõttu nimetatakse seda **ahneks** (*greedy*) algoritmiks: iga samm on lokaalselt hea, kuid kogu puu ei pruugi olla globaalselt optimaalne.
+Puu ei proovi korraga kõiki võimalikke lõplikke puustruktuure. Igas sõlmes valitakse sellel hetkel parim järgmine jaotus. Seetõttu nimetatakse seda ahneks (*greedy*) algoritmiks: iga samm on lokaalselt hea, kuid kogu puu ei pruugi olla globaalselt optimaalne.
 :::
 
 ### Klassifitseerimispuu
@@ -207,7 +205,7 @@ Kui kasutame klassifitseerimise lävendit 0.5, prognoosime sellise inimese puhul
 
 Pideva tulemuse RSS asemel kasutatakse jagamisel klassifikatsiooniks sobivaid veamõõdikuid, näiteks Gini indeksit.
 
-## Majandusteadlase vaatenurk puule
+### Majandustudengi vaatenurk puule
 
 Puu on mõnes mõttes väga suure hulga mittelineaarsuste ja interaktsioonidega regressioonimudel.
 
@@ -255,7 +253,7 @@ Lihtsustatult:
 - väga sügav puu: väiksem nihe, kuid suurem dispersioon;
 - eesmärk on leida nende vahel mõistlik kompromiss.
 
-## Treeningandmed, testandmed ja ristvalideerimine
+### Treeningandmed, testandmed ja ristvalideerimine
 
 Masinõppes ei hinnata mudelit ainult selle järgi, kui hästi ta kirjeldab samu andmeid, millega mudel hinnati.
 
@@ -279,14 +277,13 @@ Kasutame tööturukoolituse andmeid. Tulemus on siin see, kas inimene töötab 2
 ```{r}
 #| message: false
 #| warning: false
-
-paketid <- c(
-  "rpart", "rpart.plot", "grf",
-  "dplyr", "ggplot2", "tidyr", "plotROC", "DiagrammeR"
-)
-
-puudu <- paketid[!paketid %in% rownames(installed.packages())]
-if (length(puudu) > 0) install.packages(puudu)
+# paketid <- c(
+#   "rpart", "rpart.plot", "grf",
+#   "dplyr", "ggplot2", "tidyr", "plotROC", "DiagrammeR"
+# )
+# 
+# puudu <- paketid[!paketid %in% rownames(installed.packages())]
+# if (length(puudu) > 0) install.packages(puudu)
 
 library(rpart)
 library(rpart.plot)
@@ -300,38 +297,37 @@ library(DiagrammeR)
 
 ### Andmed
 
+Kasutame sünteetilisi andmeid. Proovime hinnata tööturukoolituse mõju hilisemale palgale ja töötamise tõenäosusele.
+
 ```{r}
-# Kui fail on arvutis olemas, võib kasutada näiteks:
-# load("atp.RData")
+load(url("http://kodu.ut.ee/~avork/files/oppetoo/pohjustagajarg/atpml.RData"))
 
-load(url("http://kodu.ut.ee/~avork/files/oppetoo/pohjustagajarg/atp.RData"))
+```
 
+Andmestikus on järgmised tunnused.
+
+| Tunnus             | Sisu                                          |
+|--------------------|-----------------------------------------------|
+| `training`         | osales tööturukoolituses                      |
+| `year`             | koolituse aasta                               |
+| employed12, 24, 36 | töötab 12, 24, 36 kuud pärast töötuks jäämist |
+| wage12, 24, 36     | palk 12, 24, 36 kuud pärast töötuks jäämist   |
+| `age`              | vanuserühm                                    |
+| `gender`           | sugu                                          |
+| `region`           | elukoha piirkond                              |
+| `rural`            | elab maal (1 või 0)                           |
+| `educ`             | haridustase                                   |
+| `benefit`          | sai töötuse ajal toetust (1 või 0)            |
+| `immigrant`        | immigrant (1 või 0)                           |
+| `collar`           | valge- või sinikrae                           |
+
+```{r}
 atp$y <- atp$employed24
-
+#Jätame vaid vajalikud tunnused
 atp2 <- atp |>
   select(-starts_with("wage"), -starts_with("employed")) |>
   select(y, training, everything(), -workload)
 ```
-
-Andmestikus on näiteks järgmised tunnused.
-
-| Tunnus      | Sisu                                  |
-|-------------|---------------------------------------|
-| `training`  | osales tööturukoolituses              |
-| `year`      | koolituse aasta                       |
-| `y`         | töötab 24 kuud pärast töötuks jäämist |
-| `age`       | vanuserühm                            |
-| `gender`    | sugu                                  |
-| `region`    | elukoha piirkond                      |
-| `rural`     | elab maal                             |
-| `educ`      | haridustase                           |
-| `benefit`   | sai töötuse ajal toetust              |
-| `immigrant` | immigranditaust                       |
-| `lastemp`   | viimase töösuhte kestus               |
-| `collar`    | valge- või sinikrae                   |
-| `workload`  | Töötukassa konsultandi töökoormus     |
-
-Pangem tähele, et tunnus `workload` on sobiv instrument ja see ei peaks mõjutama otseselt inimese hilisemat töötamise tõenäosust, küll mõjutab tööturukoolituses osalemist. Seetõttu jätame selle praegu analüüsist välja.
 
 ### Treening- ja testvalim
 
@@ -386,9 +382,9 @@ shallow_tree$variable.importance
 ```
 
 ::: callout-warning
-## Tunnuse olulisus ei ole põhjuslik mõju
+### Tunnuse olulisus ei ole põhjuslik mõju
 
-Kui `benefit` või `age` on puus oluline, tähendab see, et tunnusest oli kasu **prognoosimisel ja andmete jagamisel**. See ei tähenda, et tunnuse muutmine põhjustaks vastava muutuse tulemuses.
+Kui `benefit` on puus oluline, tähendab see, et tunnusest oli kasu **prognoosimisel ja andmete jagamisel**. See ei tähenda, et tunnuse muutmine põhjustaks vastava muutuse tulemuses. Tegemist ei ole kausaalne mõjuga.
 :::
 
 ### Sügav puu ja kärpimine
@@ -450,7 +446,7 @@ round(prop.table(classtable_tree, 2), 2)
 Binaarse tulemuse prognoosivõimet saame hinnata näiteks sensitiivsuse, spetsiifilisuse ja ROC-kõvera abil.
 
 ::: {.callout-note collapse="true"}
-## ROC-kõver ja AUC
+### ROC-kõver ja AUC
 
 ROC-kõver võrdleb erinevate klassifitseerimislävendite juures
 
@@ -472,13 +468,13 @@ calc_auc(roc_tree)
 ```
 :::
 
-# Juhumets
+## Juhumets
 
 Üksiku puu suur probleem on ebastabiilsus. Juhumetsa idee on väga lihtne:
 
 > kui üks puu on mürarikas, teeme palju erinevaid puid ja keskmistame nende prognoosid.
 
-## Bagging
+### Bagging
 
 Esimene samm on **bagging** (*bootstrap aggregating* või üldisemalt alamvalimitel puude kasvatamine).
 
@@ -491,18 +487,16 @@ $$
 ning regressiooniprobleemi korral võtame nende keskmise:
 
 $$
-\boxed{
 \hat m_{RF}(x)
 =
 \frac{1}{B}\sum_{b=1}^B \hat m_b(x)
-}
 $$
 
 Klassifitseerimisel võime keskmistada sündmuse prognoositud tõenäosusi või kasutada klasside enamust.
 
 Keskmistamine vähendab prognooside dispersiooni.
 
-## Mis teeb juhumetsast juhumetsa?
+### Mis teeb juhumetsast juhumetsa?
 
 Kui kõik puud kasutaksid igal jagamisel kõiki tunnuseid, võiksid puud olla üksteisega väga sarnased. Juhumets lisab veel ühe juhuslikkuse allika:
 
@@ -519,7 +513,7 @@ Lihtsustatud algoritm:
 4.  korda sadu või tuhandeid kordi;
 5.  keskmista puude prognoosid.
 
-## Out-of-bag prognoos
+### Out-of-bag prognoos
 
 Kui ühe puu ehitamiseks kasutatakse ainult osa vaatlustest, jäävad mõned vaatlused sellest puust välja.
 
@@ -533,9 +527,9 @@ OOB-prognoose saab kasutada:
 - ülesobitamise vähendamiseks;
 - põhjusliku mõju meetodites abimudelite prognoosidena.
 
-## Ausad puud
+### Ausad puud
 
-`grf` kasutab vaikimisi **ausaid puid** (*honest trees*).
+`grf` kasutab vaikimisi **ausaid puid** (*honest trees*) ehk tegemist on rist-sobitamisega (*cross-fitting*).
 
 Ühe puu jaoks valitud alamvalim jagatakse omakorda kaheks:
 
@@ -546,7 +540,7 @@ See vähendab olukorda, kus sama juhuslik müra määrab korraga nii rühma mood
 
 Kausaalse mõju heterogeensuse hindamisel on see eriti oluline: vastasel juhul võiks algoritm leida juhuslikust mürast näiliselt väga suure mõjuerinevuse ja seejärel sama müraga seda erinevust "kinnitada".
 
-## Juhumetsa tunnuste olulisus
+### Juhumetsa tunnuste olulisus
 
 `grf::variable_importance()` põhineb sellel, kui sageli tunnust kasutatakse puude jagamiseks erinevatel sügavustel.
 
@@ -564,7 +558,7 @@ Kasutame sama treening- ja testvalimit. Loome ühe mudelimaatriksi kogu andmesti
 ```{r}
 X_pred <- model.matrix(
   ~ training + year + age + gender + collar + immigrant +
-    rural + region + educ + lastemp + benefit - 1,
+    rural + region + educ + benefit - 1,
   data = atp2
 )
 
@@ -649,7 +643,7 @@ Siin on küsimus endiselt **prognoosimises**: kui hästi oskame ennustada, kas i
 
 Järgmine samm on kasutada samu paindlikke prognoosimeetodeid põhjusliku mõju hindamiseks.
 
-# Juhumets regressiooniga kohandamise meetodis
+## Juhumets regressiooniga kohandamise meetodis
 
 Tuletame meelde regressiooniga kohandamise põhiideed.
 
@@ -668,11 +662,11 @@ $$
 siis saame prognoosida iga vaatluse kaks potentsiaalset tulemust:
 
 $$
-\hat Y^1_i=\hat\mu_1(X_i),
+\hat Y(1)_i=\hat\mu_1(X_i),
 $$
 
 $$
-\hat Y^0_i=\hat\mu_0(X_i).
+\hat Y(0)_i=\hat\mu_0(X_i).
 $$
 
 Seejärel
@@ -699,7 +693,7 @@ $$
 
 See on sama põhimõte, mida kasutasime regressioonimudeli korral. Ainult nüüd asendame lineaarse regressiooni paindlikuma juhumetsaga.
 
-Seda lähenemist nimetatakse masinõppes sageli **T-learner** lähenemiseks: üks mudel hinnatakse osalejatele ja teine mitteosalejatele. Mudelid prognoosivad inimese tunnustele vastavaid potentsiaalsete tulemuste tinglikke keskmisi. Nende vahe on CATE hinnang; see ei anna teada konkreetse inimese mõlemat tegelikku potentsiaalset tulemust.
+Seda lähenemist nimetatakse masinõppes sageli *T-learner* lähenemiseks: üks mudel hinnatakse osalejatele ja teine mitteosalejatele. Mudelid prognoosivad inimese tunnustele vastavaid potentsiaalsete tulemuste tinglikke keskmisi. Nende vahe on CATE hinnang; see ei anna teada konkreetse inimese mõlemat tegelikku potentsiaalset tulemust, aga näitab keskmist mõju hinnangut nende selgitavate tunnuste korral.
 
 ## R-i näide: kaks juhumetsa
 
@@ -708,7 +702,7 @@ Ehitame $X$ maatriksi ilma meetme tunnuseta `training`.
 ```{r}
 X <- model.matrix(
   ~ year + age + gender + collar + immigrant + rural +
-    region + educ + lastemp + benefit - 1,
+    region + educ +  benefit - 1,
   data = atp2
 )
 
@@ -755,27 +749,27 @@ tau.hat.rf <- mean(mu.hat.1 - mu.hat.0)
 tau.hat.rf
 ```
 
-2025. aasta praktikumifailis oli selle arvutuse tulemus ligikaudu
+Näeme, et
 
 $$
-\widehat{ATE}\approx 0.054,
+\widehat{ATE}\approx 0.055,
 $$
 
-st tööturukoolitus suurendas hilisema töötamise tõenäosust mudeli järgi ligikaudu **5,4 protsendipunkti**.
+st tööturukoolitus suurendas hilisema töötamise tõenäosust mudeli järgi ligikaudu **5,5 protsendipunkti**.
 
 ::: callout-important
-## Mida me siin tegelikult tegime?
+### Mida me siin tegelikult tegime?
 
-Me ei kasutanud veel causal forest'i. Tegime kaks tavalist prognoosimetsa ja kasutasime neid regressiooniga kohandamise meetodis:
+Me ei kasutanud veel kasuaalmetsa (*causal forest*). Tegime kaks tavalist prognoosimetsa ja kasutasime neid regressiooniga kohandamise meetodis:
 
 $$
-\text{juhumets}+\text{g-computation / RA}.
+\text{juhumets}+\text{g-arvutus}.
 $$
 
 See on kasulik vaheetapp, sest näitab, et masinõppemeetodi lisamiseks mõju hindamisse ei pea kogu põhjusliku analüüsi loogikat ümber tegema. Võime lihtsalt asendada jäiga regressioonifunktsiooni paindlikuma prognoosimudeliga.
 :::
 
-# Heterogeenne mõju
+## Heterogeenne mõju
 
 Seni on põhiküsimus olnud
 
@@ -795,11 +789,9 @@ Näiteks võib tööturukoolituse mõju olla erinev:
 Definitsioonina on tingimuslik keskmine põhjuslik mõju ehk **CATE** (*conditional average treatment effect*)
 
 $$
-\boxed{
 \tau(x)
 =
-E[Y^1-Y^0\mid X=x]
-}
+E[Y(1)-Y(0)\mid X=x]
 $$
 
 ATE on CATE keskmine üle sihtrühma:
@@ -810,7 +802,7 @@ $$
 
 Kui $\tau(x)$ on kõigi jaoks sama, ei ole mõju heterogeensust. Kui $\tau(x)$ sõltub $x$-ist, on mõju erinevate tunnustega inimeste puhul erinev.
 
-## Miks mitte lihtsalt regressioon interaktsioonidega?
+### Miks mitte lihtsalt regressioon interaktsioonidega?
 
 Võime hinnata näiteks
 
@@ -835,35 +827,35 @@ Probleem on selles, et suure hulga tunnuste korral peame ise otsustama:
 
 Kausaalse metsa eesmärk on otsida sellist heterogeensust andmetest paindlikumalt.
 
-# Kausaalmets: causal forest
+## Kausaalmets: causal forest
 
-## Mida causal forest prognoosib?
+### Mida kausaalmets prognoosib?
 
 Kolme mudeli erinevus on kasulik kokku võtta nii:
 
-| Meetod          | Mida mudel õpib?     | Tüüpiline väljund |
-|-----------------|----------------------|-------------------|
-| Regressioonipuu | $E[Y\mid X=x]$       | $\hat Y(x)$       |
-| Juhumets        | $E[Y\mid X=x]$       | $\hat Y(x)$       |
-| Kausaalmets     | $E[Y^1-Y^0\mid X=x]$ | $\hat\tau(x)$     |
+| Meetod          | Mida mudel õpib?       | Tüüpiline väljund |
+|-----------------|------------------------|-------------------|
+| Regressioonipuu | $E[Y\mid X=x]$         | $\hat Y(x)$       |
+| Juhumets        | $E[Y\mid X=x]$         | $\hat Y(x)$       |
+| Kausaalmets     | $E[Y(1)-Y(0)\mid X=x]$ | $\hat\tau(x)$     |
 
-Seega causal forest'i põhiobjekt ei ole tulemus ise, vaid **mõju funktsioon**.
+Seega kausaalmetsa põhiobjekt ei ole tulemus ise, vaid **mõju funktsioon**.
 
 ::: callout-note
-## Kas $\hat\tau(X_i)$ on inimese individuaalne põhjuslik mõju?
+### Kas $\hat\tau(X_i)$ on inimese individuaalne põhjuslik mõju?
 
-Mitte päris. Ühe inimese mõlemat potentsiaalset tulemust $Y^1_i$ ja $Y^0_i$ ei saa korraga vaadelda. Causal forest hindab **tingimuslikku keskmist mõju** inimestele, kellel on tunnused $X=x$.
+Mitte päris. Ühe inimese mõlemat potentsiaalset tulemust $Y_i(1)$ ja $Y_i(0)$ ei saa korraga vaadelda. Kausaalmets hindab **tingimuslikku keskmist mõju** inimestele, kellel on tunnused $X=x$.
 
-Praktikas räägitakse sageli "individuaalsest" või "personaliseeritud" mõjuprognoosist, kuid statistiliselt on täpsem mõelda sellest kui $\widehat{CATE}(x)$-ist.
+Praktikas räägitakse sageli "individuaalse" mõju prognoosist, kuid statistiliselt on täpsem mõelda sellest ikkagi kui hinnangust $\widehat{CATE}(x)$-le.
 :::
 
-## Kuidas causal forest puud jagab?
+### Kuidas kausaalmets puud jagab?
 
 Tavaline regressioonipuu küsib sisuliselt:
 
 > milline jaotus muudab vasaku ja parema haru $Y$ väärtused võimalikult homogeenseks?
 
-Causal forest küsib selle asemel:
+Kausaalmets küsib selle asemel:
 
 > milline jaotus tekitab harud, kus **meetme mõju erineb**?
 
@@ -878,9 +870,9 @@ Näiteks võib puu avastada, et koolituse mõju erineb eeskätt vanuse järgi:
                   mõju 0.03     mõju 0.14
 ```
 
-Sellise jaotuse eesmärk ei ole väita, et vanus põhjustab mõju erinevuse. Vanus aitab siin **kirjeldada mõju heterogeensust**.
+Sellise jaotuse eesmärk ei ole väita, et vanus põhjustab mõju erinevuse. Vanus aitab siin kirjeldada mõju heterogeensust.
 
-## Palju põhjuslikke puid
+### Palju põhjuslikke puid
 
 Nagu tavalise juhumetsa puhul:
 
@@ -889,7 +881,7 @@ Nagu tavalise juhumetsa puhul:
 3.  igas jaotuses proovitakse ainult osa tunnuseid;
 4.  kasutatakse ausat jagamist;
 5.  sama profiiliga vaatlustele moodustub üle metsa kaalutud "naabruskond";
-6.  selles lokaalses naabruskonnas hinnatakse meetme mõju.
+6.  selles lokaalses naabruskonnas hinnatakse meetme mõju lõpuks regressioonimudeliga.
 
 Tulemuseks on
 
@@ -897,7 +889,7 @@ $$
 \hat\tau(x).
 $$
 
-# Miks causal forest hindab ka $E[Y\mid X]$ ja $P(D=1\mid X)$?
+**Miks kausaalmets hindab ka** $E[Y\mid X]$ ja $P(D=1\mid X)$?
 
 Siin tekib oluline seos varasemate peatükkidega.
 
@@ -915,7 +907,7 @@ $$
 
 `grf::causal_forest()` hindab vajaduse korral need kaks abifunktsiooni eraldi regressioonimetsade abil.
 
-Moodustame intuitiivselt jäägid
+Seejärel moodustame jäägid (prognoosivead)
 
 $$
 \tilde Y_i
@@ -941,17 +933,17 @@ $$
 \tau(X_i)\tilde D_i+\varepsilon_i.
 $$
 
-See on lähedane **partialling out** ehk ortogonaliseerimise ideele: enne mõju õppimist metsa abil eemaldame nii tulemusest kui meetmest taustatunnustega prognoositava osa.
+See on sarnane jääkide meetodile (*partialling out*) ehk ortogonaliseerimise ideele: enne mõju õppimist metsa abil eemaldame nii tulemusest kui meetmest taustatunnustega prognoositava osa.
 
 ::: callout-note
-## Miks see kasulik on?
+### Miks see kasulik on?
 
-Kui me lihtsalt õpetaksime väga paindlikule mudelile $Y$ sõltuvust $D$-st ja $X$-st, võiks mudel kulutada suure osa oma paindlikkusest tugeva prognostilise seose õppimisele $X\rightarrow Y$. Ortogonaliseerimine aitab keskenduda sellele osale $D$ varieeruvusest, mida $X$ ei prognoosi, ja selle seosele tulemuse jäägiga.
+Kui me lihtsalt õpetaksime väga paindlikule mudelile $Y$ sõltuvust $D$-st ja $X$-st, võiks mudel kulutada suure osa oma paindlikkusest tugeva seose õppimisele $X\rightarrow Y$. Ortogonaliseerimine aitab keskenduda sellele osale $D$ varieeruvusest, mida $X$ ei prognoosi, ja selle seosele tulemuse jäägiga.
 :::
 
-# Seos AIPW-ga
+### Seos AIPW-ga
 
-Varasemas peatükis õppisime AIPW-hinnangut. Olgu
+Varasemas peatükis õppisime AIPW-hinnangut. Tuletame meelde. Olgu
 
 $$
 p(x)=P(D=1\mid X=x),
@@ -965,10 +957,9 @@ $$
 \mu_0(x)=E[Y\mid D=0,X=x].
 $$
 
-ATE jaoks võib AIPW-skoori kirjutada kujul
+Ühe vaatluse jaoks võib kirjutada AIPW skoori kujul
 
 $$
-\boxed{
 \Gamma_i
 =
 \hat\mu_1(X_i)-\hat\mu_0(X_i)
@@ -978,10 +969,9 @@ $$
 -
 \frac{1-D_i}{1-\hat p(X_i)}
 \left[Y_i-\hat\mu_0(X_i)\right]
-}
 $$
 
-ning
+ning nende keskmine annab meile ATE hinnangu
 
 $$
 \widehat{ATE}_{AIPW}
@@ -989,25 +979,24 @@ $$
 \frac{1}{n}\sum_{i=1}^n\Gamma_i.
 $$
 
-AIPW ühendab kaks ideed:
+AIPW ühendas kaks ideed:
 
 1.  **regressiooniga kohandamine** -- $\hat\mu_1(X_i)-\hat\mu_0(X_i)$;
 2.  **IPW-parandus** -- tegeliku ja prognoositud tulemuse jäägid kaalutakse pöördtõenäosustega.
 
-## Sama idee causal forest'is
+### Sama idee kausaalmetsas
 
-Causal forest kasutab masinõpet abifunktsioonide paindlikuks hindamiseks ning annab igale tunnuste profiilile mõjuprognoosi $\hat\tau(x)$.
+Kausaalmets kasutab masinõpet abifunktsioonide paindlikuks hindamiseks ning annab igale tunnuste profiilile mõjuprognoosi $\hat\tau(x)$.
 
-Keskmise mõju hindamisel ei ole kõige parem lahendus lihtsalt
+Keskmise mõju hindamisel ei ole taas kõige parem lahendus lihtsalt keskmine
 
 $$
 \frac{1}{n}\sum_i \hat\tau(X_i).
 $$
 
-`grf` kasutab selle asemel **topeltrobustset parandust**. Binaarse meetme korral saab vastava skoori kirjutada ka kujul
+`grf` kasutab selle asemel taas AIPW topeltrobustset parandust (*double robust*). Binaarse meetme korral saab vastava skoori kirjutada ka kujul
 
 $$
-\boxed{
 \Gamma_i
 =
 \hat\tau(X_i)
@@ -1017,15 +1006,14 @@ $$
 \left[
 Y_i-\hat\mu(X_i,D_i)
 \right]
-}
 $$
 
-See on AIPW sama põhiidee teises esituses:
+AIPW sama põhiidee teises esituses:
 
 > alusta mudeli mõjuprognoosist ja paranda seda tegeliku tulemuse prognoosiveaga, kus paranduse suurus sõltub meetmes osalemise tõenäosusest.
 
 ::: callout-important
-## AIPW on sild ökonomeetria ja causal machine learning'u vahel
+### AIPW on sild ökonomeetria ja kausaalse masinõppe vahel
 
 Masinõppemudelid annavad meile paindlikud prognoosid
 
@@ -1033,20 +1021,16 @@ $$
 \hat p(x),\quad \hat\mu(x),\quad \hat\tau(x),
 $$
 
-aga põhjusliku parameetri, näiteks ATE, hindamiseks kasutame endiselt ökonomeetriast tuttavat ortogonaalset / topeltrobustset skoori.
-
-See võimaldab kasutada väga paindlikke abimudeleid nii, et nende prognoosivead mõjutaksid lõplikku põhjusliku mõju hinnangut vähem.
+aga põhjusliku parameetri, näiteks ATE, hindamiseks kasutame endiselt ökonomeetriast tuttavat ortogonaalset / topeltrobustset AIPW skoori. See võimaldab kasutada väga paindlikke abimudeleid nii, et nende prognoosivead mõjutaksid lõplikku põhjusliku mõju hinnangut vähem.
 :::
 
-## Oluline: AIPW-skoor ei ole inimese tõeline individuaalne mõju
+**Oluline: AIPW-skoor ühe inimese jaoks ei ole inimese tõeline individuaalne mõju**
 
-$\Gamma_i$ on kasulik **pseudo-tulemus** või skoor. Selle keskmine annab ATE hinnangu ja seda saab kasutada mõju heterogeensuse kirjeldamiseks.
+$\Gamma_i$ on kasulik **pseudo-tulemus** või skoor. Selle keskmine annab ATE hinnangu ja seda saab kasutada mõju heterogeensuse kirjeldamiseks. Kuid üksiku inimese $\Gamma_i$ sisaldab suurt juhuslikku komponenti. Seda ei tohiks tõlgendada nii, nagu oleksime nüüd vaadelnud inimese tegelikku individuaalset põhjuslikku mõju.
 
-Kuid üksiku inimese $\Gamma_i$ sisaldab suurt juhuslikku komponenti. Seda ei tohiks tõlgendada nii, nagu oleksime nüüd vaadelnud inimese tegelikku individuaalset põhjuslikku mõju.
+## Näide Ris - kausaalmets
 
-# R-i näide: causal forest
-
-Kasutame sama $X$, $Y$ ja $W$ definitsiooni.
+Kasutame eelpool toodud $X$, $Y$ ja $W$ definitsiooni.
 
 ```{r}
 Y <- as.numeric(atp2$y)
@@ -1054,14 +1038,14 @@ W <- as.numeric(atp2$training)
 
 X <- model.matrix(
   ~ year + age + gender + collar + immigrant + rural +
-    region + educ + lastemp + benefit - 1,
+    region + educ +  benefit - 1,
   data = atp2
 )
 ```
 
-## Hinda causal forest
+### Hindame kausaalmetsa
 
-Praktikumi kiiruse huvides kasutame 500 puud. Lõpliku analüüsi ja eriti usaldusvahemike jaoks tasub kasutada suuremat puude arvu.
+Näite kiiruse huvides kasutame 500 puud. Lõpliku analüüsi ja eriti usaldusvahemike jaoks tasub kasutada suuremat puude arvu.
 
 ```{r}
 set.seed(1632)
@@ -1083,7 +1067,7 @@ plot(get_tree(c.forest, 1))
 plot(get_tree(c.forest, 2))
 ```
 
-## CATE prognoosid
+### CATE prognoosid
 
 Kui `newdata` argument puudub, annab `predict()` treeningandmete jaoks OOB-prognoosid.
 
@@ -1101,7 +1085,7 @@ $$
 \hat\tau(X_i),
 $$
 
-st selle tunnuste profiiliga inimeste tingimuslikule keskmisele mõjule.
+selle tunnuste profiiliga inimeste tingimuslikule keskmisele mõjule.
 
 Lihtne prognooside keskmine on
 
@@ -1109,9 +1093,9 @@ Lihtne prognooside keskmine on
 mean(tau_hat)
 ```
 
-See on ligikaudu 5 protsendipunkti.
+See on ligikaudu 5 protsendipunkti. Ehk tööturukoolituses osalemine tõstab hilisemat töötamise tõenäosust ca 5 protsendipunkti.
 
-## ATE AIPW abil
+### ATE AIPW abil
 
 Täpsemaks keskmise mõju hinnanguks kasutame topeltrobustset hinnangut.
 
@@ -1124,7 +1108,8 @@ ate_cf <- average_treatment_effect(
 
 ate_cf
 ```
-Seega oli AIPW-ga korrigeeritud ATE ligikaudu **5,8 protsendipunkti**.
+
+Seega oli AIPW-ga korrigeeritud ATE ligikaudu **6 protsendipunkti**.
 
 ### ATT ja ATU
 
@@ -1148,25 +1133,26 @@ average_treatment_effect(
 )
 ```
 
-Seega 
+Seega tulevad mõjuhinnangud ligikaudu järgmised:
+
 
 | Sihtrühm           | Mõjuhinnang |
 |--------------------|------------:|
-| ATE: kõik          |      0.058 |
-| ATT: osalejad      |      0.041 |
-| ATU: mitteosalejad |      0.063 |
+| ATE: kõik          |       0.060 |
+| ATT: osalejad      |       0.044 |
+| ATU: mitteosalejad |       0.064 |
 
 Erinevus viitab sellele, et mõju võib rühmade vahel erineda, kuigi pelgalt nende kolme keskmise võrdlemine ei ole veel formaalne heterogeensuse test.
 
 ::: callout-warning
-## ATE ja CATE terminoloogia
+### ATE ja CATE terminoloogia
 
 `average_treatment_effect(c.forest, target.sample = "all")` hindab **ATE-d**, mitte CATE-d.
 
 CATE on funktsioon
 
 $$
-\tau(x)=E[Y^1-Y^0\mid X=x],
+\tau(x)=E[Y(1)-Y(0)\mid X=x],
 $$
 
 mida prognoosib `predict(c.forest)`.
@@ -1174,7 +1160,7 @@ mida prognoosib `predict(c.forest)`.
 ATE saadakse CATE funktsiooni sihtrühma üle kokku võttes ja `grf` rakendab selleks topeltrobustset parandust.
 :::
 
-## Vaatame AIPW-skoore otse
+### Vaatame AIPW-skoore otse
 
 `grf` võimaldab ka doubly robust ehk AIPW-skoorid otse välja võtta.
 
@@ -1185,9 +1171,7 @@ head(dr_scores)
 mean(dr_scores)
 ```
 
-Regulaarsustingimustel on nende skooride keskmine efektiivne ATE hinnang.
-
-See kood teeb AIPW seose eriti selgeks:
+Kokkuvõttes:
 
 ``` text
 causal forest
@@ -1199,9 +1183,9 @@ causal forest
                     +--> keskmine = ATE
 ```
 
-# Kas causal forest leidis mõju heterogeensust?
+## Kas kausaalmets leidis mõju heterogeensust?
 
-Ainuüksi see, et `tau_hat` väärtused on erinevad, ei tõesta, et tegelik põhjuslik mõju on heterogeenne. Paindlik mudel leiab alati mingit varieeruvust.
+Ainuüksi see, et `tau_hat` väärtused on erinevad, ei tõesta, et tegelik põhjuslik mõju on heterogeenne. Paindlik mudel leiab alati mingit varieeruvust. Erinevust peaks testima.
 
 `grf` pakub diagnostikaks näiteks funktsiooni
 
@@ -1222,10 +1206,9 @@ confint(test_calibration(c.forest))
 
 `differential.forest.prediction` statistiliselt positiivne väärtus annab ka üldise testi selle kohta, kas mets leidis prognoositavat heterogeensust.
 
-Seega meil  `differential.forest.prediction` kordaja erineb statistiliselt oluliselt nullist — mets leidis prognoositavat heterogeensust; kordaja ei erine statistiliselt oluliselt ühest — andmed on kooskõlas väärtusega 1, kuigi see ei tõesta täiuslikku kalibreeritust.
+Seega meil `differential.forest.prediction` kordaja erineb statistiliselt oluliselt nullist — mets leidis prognoositavat heterogeensust; kordaja ei erine statistiliselt oluliselt ühest — andmed on kooskõlas väärtusega 1 (ehk mudel näitab keskmiselt õiget asja).
 
-
-### Käsitsi ülaltoodud regressioonimudel õppimise eesmärgil
+### Fännidele - ülaltoodud heterogeensuse mõju regressioonimudel käsitsi
 
 ```{r}
 # 1. OOB-mõjuprognoosid ja nende keskmine
@@ -1257,13 +1240,9 @@ summary(kal_mudel)
 
 ```
 
+### Millised tunnused kirjeldavad mõju heterogeensust?
 
-
-
-
-# Millised tunnused kirjeldavad mõju heterogeensust?
-
-## Causal forest'i tunnuste olulisus
+**Kausaalmetsa tunnuste olulisus**
 
 ```{r}
 cf_imp <- variable_importance(c.forest)
@@ -1277,17 +1256,15 @@ cf_imp_table <- data.frame(
 head(cf_imp_table, 10)
 ```
 
-Causal forest'i puhul tähendab suur `variable_importance`, et tunnust kasutati sageli selliste jagamiste tegemiseks, mis olid kasulikud metsa sihtparameetri õppimisel.
+Kausaalmetsa puhul tähendab suur `variable_importance`, et tunnust kasutati sageli selliste jagamiste tegemiseks, mis olid kasulikud uuritava mõjuhinnangu leidmisel. Näiteks oli vanus väga oluline.
 
-Siiski ei tohiks seda tõlgendada regressioonikordajana:
+Silmas tuleb pidada:
 
-- olulisus ei anna mõju suunda;
-- olulisus ei ütle, mitu protsendipunkti mõju muutub;
-- korreleerunud tunnused võivad üksteise olulisust asendada.
+- olulisus ei anna mõju suunda ega suurust;
+- korreleerunud tunnused võivad üksteise olulisust asendada (näiteks aasta tunnus on see mõlema väärtusega)
 
-Seetõttu vaatame mõju heterogeensust ka sisulisemalt.
 
-## Prognoositud CATE rühmade lõikes
+### Prognoositud CATE rühmade lõikes
 
 Lisame OOB-mõjuprognoosid andmestikku.
 
@@ -1321,7 +1298,7 @@ ggplot(atp2, aes(x = educ, y = cate_hat)) +
 
 Need joonised on kasulikud kirjeldamiseks, kuid neisse tuleb suhtuda ettevaatlikult: sama andmestikku kasutati ka metsa õppimiseks.
 
-# Best linear projection: heterogeensuse ökonomeetriline kokkuvõte
+### Heterogeense mõju hindamine regressioonimudeliga
 
 Sageli tahame keerulise $\hat\tau(x)$ funktsiooni kokku võtta lihtsama seosena.
 
@@ -1333,21 +1310,13 @@ $$
 \beta_0+\beta_1 age_{30-49,i}+\beta_2 age_{50-64,i}+u_i.
 $$
 
-Oleks ahvatlev teha lihtsalt
+Oleks ahvatlev teha lihtsalt lineaarse regressioonimudeliga
 
 ``` r
 lm(tau_hat ~ age)
 ```
 
-kuid see ei arvesta piisavalt, et `tau_hat` on ise masinõppe abil hinnatud mürarikas objekt.
-
-`grf` funktsioon
-
-``` r
-best_linear_projection()
-```
-
-kasutab selle asemel **topeltrobustseid skoore**. Seega jõuame jälle AIPW-ni.
+kuid see ei arvesta piisavalt, et `tau_hat` on ise masinõppe abil hinnatud mürarikas objekt. Seetõttu kasutame taas **topeltrobustseid skoore** skoore.
 
 Vanuse näide:
 
@@ -1358,21 +1327,9 @@ best_linear_projection(
 )
 ```
 
-2025. aasta praktikumi tulemuses oli vanuserühma 50--64 kordaja ligikaudu
+Näeme, et vanusrühmas 50-64 on koolituse mõju ca 15 protsendipunkti suurem kui noorimas vanusrühmas.
 
-$$
-0.157,
-$$
-
-mis viitas oluliselt suuremale koolituse mõjule selles rühmas võrreldes baasrühmaga.
-
-::: callout-important
-## Miks mitte lihtsalt regressioon `tau_hat` peal?
-
-Causal forest'i prognoosid on hinnatud samade andmete abil ning sisaldavad hindamisviga. `best_linear_projection()` kasutab debiasitud ehk topeltrobustseid skoore ja on seetõttu sobivam viis CATE seose kirjeldamiseks valitud tunnustega.
-:::
-
-# Kelle jaoks on prognoositud mõju suurim?
+### Kelle jaoks on prognoositud mõju suurim?
 
 Võime järjestada inimesed prognoositud CATE järgi.
 
@@ -1398,15 +1355,19 @@ profile_data[top10_ix, ] |>
   summarise(across(everything(), ~ mean(.x, na.rm = TRUE)))
 ```
 
-Selline kirjeldus võib olla kasulik, kuid rühma moodustamisel ja mõju hindamisel sama andmestiku korduv kasutamine võib põhjustada liiga optimistlikku pilti.
+Võime kõrvale panna kogu andmestiku keskmise.
 
-Kui eesmärk on tõsiselt hinnata, kas mudel suudab leida inimesi, kelle mõju on suurem, tuleks kasutada eraldi hindamisvalimit või spetsiaalseid heterogeensuse diagnostikaid.
+```{r}
+colMeans(X, dims = 1)
 
-# Kolm erinevat viisi kasutada metsa mõju hindamisel
+```
 
-Nüüd saame eristada kolme lähenemist.
+Näeme, et suurima 10% mõjuga inimeste sekka kuulub võrreldes andmestiku keskmisega inimesi vanuess 50-64 (70% vs 20%), mehi (68% vs 50%), hüvitise saajaid (68% vs 47%).
 
-## 1. Juhumets ainult prognoosimiseks
+
+## Kokkuvõte: Kolm erinevat viisi kasutada metsa mõju hindamisel
+
+### 1. Juhumets ainult prognoosimiseks
 
 Hindame
 
@@ -1420,7 +1381,7 @@ Küsimus on:
 
 See ei ole veel põhjuslik mõju hindamine.
 
-## 2. Kaks juhumetsa potentsiaalsete tulemuste jaoks
+### 2. Kaks juhumetsa potentsiaalsete tulemuste jaoks
 
 Hindame
 
@@ -1442,12 +1403,12 @@ $$
 
 See on paindlik **regressiooniga kohandamine / g-computation**.
 
-## 3. Causal forest
+### 3. Kausaalmets
 
 Metsa eesmärk on algusest peale õppida
 
 $$
-\tau(x)=E[Y^1-Y^0\mid X=x].
+\tau(x)=E[Y(1)-Y(0)\mid X=x].
 $$
 
 Meetod:
@@ -1456,27 +1417,27 @@ Meetod:
 - otsib jaotusi, kus mõjud erinevad;
 - kasutab ausaid puid;
 - annab OOB CATE prognoose;
-- kasutab keskmise mõju ja heterogeensuse kokkuvõtete jaoks doubly robust / AIPW parandusi.
+- kasutab keskmise mõju ja heterogeensuse kokkuvõtete jaoks topeltrobustseid (AIPW) parandusi.
 
-# Puu, juhumetsa ja causal forest'i võrdlus
+<!-- # Puu, juhumetsa ja causal forest'i võrdlus -->
 
-| Omadus | Puu | Juhumets | Causal forest |
-|------------------|------------------|------------------|------------------|
-| Põhieesmärk | prognoosida $Y$ | prognoosida $Y$ | hinnata $\tau(x)$ |
-| Mudelite arv | 1 puu | palju puid | palju põhjuslikke puid |
-| Mittelineaarsus | jah | jah | jah |
-| Interaktsioonid | automaatselt | automaatselt | automaatselt mõju heterogeensuses |
-| Stabiilsus | madalam | kõrgem | kõrgem |
-| OOB prognoosid | mitte põhiidee | jah | jah |
-| Honesty | tavaliselt mitte | `grf`-is jah | `grf`-is jah |
-| Tunnuse olulisus | prognoosi jaoks | prognoosi jaoks | metsa sihtparameetri õppimiseks |
-| Annab ATE? | mitte iseenesest | RA abil võimalik | `average_treatment_effect()` abil |
-| Seos AIPW-ga | puudub | võib kasutada AIPW abimudelina | otsene: DR/AIPW skoorid |
-| Heterogeenne põhjuslik mõju | ainult ette antud loogikaga | kahe mudeli erinevusena | meetodi põhieesmärk |
+<!-- | Omadus | Puu | Juhumets | Causal forest | -->
+<!-- |------------------|------------------|------------------|------------------| -->
+<!-- | Põhieesmärk | prognoosida $Y$ | prognoosida $Y$ | hinnata $\tau(x)$ | -->
+<!-- | Mudelite arv | 1 puu | palju puid | palju põhjuslikke puid | -->
+<!-- | Mittelineaarsus | jah | jah | jah | -->
+<!-- | Interaktsioonid | automaatselt | automaatselt | automaatselt mõju heterogeensuses | -->
+<!-- | Stabiilsus | madalam | kõrgem | kõrgem | -->
+<!-- | OOB prognoosid | mitte põhiidee | jah | jah | -->
+<!-- | Honesty | tavaliselt mitte | `grf`-is jah | `grf`-is jah | -->
+<!-- | Tunnuse olulisus | prognoosi jaoks | prognoosi jaoks | metsa sihtparameetri õppimiseks | -->
+<!-- | Annab ATE? | mitte iseenesest | RA abil võimalik | `average_treatment_effect()` abil | -->
+<!-- | Seos AIPW-ga | puudub | võib kasutada AIPW abimudelina | otsene: DR/AIPW skoorid | -->
+<!-- | Heterogeenne põhjuslik mõju | ainult ette antud loogikaga | kahe mudeli erinevusena | meetodi põhieesmärk | -->
 
-# Millal võiks causal forest'ist kasu olla?
+### Millal võiks kausaalmetsast kasu olla?
 
-Causal forest on eriti huvitav, kui:
+Kausaalmets on eriti huvitav, kui:
 
 - meil on palju taustatunnuseid;
 - mõju võib sõltuda mitmest tunnusest korraga;
@@ -1484,77 +1445,77 @@ Causal forest on eriti huvitav, kui:
 - me ei taha eeldada lineaarset mõju heterogeensust;
 - valim on piisavalt suur, et heterogeensuse õppimiseks jääks informatsiooni.
 
-Meetod ei ole alati parim valik. Kui valim on väike ja meil on tugev sisuline hüpotees ühe või kahe konkreetse interaktsiooni kohta, võib lihtne regressioonimudel olla täpsem, läbipaistvam ja paremini tõlgendatav.
+Kui valim on väike ja meil on tugev sisuline hüpotees ühe või kahe konkreetse interaktsiooni kohta, võib lihtne regressioonimudel olla täpsem, läbipaistvam ja paremini tõlgendatav.
 
 ::: callout-warning
-## Suur andmestik ei korva halba identifitseerimist
+### Suur andmestik ei korva halba identifitseerimist
 
 Causal forest võib väga täpselt hinnata vale põhjuslikku seost, kui olulised segajad puuduvad andmetest. CIA, kattuvus, mõõtmise kvaliteet ja meetme ajastus on endiselt põhjusliku analüüsi keskmes.
 :::
 
-# Kokkuvõte
+<!-- ## Kokkuvõte -->
 
-Otsustuspuu jagab andmestiku tunnuste järgi homogeenseteks rühmadeks. See võimaldab automaatselt arvestada mittelineaarsusi ja interaktsioone, kuid üksik puu on ebastabiilne.
+<!-- Otsustuspuu jagab andmestiku tunnuste järgi homogeenseteks rühmadeks. See võimaldab automaatselt arvestada mittelineaarsusi ja interaktsioone, kuid üksik puu on ebastabiilne. -->
 
-Juhumets kasvatab palju erinevaid puid ning keskmistab nende prognoose. Juhuslikud alamvalimid ja tunnuste alamkogumid vähendavad puude omavahelist korrelatsiooni ja prognoosi dispersiooni.
+<!-- Juhumets kasvatab palju erinevaid puid ning keskmistab nende prognoose. Juhuslikud alamvalimid ja tunnuste alamkogumid vähendavad puude omavahelist korrelatsiooni ja prognoosi dispersiooni. -->
 
-Põhjuslikus analüüsis saame juhumetsa kõigepealt kasutada samamoodi nagu regressioonimudelit: hinnata eraldi $\mu_1(x)$ ja $\mu_0(x)$ ning arvutada nende erinevus.
+<!-- Põhjuslikus analüüsis saame juhumetsa kõigepealt kasutada samamoodi nagu regressioonimudelit: hinnata eraldi $\mu_1(x)$ ja $\mu_0(x)$ ning arvutada nende erinevus. -->
 
-Causal forest läheb sammu edasi. Selle otsene eesmärk on õppida tingimuslikku keskmist põhjuslikku mõju
+<!-- Causal forest läheb sammu edasi. Selle otsene eesmärk on õppida tingimuslikku keskmist põhjuslikku mõju -->
 
-$$
-\tau(x)=E[Y^1-Y^0\mid X=x].
-$$
+<!-- $$ -->
+<!-- \tau(x)=E[Y(1)-Y(0)\mid X=x]. -->
+<!-- $$ -->
 
-See võimaldab uurida, **kelle jaoks** meede töötab rohkem ja kelle jaoks vähem.
+<!-- See võimaldab uurida, **kelle jaoks** meede töötab rohkem ja kelle jaoks vähem. -->
 
-Seos eelmise peatüki AIPW-ga on põhimõtteline. Masinõpe aitab paindlikult õppida abifunktsioone ja CATE-d, kuid ATE ja heterogeensuse kokkuvõtete usaldusväärsemaks hindamiseks kasutatakse doubly robust ehk AIPW-skoore.
+<!-- Seos eelmise peatüki AIPW-ga on põhimõtteline. Masinõpe aitab paindlikult õppida abifunktsioone ja CATE-d, kuid ATE ja heterogeensuse kokkuvõtete usaldusväärsemaks hindamiseks kasutatakse doubly robust ehk AIPW-skoore. -->
 
-Ühe lausega:
+<!-- Ühe lausega: -->
 
-> **Puu õpib rühmi, juhumets stabiliseerib prognoosi ning causal forest kasutab metsa loogikat selleks, et õppida, kuidas põhjuslik mõju tunnuste lõikes erineb.**
+<!-- > **Puu õpib rühmi, juhumets stabiliseerib prognoosi ning causal forest kasutab metsa loogikat selleks, et õppida, kuidas põhjuslik mõju tunnuste lõikes erineb.** -->
 
-# Kontrollküsimused
+<!-- # Kontrollküsimused -->
 
-1.  Mis on peamine erinevus regressioonipuu ja lineaarse regressiooni funktsionaalses kujus?
-2.  Miks võib üksik sügav puu anda treeningandmetel väga hea, kuid testandmetel halva tulemuse?
-3.  Miks kasutatakse juhumetsas igas sõlmes ainult juhuslikku osa tunnustest?
-4.  Mis on out-of-bag prognoos ja miks on see põhjuslikus masinõppes kasulik?
-5.  Mis vahe on tavalisel juhumetsal ja causal forest'il?
-6.  Defineeri CATE.
-7.  Miks ei saa $\hat\tau(X_i)$ tõlgendada otseselt inimese vaadeldud individuaalse põhjusliku mõjuna?
-8.  Mis roll on causal forest'is funktsioonidel $m(x)=E[Y\mid X=x]$ ja $p(x)=P(D=1\mid X=x)$?
-9.  Kuidas on `average_treatment_effect()` seotud AIPW-ga?
-10. Miks ei ole soovitatav heterogeensuse analüüsiks lihtsalt hinnata `lm(tau_hat ~ X)`?
+<!-- 1.  Mis on peamine erinevus regressioonipuu ja lineaarse regressiooni funktsionaalses kujus? -->
+<!-- 2.  Miks võib üksik sügav puu anda treeningandmetel väga hea, kuid testandmetel halva tulemuse? -->
+<!-- 3.  Miks kasutatakse juhumetsas igas sõlmes ainult juhuslikku osa tunnustest? -->
+<!-- 4.  Mis on out-of-bag prognoos ja miks on see põhjuslikus masinõppes kasulik? -->
+<!-- 5.  Mis vahe on tavalisel juhumetsal ja causal forest'il? -->
+<!-- 6.  Defineeri CATE. -->
+<!-- 7.  Miks ei saa $\hat\tau(X_i)$ tõlgendada otseselt inimese vaadeldud individuaalse põhjusliku mõjuna? -->
+<!-- 8.  Mis roll on causal forest'is funktsioonidel $m(x)=E[Y\mid X=x]$ ja $p(x)=P(D=1\mid X=x)$? -->
+<!-- 9.  Kuidas on `average_treatment_effect()` seotud AIPW-ga? -->
+<!-- 10. Miks ei ole soovitatav heterogeensuse analüüsiks lihtsalt hinnata `lm(tau_hat ~ X)`? -->
 
-::: {.callout-tip collapse="true"}
-## Kontrollküsimuste lühivastused
+<!-- ::: {.callout-tip collapse="true"} -->
+<!-- ## Kontrollküsimuste lühivastused -->
 
-1.  Puu annab tükkhaaval konstantse ja mittelineaarse prognoosifunktsiooni; lineaarne regressioon eeldab etteantud funktsionaalset kuju.
-2.  Sügav puu võib õppida treeningvalimi juhuslikku müra ehk ülesobitada.
-3.  See muudab puud omavahel vähem sarnaseks ja parandab keskmistatud prognoosi stabiilsust.
-4.  OOB prognoos kasutab ainult neid puid, mille ehitamisel konkreetset vaatlust ei kasutatud; see vähendab in-sample ülesobitamise probleemi.
-5.  Juhumets prognoosib tavaliselt tulemust $Y$, causal forest tingimuslikku mõju $\tau(x)$.
-6.  $\tau(x)=E[Y^1-Y^0\mid X=x]$.
-7.  Me ei vaatle ühe inimese mõlemat potentsiaalset tulemust; hinnang on tingimuslik keskmine sarnaste tunnustega inimestele.
-8.  Need on abimudelid tulemuse ja meetmes osalemise prognoosimiseks ning neid kasutatakse ortogonaliseerimisel.
-9.  Funktsioon kasutab doubly robust AIPW-skoore, mitte ainult CATE prognooside lihtsat keskmist.
-10. CATE prognoosid on ise hinnatud ja mürarikkad; `best_linear_projection()` kasutab debiasitud / doubly robust skoore.
-:::
+<!-- 1.  Puu annab tükkhaaval konstantse ja mittelineaarse prognoosifunktsiooni; lineaarne regressioon eeldab etteantud funktsionaalset kuju. -->
+<!-- 2.  Sügav puu võib õppida treeningvalimi juhuslikku müra ehk ülesobitada. -->
+<!-- 3.  See muudab puud omavahel vähem sarnaseks ja parandab keskmistatud prognoosi stabiilsust. -->
+<!-- 4.  OOB prognoos kasutab ainult neid puid, mille ehitamisel konkreetset vaatlust ei kasutatud; see vähendab in-sample ülesobitamise probleemi. -->
+<!-- 5.  Juhumets prognoosib tavaliselt tulemust $Y$, causal forest tingimuslikku mõju $\tau(x)$. -->
+<!-- 6.  $\tau(x)=E[Y(1)-Y(0)\mid X=x]$. -->
+<!-- 7.  Me ei vaatle ühe inimese mõlemat potentsiaalset tulemust; hinnang on tingimuslik keskmine sarnaste tunnustega inimestele. -->
+<!-- 8.  Need on abimudelid tulemuse ja meetmes osalemise prognoosimiseks ning neid kasutatakse ortogonaliseerimisel. -->
+<!-- 9.  Funktsioon kasutab doubly robust AIPW-skoore, mitte ainult CATE prognooside lihtsat keskmist. -->
+<!-- 10. CATE prognoosid on ise hinnatud ja mürarikkad; `best_linear_projection()` kasutab debiasitud / doubly robust skoore. -->
+<!-- ::: -->
 
-# Harjutus
+<!-- # Harjutus -->
 
-Kasuta tööturukoolituse andmeid ja vasta järgmistele küsimustele.
+<!-- Kasuta tööturukoolituse andmeid ja vasta järgmistele küsimustele. -->
 
-1.  Muuda `rpart` puu parameetrit `cp` ja kirjelda, kuidas puu struktuur muutub.
-2.  Võrdle puu, logiti ja juhumetsa AUC väärtusi.
-3.  Hinda causal forest 500 ja 2000 puuga. Kui palju muutuvad CATE prognoosid ja ATE?
-4.  Leia `average_treatment_effect()` abil ATE, ATT ja ATU.
-5.  Kasuta `test_calibration()` ning tõlgenda `differential.forest.prediction` kordajat.
-6.  Vali üks majanduslikult huvitav tunnus ja kasuta `best_linear_projection()` funktsiooni, et uurida, kas mõju sõltub sellest tunnusest.
-7.  Võrdle kahe tavalise juhumetsa abil saadud RA-hinnangut ja causal forest + AIPW hinnangut. Miks ei pea need olema täpselt võrdsed?
+<!-- 1.  Muuda `rpart` puu parameetrit `cp` ja kirjelda, kuidas puu struktuur muutub. -->
+<!-- 2.  Võrdle puu, logiti ja juhumetsa AUC väärtusi. -->
+<!-- 3.  Hinda causal forest 500 ja 2000 puuga. Kui palju muutuvad CATE prognoosid ja ATE? -->
+<!-- 4.  Leia `average_treatment_effect()` abil ATE, ATT ja ATU. -->
+<!-- 5.  Kasuta `test_calibration()` ning tõlgenda `differential.forest.prediction` kordajat. -->
+<!-- 6.  Vali üks majanduslikult huvitav tunnus ja kasuta `best_linear_projection()` funktsiooni, et uurida, kas mõju sõltub sellest tunnusest. -->
+<!-- 7.  Võrdle kahe tavalise juhumetsa abil saadud RA-hinnangut ja causal forest + AIPW hinnangut. Miks ei pea need olema täpselt võrdsed? -->
 
-# Viited ja lisalugemine
+## Viited ja lisalugemine
 
 Peatüki praktiline näide tugineb kursuse tööturukoolituse praktikumi näitele ning `grf` paketile.
 

@@ -1,0 +1,183 @@
+# Erinevuste erinevus pideva sekkumise korral {#sec-contdid}
+
+## Millal seda meetodit kasutada?
+
+Sageli ei ole meede, mille mõju soovime hinnata, vaid ühe väärtusega 1-0, vaid omab pidevat väärtust. Näiteks tööturukoolitusel osalenud said õpet vahemikus 20 kuni 80 tundi. Meil on andmed nii nende kui ka koolitusel mitteosalenute kuupalga kohta enne ja pärast koolitust. [Tavalise erinevuste erinevuse (*DiD*) meetodiga](04-difdif.qmd) saame küsida, kui suur oli koolituse keskmine mõju osalenutele. Kui säilitame andmetes ka koolitustundide arvu, saame küsida täpsemalt: näiteks, kui palju muutis koolitus kuupalka neil, kes said 40 tundi õpet? Või kui palju oleks samadel inimestel kasu veel ühest koolitustunnist?
+
+Pideva sekkumise (*continuous treatment*) korral kirjeldab meetme doos (i.k. *dose*) meetme intensiivsust.
+
+::: callout-important
+## Terminist "doos"
+
+Kasutame selles peatükis mõistet "doos" meetme suuruse kohta, kuniks leiame parema termini eesti keelde. Ilmselt võiks kasutada ka meetme "maht" või "suurus" või "ulatus".
+:::
+
+Doos võib olla näiteks koolituse kestus, toetus eurodes töötaja kohta või maksureformiga kehtestatud maksumäära muutus protsendipunktides.
+
+See uurimisdisain sobib siis, kui teame meetme algusaega, näeme tulemust enne ja pärast sekkumist ning saame põhjendada, millise võrdlusgrupi tulemuste muutus kirjeldab usutavalt seda, milline oleks olnud osalejate käekäik ilma meetmeta.
+
+Alljärgnevalt eeldame, et iga meetmes osaleja jaoks on doos pärast meetme algust püsiv. Nt ettevõte saab ühe korra toetust või maksusoodustus ettevõttele on püsiv aja.s
+
+## Kahe perioodi mudel
+
+Vaatame esmalt mudelit, kus on vaid kaks ajaperioodi. Olgu $t=0$ periood enne meedet ja $t=1$ periood pärast meedet. Tähistame üksusele määratud meetme mahtu $D_i$-ga. Võrdlusrühmas on seega $D_i=0$.
+
+Olgu $Y_{it}(a)$ üksuse potentsiaalne tulemus doosi $a$ korral, nt palk, kui koolitus oleks olnud 40 tundi.
+
+Eeldame sarnaselt tavalise dif-dif meetodiga, et osalejate tulemust enne meedet ei mõjuta ootused. Siis vaatleme enne koolitust tulemust $Y_{i0}(0)$ ja pärast meedet tulemust $Y_{i1}(D_i)$. Ühe inimese vaadeldud tulemuse muutus on seega $\Delta Y_i=Y_{i1}-Y_{i0}$.
+
+### Mõju konkreetsel doosil
+
+Doosi $d$ saanud osalejate keskmine mõju võrreldes meetme puudumisega on
+
+$$
+ATT(d\mid d)=E[Y_{i1}(d)-Y_{i1}(0)\mid D_i=d].
+$$
+
+Definitsioonis $ATT(d\mid d)$ tähendab esimene $d$ mille mõju hinnatakse ja teine $d$ kelle jaoks hinnatakse. Nt $ATT(60\mid 120)$ tähendab, et hinnatakse, mis oleks olnud 60 tunnise koolituse mõju neile inimestele, kes tegelikult said 120 tundi koolitust võrreldes olukorraga, kui nad ei oleks koolitust üldse saanud.
+
+Võrdlusseisundi leidmiseks vajame paralleelsete trendide eeldust nüüd iga uuritava doosi väärtuse jaoks. Eeldus ütleb, et meetme puudumisel oleks selle doosi saanud rühma keskmine palgamuutus ajas olnud sama kui võrdlusrühmal, kes meedet ei saanud:
+
+$$
+E[Y_{i1}(0)-Y_{i0}(0)\mid D_i=d]
+=
+E[Y_{i1}(0)-Y_{i0}(0)\mid D_i=0].
+$$
+
+Rakendades seda eeldust, saame analoogselt tavalise DiD meetodiga väljendada mõju suuruse vaadeldavate tulemuste kaudu:
+
+$$
+ATT(d\mid d)=
+\underbrace{E[\Delta Y_i\mid D_i=d]}_{\text{muutus doosiga }d}
+-
+\underbrace{E[\Delta Y_i\mid D_i=0]}_{\text{muutus võrdlusrühmas}}.
+$$
+
+Näiteks, kui 40 tundi koolitust saanud töötajate kuupalk tõusis keskmiselt 150 eurot ja võrdlusrühmas 90 eurot, on hinnatud mõju 60 eurot kuus.
+
+Pideva doosi korral võib täpselt 40 tundi koolitust läbinuid olla vähe. Seetõttu praktikas hindame esimese liikme tingliku keskväärtuse silumise abil kasutades ka naabruses asuvaid vaatlusi, kellele on sarnane doosi väärtus (nt vaatame koolituses saajaid vahemikus 35-45 tundi).
+
+Doosivahemike otstes tasub kontrollida, kui palju vaatlusi hinnatud väärtusi toetab. Näiteks, kui tööturukoolitus varieerub 20-120 tundi, siis on oluline veenduda, et ka 20 ja 120 tunniste koolitustega oleks piisavalt vaatlusi, et saada ka nende puhul täpsed hinnangud.
+
+### Mida ütleb kõvera tõus?
+
+Kirjutame mõju hinnangu funktsiooni järgmiselt: $m(a,d)=E[Y_{i1}(a)-Y_{i1}(0)\mid D_i=d]$. Esimene argument $a$ tähistab doosi, mille mõju küsime, ja teine $d$ määrab inimesed, kelle kohta küsime. Täiendava koolitustunni lokaalne põhjuslik mõju ehk ACRT (*average causal response on the treated*) on
+
+$$
+ACRT(d\mid d)= \left. \frac{\partial m(a,d)}{\partial a}\right|_{a=d}.
+$$
+
+Meie näite korral näitab see, mitme euro võrra muutub koolituse mõju, kui koolitus suureneb 40 tunni juures ühe täiendava koolitustunni võrra nende inimeste jaoks, kes saidki koolitust 40 tundi.
+
+Doosi mõju kõveral liikudes muutuvad korraga nii koolitustundide arv kui ka osalejate koosseis (nt nooremad töötud saavad pikemaid koolitusi kui vanemad töötud). Kui soovime leida keskmist mõju osalejate jaoks ja kui meie seosefunktsioon $m$ on diferentseeruv, siis saame leida liitfunktsiooni tuletisega:
+
+$$
+\frac{\mathrm d\,ATT(d\mid d)}{\mathrm d d}
+= \left.\frac{\partial m(a,d)}{\partial a}\right|_{a=d} 
++ \left.\frac{\partial m(a,z)}{\partial z}\right|_{a=z=d}.
+$$
+
+Esimene liige näitab, milline on koolitustundide muutuse mõju nende jaoks, kes tegelikult saavad $d$ tundi. Teine liige näitab, kuidas muutub 40 tunnise koolituse mõju, kui võrdleme neid, kes saavad 40 tundi ja 41 tundi.
+
+Näiteks kui pikematel koolitustel on nooremate töötute osakaal suurem ja nooremad saavad samast koolitusdoosist rohkem kasu, võib $ATT(d\mid d)$ kõver kasvada ka siis, kui üks lisatund ise annab vähe juurde. Suurenemine on tingitud koolituses osalejate struktuuri muutusest.
+
+Kõvera $ATT(d\mid d)$ tõusu põhjuslikuks tõlgendamiseks on vaja eeldust, et antud doosi $a$ keskmine mõju on võrreldavates doosirühmades sama. Siis kaob struktuuri muutust iseloomustab teine liige ülal.
+
+## Võrdlus tavalise DiD-ga
+
+| Küsimus | Binaarne DiD | Pideva sekkumisega DiD |
+|:-----------------------|:-----------------------|:-----------------------|
+| Kuidas kirjeldame osalemist? | Osales või ei osalenud | Meetme algusaeg ja doos $d$ |
+| Mida hindame? | Keskmine mõju osalenutele | Mõju võrreldes nulldoosiga dooside kaupa, tugevamatel eeldustel ka täiendava doosi mõju |
+| Kelle trendi eeldame meetmeta? | Kogu osalusrühma meetmeta trendi | Iga uuritava doosirühma meetmeta trendi |
+| Kuidas tulemust esitame? | Üks mõjuhinnang või mõjud sündmusaja järgi | Doosikõver koos usalduspiiriga või üle dooside keskmistatud sündmusuuring |
+
+Kui kodeerime kõik positiivsed doosid osalemiseks, on klassikalise kahe perioodi DiD soovitud hinnnag $E[ATT(D_i\mid D_i)\mid D_i>0]$.
+
+Keskmine sõltub seega osalejate doosijaotusest.
+
+Teine lihtsustus oleks hinnata mudel $Y_{it}=\alpha_i+\lambda_t+\beta D_i\,Post_t+u_{it}$. Üks kordaja $\beta$ surub võtab kõik mõjud kokku ja omistab seega igale lisatunnile sama palgamuutuse.
+
+Selle tõlgendamine põhjusliku piirkasuna vajab eespool kirjeldatud eeldusi mõju homogeensuse kohta.
+
+## Kui meede algab eri ajal
+
+Olgu $G_i=g$ üksuse esimene meetmeperiood. Kohordi $g$ mõju perioodil $t\geq g$ saab hinnata, võrreldes tulemuse muutust alates perioodist $g-1$ sama ajavahemiku muutusega üksustel, kes on perioodil $t$ veel meetmeta.
+
+Kui $C_t$ tähistab seda võrdlusrühma, siis vastavate paralleelsete trendide ja ennetava mõju puudumise korral
+
+$$
+ATT_{g,t}(d)=E[Y_{it}-Y_{i,g-1}\mid G_i=g,D_i=d]
+-E[Y_{it}-Y_{i,g-1}\mid i\in C_t].
+$$
+
+Doosikõvera saamiseks koondame hinnangud üle kohortide ja perioodide. Sündmusuuringus koondame need sama sündmusaja $e=t-g$ järgi. Esimene esitus näitab seost doosi suurusega, teine seda, kuidas mõju pärast koolituse algust ajas kujuneb.
+
+## R-i paketid
+
+| Pakett | Milleks kasutada? |
+|:-----------------------------------|:-----------------------------------|
+| [contdid](https://bcallaway11.github.io/contdid/) | Püsiva doosiga paneelandmed ja võimalik erinev algusaeg. Funktsioon `cont_did()` hindab doosikõveraid ning sündmusaja mõjusid. |
+| [did](https://bcallaway11.github.io/did/) | Funktsioon `att_gt()` hindab eri ajal alanud binaarse osalemise kohordi- ja perioodimõjusid. Sobib võrdluseks, kui kodeerime osalemise tunnusega $1\{D_i>0\}$. |
+| [DIDmultiplegtDYN](https://github.com/chaisemartinPackages/did_multiplegt_dyn) | Dünaamilised mõjud disainides, kus sekkumise tase võib sama üksuse jaoks korduvalt muutuda. Pideva algtaseme puhul tuleb eraldi põhjendada algdoosi ja meetmeta trendi seose mudelit. |
+| [fixest](https://lrberge.github.io/fixest/) | Funktsioon `feols()` sobib lineaarse doosi ja perioodi interaktsiooniga fikseeritud efektide mudeli hindamiseks ning selle võrdlemiseks paindlikuma doosikõveraga. |
+
+## R-i näide paketiga `contdid`
+
+Kasutame [paketi autorite simulatsiooninäidet](https://bcallaway11.github.io/contdid/). Genereerime 5000 üksuse kohta nelja perioodi andmed. Simulatsioonis määrame doosi lineaarse ja ruutliikme mõju nulliks. Nii teame enne hindamist, millise kujuga kõvera peaks meetod leidma.
+
+```{r}
+# install.packages("contdid")
+library(contdid)
+
+set.seed(1234)
+paneel <- simulate_contdid_data(
+  n = 5000, num_time_periods = 4, num_groups = 4,
+  dose_linear_effect = 0, dose_quadratic_effect = 1
+)
+head(paneel)
+```
+
+Tunnus `id` tähistab üksust, `time_period` perioodi, `Y` tulemust ja `G` esimest meetmeperioodi. Väärtus `G = 0` märgib üksust, kes ei saa meedet ühelgi perioodil. Paketiga antav `D` sisaldab üksuse doosi ka enne meetme algust. Tegelik kokkupuude on neil perioodidel null, selleks teeme tunnuse `tegelik_doos`. Eristust näeme, kui paneme need kaks tunnust kõrvuti.
+
+```{r}
+esimene <- subset(paneel, id == id[1])
+transform(esimene, tegelik_doos = ifelse(G > 0 & time_period >= G, D, 0))
+```
+
+Mudeli hindame alljärgneva käsuga:
+
+```{r}
+doosimudel <- cont_did(
+  data = paneel, yname = "Y", idname = "id", tname = "time_period",
+  gname = "G", dname = "D", treatment_type = "continuous",
+  control_group = "notyettreated", aggregation = "dose",
+  target_parameter = "slope", degree = 3, num_knots = 1,
+  cband = TRUE, biters = 100
+)
+summary(doosimudel)
+```
+
+Võrdlusrühma valik `notyettreated` lubab kasutada nii hiljem alustavaid kui ka kogu vaatlusajal meetmeta üksusi. Üks sisemine sõlm (num_knots = 1) ja kolmanda astme splain (degree = 3) lubavad doosikõveral painduda. Simultaanne 95% usaldusvöönd kirjeldab kogu hinnatud kõvera määramatust. Kasutame õppematerjalis paketi autorite näite eeskujul 100 bootstrap-kordust.
+
+Doosi järgi koondamisel arvutab pakett ühe hindamisega nii mõju taseme kui ka tõusu. Esimese joonise püstteljel on tulemusühikud ja teisel tulemusühikud ühe doosiühiku kohta.
+
+```{r}
+#| fig-cap: "Hinnatud keskmine mõju võrreldes meetme puudumisega doosi järgi."
+ggcont_did(doosimudel, type = "att")
+```
+
+```{r}
+#| fig-cap: "Hinnatud doosikõvera tõus doosi järgi."
+ggcont_did(doosimudel, type = "acrt")
+```
+
+Näeme, et praegu simuleeritud näitajate puhul suurema doosi korral on ka mõju suurem.
+
+<!-- ### Iseseisev ülesanne -->
+
+<!-- Muuda simulatsioonis `dose_quadratic_effect = 1` ning genereeri andmed ja hinda mudel uuesti. Kuidas muutub esimese kõvera kuju? Millistel doosidel ootaksid selle põhjal teisel joonisel suurimat tõusu? Põhjenda, miks ühe lineaarse regressioonikordajaga oleks seda tulemust raske edasi anda. -->
+
+## Allikas
+
+Callaway, B., Goodman-Bacon, A., & Sant’Anna, P. H. C. (2024). *Difference-in-differences with a continuous treatment* (NBER Working Paper No. 32117). National Bureau of Economic Research. <https://doi.org/10.3386/w32117>

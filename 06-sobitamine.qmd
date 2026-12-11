@@ -8,23 +8,23 @@ Sobitamise idee on väga lihtne: püüame iga osalusrühma inimese jaoks leida v
 
 Tuginedes potentsiaalsete tulemuste raamistikule tähistame:
 
-- $Y^1_i$ – isiku $i$ potentsiaalne tulemus, kui ta osaleks meetmes
-- $Y^0_i$ – sama isiku potentsiaalne tulemus, kui ta ei osaleks
+- $Y_i(1)$ – isiku $i$ potentsiaalne tulemus, kui ta osaleks meetmes
+- $Y_i(0)$ – sama isiku potentsiaalne tulemus, kui ta ei osaleks
 - $D_i \in \{0,1\}$ – indikator, kas isik tegelikult osales (1) või mitte (0)
 - $X_i$ – vektor taustatunnuseid (vanus, sugu, haridus, eelnev töökogemus jne)
 
 Meid huvitab näiteks keskmine mõju osalejatele (ATT):
 
 $$
-\tau_{ATT} = \mathbb{E}[Y^1_i - Y^0_i \mid D_i = 1].
+\tau_{ATT} = \mathbb{E}[Y_i(1) - Y_i(0) \mid D_i = 1].
 $$
 
-Meie probleem on see, et iga inimese puhul näeme ainult ühte tulemust, kas $Y^1_i$ või $Y^0_i$. Sobitamisega püüame iga osaleja jaoks leida sobiva inimese või ettevõtte võrdlusrühmast, kellel oleks võimalikult sarnased $X$-id, ning kasutame tema tegelikku tulemust $Y^0_j$ ligikaudse asendusena vaatlemata $Y^0_i$ väärtusele. Me seega eeldame, et kui kõik jälgitavad tegurid on sarnased, siis on sarnased ka mittejälgitavad tunnused, mis võiksid samaaegselt mõjutada osalemist ja tulemust.
+Meie probleem on see, et iga inimese puhul näeme ainult ühte tulemust, kas $Y_i(1)$ või $Y_i(0)$. Sobitamisega püüame iga osaleja jaoks leida sobiva inimese või ettevõtte võrdlusrühmast, kellel oleks võimalikult sarnased $X$-id, ning kasutame tema tegelikku tulemust $Y^0_j$ ligikaudse asendusena vaatlemata $Y_i(0)$ väärtusele. Me seega eeldame, et kui kõik jälgitavad tegurid on sarnased, siis on sarnased ka mittejälgitavad tunnused, mis võiksid samaaegselt mõjutada osalemist ja tulemust.
 
 Seega on sobitamise eelduseks (juba eelnevalt väljatoodud) tinglik sõltumatus osalemise otsuse ja potentsiaalsete tulemuste vahel (*Conditional Independence Assumption*, CIA):
 
 $$
-(Y^0_i, Y^1_i) \perp D_i \mid X_i,
+(Y_i(0), Y_i(1)) \perp D_i \mid X_i,
 $$
 
 ehk pärast piisavalt rikkalike taustatunnuste $X$ arvesse võtmist ei sõltu osalemise otsus enam täiendavatest segajatest (*confunders*).
@@ -45,7 +45,7 @@ $$
 = \frac{1}{N_1} \sum_{i: D_i = 1} \left( Y_i - Y_{j(i)} \right),
 $$
 
-kus $Y^0_{j(i)}$ on osalusvaatlusele $i$ sarnase võrdlusgrupi isiku $j$ tulemus ja $N_1$ on osalusrühma vaatluste arv. Kui sarnaseid isikuid on mitu, siis võime kasutada sobivate isikute keskmist väärtust $\bar{Y}^0_{(i)}$ , nt võtta juhuslikult M vaatluse väärtust (kus on M on tavaliselt väike number 1...5).
+kus $Y_{j(i)}$ on osalusvaatlusele $i$ sarnase võrdlusgrupi isiku $j$ tulemus ja $N_1$ on osalusrühma vaatluste arv. Kui sarnaseid isikuid on mitu, siis võime kasutada sobivate isikute keskmist väärtust $\bar{Y}_{(i)}$ , nt võtta juhuslikult M vaatluse väärtust (kus on M on tavaliselt väike number 1...5).
 
 $$
 \hat{\tau}_{ATT}
@@ -57,14 +57,14 @@ $$
 = \frac{1}{N_0} \sum_{i: D_i = 0} \left(\left[ \frac{1}{M} \sum_{m = 1}^{M} Y_{m(i)} \right] -  Y_i \right),
 $$
 
-kus ja $N_0$ on vaatlusrühma vaatluste arv.
+kus $N_0$ on võrldusrühma vaatluste arv.
 
 Täpse sobitamise tulemusena tekib tavaliselt väike arv $K$ rühmi. Sisuliselt annab täpne sobitamine meile rühmadevaheliste erinevuste kaalutud keskmise. (Vt <https://andresvork.github.io/mojuopik/02-pomate.html#%C3%BClesanne-2.>)
 
 $$
 \hat{\tau}_{ATT}
-= \sum^K_{k = 1} \left[ \left( \bar{Y}^{1, k} - \bar{Y}^{0, k} \right)\frac{N^k_1}{N_1} \right]
-$$ kus $\bar{Y}^{1, k}$ ja $\bar{Y}^{0, k}$ on osalusrühma ja võrdlusrühma vaatluste keskmised väärtused rühmas $k$. $N^k_1$ on osalusrühma vaatluste arv rühmas $k$. ATU leidmisel muutuvad vaid osakaalud, peame kasutama vastavalt $N^k_0$ ja $N_0$.
+= \sum^K_{k = 1} \left[ \left( \bar{Y}^{k}(1) - \bar{Y}^{k}(0) \right)\frac{N^k_1}{N_1} \right]
+$$ kus $\bar{Y}^{k}(1)$ ja $\bar{Y}^{k}(0)$ on osalusrühma ja võrdlusrühma vaatluste keskmised väärtused rühmas $k$. $N^k_1$ on osalusrühma vaatluste arv rühmas $k$. ATU leidmisel muutuvad vaid osakaalud, peame kasutama vastavalt $N^k_0$ ja $N_0$.
 
 ### Täpse sobitamise näide
 
@@ -102,12 +102,12 @@ Praktiline probleem täpse sobitamisega on see, et kui tunnuseid on palju ja val
 
 Ligikaudse sobitamise puhul otsime ühte või enamat kõige sarnasemat naabrit (*nearest neighbor matching*) igale osalusrühma vaatlusele. Me lubame erinevusi tunnustes $X$. Oluline on defineerida:
 
-- mingi kauguse mõõdik vaatluste vahel $d(X_i, X_j)$;\
+- mingi kauguse mõõdik vaatluste vahel $dist(X_i, X_j)$;\
 - algoritm, mis valib iga osalusrühma isiku $i$ jaoks “lähimad naabrid” võrdlusrühmast.
 
 Selle tulemusena:
 
-- iga osaleja $i$ jaoks leitakse üks või mitu võrdlusgrupi isikut $j$, kellel on minimaalne kaugus $d(X_i, X_j)$;
+- iga osaleja $i$ jaoks leitakse üks või mitu võrdlusgrupi isikut $j$, kellel on minimaalne kaugus $dist(X_i, X_j)$;
 - mõju üksikule isikule hinnatakse kui erinevus $Y_i - \bar{Y}_{(i)}$, kus $\bar{Y}_{(i)}$ on lähimate naabrite tulemuse keskmine:
 - ATT on nende erinevuste keskmine kõigi osalejate seas, sarnaselt valemile täpse sobitamise korral.
 
@@ -134,7 +134,7 @@ $X_k$ on siis k-nda tunnuse vektor, nt vanus. $\operatorname{Var}(X_k)$ on k-nda
 Mahalanobise kaugus on defineeritud kui:
 
 $$
-d_M(i, j)
+dist_M(i, j)
   = \sqrt{ (X_i - X_j)^{\top} \Sigma^{-1} (X_i - X_j) }.
 $$
 
@@ -157,9 +157,9 @@ $$
 Rosenbaum ja Rubin (*lisada viide*) näitasid, et kui CIA kehtib $X$ suhtes ja lisaks on ühine tugi (st iga $X$ korral esineb nii osalejaid kui meetmes mitteosalejaid), siis kehtib CIA ka tõenäosusskoori suhtes:
 
 $$
-(Y^0_i, Y^1_i) \perp D_i \mid X_i \text{  ja   } 0< Pr(D_i = 1 \mid X_i) <1 \\
+(Y_i(0), Y_i(1)) \perp D_i \mid X_i \text{  ja   } 0< Pr(D_i = 1 \mid X_i) <1 \\
 =\> \\
-(Y^0_i, Y^1_i) \perp D_i \mid p(X_i)
+(Y_i(0), Y_i(1)) \perp D_i \mid p(X_i)
 $$
 
 See tähendab, et kui sobitame inimesi ainult tõenäosusskoori $p(X)$ alusel, siis tasakaalustame ka kõik $X$-id, mida kasutati p-skoori hindamisel (eeldusel, et mudel on sobiv).
@@ -189,7 +189,7 @@ Oletame, et oleme hinnanud iga inimese tõenäosuse meetmes osaleda ehk propensi
 **Osalusrühm**
 
 | Isik | $\hat{p(X)}$ | Palk (Y) | Võrdlusgrupi palk kui 1 lähim naaber | Võrdlusgrupi palk kui 2 lähimat naabrit |
-|:--:|---:|---:|:---|----|
+|:-------------:|--------------:|--------------:|:--------------|---------------|
 | Anna | 0.81 | 1500 |  |  |
 | Berta | 0.73 | 1700 |  |  |
 | Caesar | 0.64 | 2400 |  |  |
@@ -339,25 +339,15 @@ stargazer(atp, type = "text")
 Failis on toodud järgmised andmed:
 
 | Muutuja | Selgitus |
-|----|----|
+|------------------------------------|------------------------------------|
 | id | Inimese id |
 | training | Tunnus kas sai tööturukoolitust või ei 2000. aasta esimeses pooles |
-| training1 | osalusrühm tingimisel, et ei nõutud tõendit hilisema töö saamise kohta - kellelt nõuti, neil puuduv väärtus |
-| training2 | võrdlusgrupis, kes soovisid, kuid ei saanud/soovinud osaleda mingil põhjusel |
-| training3 | Kombinatsioon training 2 ja training 3: need osalusgrupist, kellelt ei nõutud töökohta; need võrdlusgrupist, kes uurisid koolitust, kuid ei osalenud |
-| training4 | koolituse osalusrühmas ja võrdlusrühmas mõlemas ainult need, kes ise uurisid |
-| training5 | koolituse põhirühmas ja võrdlusrühmas mõlemas ainult need, kes ise uurisid ja kellelt ei nõutud tõendit |
-| weight | Vaatluse statistiline kaal |
 | male | Meessoost |
 | est | Eestlane |
 | age | Vanus aastates 2002. aastal |
 | langest | Kas oskab eesti keelt |
 | emplbefore | Kas oli töökogemus enne töötuks registreerimist 2000. aastal |
 | educ | Haridustase, 1 ISCED0,1,2 põhiharidus; 2 ISCED3 puhas keskharidus; 3 ISCED3,4 kutsekeskharidus; 4 ISCED5,6 kõrgharidus |
-| county | Maakond: Tallinn, Viljandimaa, Tartumaa, Ida-Virumaa |
-| town | Elab linnas vs maal |
-| children | Laste arv töötuks registreerimise hetkel |
-| marital | Perekonna seis töötuks registreerimise hetkel: 0 vallaline; 1 abielus; 2 vabaabielu; 3 lahutatud; 4 lesk |
 | nwage | Netopalk 2002. aasta septembris |
 | status | Tööturustaatus 2002. aasta septembris (1- hõivatud, 2 – töötu, 3 – mitteaktiivne |
 | employed | Hõivatus 2002. aasta septembris (1- hõivatud, 0 – töötu või mitteaktiivne) |
@@ -864,7 +854,7 @@ Tõlgendamine on tavapärane. Meetmes osalemine suurendab hilisemat töötamise 
 Ühe lähima naabri korral kasutame võrdlusisikut, kelle tõenäosusskoor on osalejale kõige lähemal. Kahe lähima naabri korral kasutame kahe kõige lähedasema võrdlusisiku keskmist palka.
 
 | Isik | $\hat{p}(X)$ | Palk $Y$ | Võrdlusgrupi palk: 1 lähim naaber | Võrdlusgrupi palk: 2 lähimat naabrit |
-|:--:|---:|---:|---:|---:|
+|:-------------:|--------------:|--------------:|--------------:|--------------:|
 | Anna | 0.81 | 1500 | 1600 (Elmar) | (1600+1400)/2=1500 |
 | Berta | 0.73 | 1700 | 1400 (Friedrich) | (1400+1600)/2=1500 |
 | Caesar | 0.64 | 2400 | 1900 (Georg) | (1900+1400)/2=1650 |

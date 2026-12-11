@@ -64,9 +64,9 @@ Kui ilma reformita oleks tulemus aja jooksul lõikepunkti ümbruses sujuvalt muu
 Potentsiaalsete tulemuste keeles vajame eeldust
 
 $$
-\lim_{t\downarrow c}E(Y_t^0\mid T_t=t)
+\lim_{t\downarrow c}E(Y_t(0)\mid T_t=t)
 =
-\lim_{t\uparrow c}E(Y_t^0\mid T_t=t).
+\lim_{t\uparrow c}E(Y_t(0)\mid T_t=t).
 $$
 
 See tähendab, et **reformi puudumisel ei oleks tulemus täpselt hetkel** $c$ hüppeliselt muutunud.
@@ -76,7 +76,7 @@ Sellisel juhul:
 $$
 \tau^{RDiT}
 =
-E(Y_c^1-Y_c^0).
+E(Y_c(1)-Y_c(0)).
 $$
 
 Tegemist on lokaalse mõjuga reformi jõustumise ajahetkel.
@@ -150,8 +150,8 @@ Matemaatiliselt on kaks disaini väga sarnased.
 
 Mõlemal juhul püüame eristada kahte asja:
 
-1.  tulemuse **sujuvat muutumist** jooksva tunnuse suhtes;
-2.  **diskreetset hüpet** lõikepunktis.
+1.  tulemuse sujuvat muutumist jooksva tunnuse suhtes;
+2.  diskreetset hüpet lõikepunktis.
 
 ### Mille poolest RDiT erineb tavalisest RDD-st?
 
@@ -233,7 +233,7 @@ Y_t
 =
 \alpha
 +
-\delta D_t
+\tau D_t
 +
 \beta_0\widetilde T_t
 +
@@ -248,7 +248,7 @@ Interpretatsioon:
 
 - $\alpha$ – tulemuse tase vahetult enne reformi;
 - $\beta_0$ – reformieelne trend;
-- $\delta$ – vahetu taseme muutus reformi hetkel;
+- $\tau$ – vahetu taseme muutus reformi hetkel;
 - $\beta_1$ – trendi muutus pärast reformi.
 
 RDiT rõhutab tavaliselt rohkem **lokaalset võrdlust lõikepunkti ümbruses**, samas kui interrupted time series kasutab sageli pikemat reformieelset ja reformijärgset aegrida ning modelleerib eksplitsiitselt selle dünaamikat.
@@ -374,7 +374,7 @@ $$
 Y_t
 =
 \alpha+
-\delta D_t+
+\tau D_t+
 \beta_0\widetilde T_t+
 \beta_1D_t\widetilde T_t+
 \varepsilon_t.

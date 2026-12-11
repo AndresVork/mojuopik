@@ -22,6 +22,7 @@ DAG koosneb muutujatest ja nendevahelistest nooltest.
 
 Kui kirjutame
 
+
 ```{mermaid}
 flowchart LR
     D["D"] --> Y["Y"]
@@ -167,13 +168,6 @@ Tegelik koolituse mõju palgale on simulatsioonis ainult 5 ühikut.
 #| message: false
 #| warning: false
 
-packages <- c("tidyverse", "broom", "stargazer")
-
-to_install <- packages[!packages %in% rownames(installed.packages())]
-if (length(to_install) > 0) {
-  install.packages(to_install)
-}
-
 library(tidyverse)
 library(broom)
 library(stargazer)
@@ -225,7 +219,6 @@ tb |>
 Nüüd lisame regressioonimudelisse hariduse.
 
 ```{r}
-
 #| results: asis
 
 lm2 <- lm(palk ~ koolitus + haridus, data = tb)
@@ -346,18 +339,18 @@ Kasutame lihtsat näidet:
 
 - $D$ – haridus;
 - $Y$ – palk;
-- $X$ – abikaasa "skoor".
+- $X$ – abikaasa palk.
 
-Oletame, et inimese abikaasa valikut mõjutavad nii tema haridus kui ka palk.
+Oletame, et inimese abikaasa valikut mõjutavad nii inimese haridus kui ka palk. Sa saad endale kõrgema palgaga abikaasa, kui sa oled kõrgema haridusega või ise kõrgema palgaga.
 
 ```{mermaid}
 flowchart LR
     D["Haridus D"] --> Y["Palk Y"]
-    D --> X["Abikaasa skoor X"]
+    D --> X["Abikaasa palk X"]
     Y --> X
 ```
 
-Siin on abikaasa skoor $X$ kollaider.
+Siin on abikaasa palk kollaider.
 
 Simuleerime andmed.
 
@@ -369,7 +362,7 @@ set.seed(1632)
 tb_c <- tibble(
   haridus = floor(runif(n = 1000, min = 9, max = 21)),
   palk = 1000 + 10 * haridus + 50 * rnorm(1000),
-  abikaasaskoor = haridus + palk / 100 + 2 * rnorm(1000)
+  abikaasapalk = haridus + palk / 100 + 2 * rnorm(1000)
 )
 
 head(tb_c)
@@ -385,18 +378,18 @@ stargazer(lmc1, type = "text", no.space = TRUE,keep.stat = c("n", "rsq"))
 
 ```
 
-Nüüd lisame mudelisse kollaideri `abikaasaskoor`.
+Nüüd lisame mudelisse kollaideri `abikaasapalk`.
 
 ```{r}
-lmc2 <- lm(palk ~ haridus + abikaasaskoor, data = tb_c)
+lmc2 <- lm(palk ~ haridus + abikaasapalk, data = tb_c)
 
 stargazer(lmc1, lmc2, type = "text", no.space = TRUE, keep.stat = c("n", "rsq"), column.labels =  c("Ilma põrgutita", "Põrguti mudelis"))
 
 ```
 
-Hariduse mõju koefitsient muutub, kuigi `abikaasaskoor` võib esmapilgul tunduda täiesti mõistliku kontrollmuutujana.
+Hariduse mõju koefitsient muutub, kuigi `abikaasapalk` võib esmapilgul tunduda täiesti mõistliku kontrollmuutujana.
 
-Probleem on selles, et `abikaasaskoor` on ise inimese hariduse ja palga tulemus.
+Probleem on selles, et `abikaasapalk` on ise inimese hariduse ja palga tulemus.
 
 Kui leiame selle järgi tingimusliku keskväärtuse, siis hoopis avame raja
 
