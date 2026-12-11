@@ -215,7 +215,7 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./14-contdid.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Erinevuste vahe pideva sekkumise korral</span></span></a>
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Erinevuste erinevus pideva sekkumise korral</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -263,7 +263,7 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./09-synthdid.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Sünteetiline erinevuste-vahe meetod (SDID)</span></span></a>
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Sünteetiline erinevuste-erinevuse meetod (SDID)</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -302,25 +302,31 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./12-dml.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Kahekordne masinõpe (DML)</span></span></a>
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Kahekordne masinõpe (DML) üldisemalt</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./20-bayes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Bayesi meetodid mõju hindamisel</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./eesti_mojuhindamised.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Eestis tehtud põhjusliku mõju hindamise uuringud</span></span></a>
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Eestis tehtud põhjusliku mõju hindamise uuringud</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./pohimoistedkordamiseks.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Põhimõisted eksamiks kordamiseks</span></span></a>
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Põhimõisted eksamiks kordamiseks</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./lisa_eis_ettevotlusmeetmete_mojuhindamine.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Ettevõtlusmeetmete mõju hindamise näiteid</span></span></a>
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">Ettevõtlusmeetmete mõju hindamise näiteid</span></span></a>
   </div>
 </li>
       </ul>
@@ -397,7 +403,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Muudetud</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">14/10/2026</p>
+      <p class="date-modified">11/12/2026</p>
     </div>
   </div>
     
@@ -423,12 +429,12 @@ D_i \in \{0,1\},
 <p>Inimesi või ettevõtteid, kes osalesid meetmes, nimetamegi “osalusrühm” või “osalusgrupp” (<em>treatment group</em>). Inimesi või ettevõtteid, kes ei osalenud meetmes nimetame “võrdlusrühm” või “võrdlusgrupp”; vahel ka otse inglise keelest tõlkides “kontrollgrupp” (<em>control group</em>).</p>
 <p>Defineerime potentsiaalsed tulemused (<em>potential outcomes</em>):</p>
 <p>Meetmes osalemise korral:</p>
-<p><span class="math display">\[ Y_i^1 \quad \text{tulemus, kui } D_i = 1, \]</span></p>
+<p><span class="math display">\[ Y_i (1) \quad \text{tulemus, kui } D_i = 1, \]</span></p>
 <p>Meetmes mitteosalemise korral:</p>
-<p><span class="math display">\[ Y_i^0 \quad \text{tulemus, kui } D_i = 0. \]</span></p>
+<p><span class="math display">\[ Y_i (0) \quad \text{tulemus, kui } D_i = 0. \]</span></p>
 <p>Reaalselt jälgitav tulemus <span class="math inline">\(Y_i\)</span> on see, mis realiseerub. Kui inimene osaleb meetmes, siis näeme potentsiaalset tulemust meetmes osalemise korral. Kui inimene ei osale meetmes, siis näeme potentsiaalset tulemust meetmes mitteosalemise korral.</p>
-<p><span class="math display">\[ Y_i = D_i \, Y_i^1 + (1 - D_i)\, Y_i^0 = Y_i^0 + D_i \, (Y_i^1-Y_i^0). \]</span></p>
-<p>Alati on meil lisaks ka vektor individuaalsete tunnustega, mida kasutame kas selgitamaks, mis tegurid mõjutavad meetmes osalemist <span class="math inline">\(D\)</span> või potentsiaalset tulemust <span class="math inline">\(Y_i^1\)</span> ja <span class="math inline">\(Y_i^0\)</span>.</p>
+<p><span class="math display">\[ Y_i = D_i \, Y_i (1) + (1 - D_i)\, Y_i (0) = Y_i (0) + D_i \, (Y_i (1)-Y_i (0)). \]</span></p>
+<p>Alati on meil lisaks ka vektor individuaalsete tunnustega, mida kasutame kas selgitamaks, mis tegurid mõjutavad meetmes osalemist <span class="math inline">\(D\)</span> või potentsiaalset tulemust <span class="math inline">\(Y_i (1)\)</span> ja <span class="math inline">\(Y_i (0)\)</span>.</p>
 <p><span class="math display">\[ X_i = (X_{i1}, X_{i2}, \dots, X_{ik}), \]</span></p>
 <p>näiteks sugu, vanus, haridus, piirkond, varasem sissetulek jne.</p>
 <p>Meetmes osalemine <span class="math inline">\(D\)</span> võib olla määratud mitmel moel.</p>
@@ -441,7 +447,7 @@ D_i \in \{0,1\},
 <h3 class="anchored" data-anchor-id="individuaalne-mõju">Individuaalne mõju</h3>
 <p>Individuaalne põhjuslik mõju indiviidi <span class="math inline">\(i\)</span> jaoks on defineeritud kui potentsiaalsete tulemuste vahe.</p>
 <p><span class="math display">\[
-\delta_i = Y_i^1 - Y_i^0.
+\tau_i = Y_i (1) - Y_i (0).
 \]</span></p>
 <p>Sellist mõju ei saa kunagi otse mõõta, sest me ei näe sama indiviidi korraga kahes olekus. Me näeme vaid ühte seisundit. Teist seisundit nimetame ka võrdlusseisundiks või vastandseisundiks ( <em>counterfactual</em> - kontrafaktuaal).</p>
 <p>Üksikisiku jaoks mõju hindamise asemel keskendume keskendume populatsiooni või alampopulatsiooni keskmistele mõjudele.</p>
@@ -453,8 +459,8 @@ D_i \in \{0,1\},
 <h3 class="anchored" data-anchor-id="ate-keskmine-mõju-populatsioonis">ATE – keskmine mõju populatsioonis</h3>
 <p>Poliitikameetme keskmine mõju (<em>average treatment effect</em>, ATE) on defineeritud kui</p>
 <p><span class="math display">\[
-\text{ATE} = \mathbb{E}\big[ Y_i^1 - Y_i^0 \big]
-           = \mathbb{E}\big[ Y_i^1 \big] - \mathbb{E}\big[ Y_i^0 \big].
+\text{ATE} = \mathbb{E}\big[ Y_i (1) - Y_i (0) \big]
+           = \mathbb{E}\big[ Y_i (1) \big] - \mathbb{E}\big[ Y_i (0) \big].
 \]</span></p>
 <p>Tõlgendus: milline oleks keskmine tulemus, kui kogu populatsioon osaleks meetmes, võrreldes olukorraga, kui keegi ei osaleks meetmes. Või, milline oleks meetme oodatav mõju, kui võtame juhuslikult ühe inimese üldkogumist.</p>
 <p>Seda nimetatakse vahel ka <em>average causal effect</em> (keskmine põhjuslik mõju).</p>
@@ -463,7 +469,7 @@ D_i \in \{0,1\},
 <h3 class="anchored" data-anchor-id="att-keskmine-mõju-osalenutele">ATT – keskmine mõju osalenutele</h3>
 <p>Keskmine mõju osalejate jaoks (<em>average treatment effect on the treated</em>, ATT) on</p>
 <p><span class="math display">\[
-\text{ATT} = \mathbb{E}\big[ Y_i^1 - Y_i^0 \mid D_i = 1 \big].
+\text{ATT} = \mathbb{E}\big[ Y_i (1) - Y_i (0) \mid D_i = 1 \big].
 \]</span></p>
 <p>Tõlgendus: kui palju muutuks tulemus nende jaoks, kes tegelikult osalesid, võrreldes hüpoteetilise olukorraga, kus just need samad inimesed ei oleks osalenud.</p>
 </section>
@@ -471,7 +477,7 @@ D_i \in \{0,1\},
 <h3 class="anchored" data-anchor-id="atu-keskmine-mõju-mitteosalenutele">ATU – keskmine mõju mitteosalenutele</h3>
 <p>Mitteosalenute keskmine mõju (<em>average treatment effect on the untreated</em>, ATU) on</p>
 <p><span class="math display">\[
-\text{ATU} = \mathbb{E}\big[ Y_i^1 - Y_i^0 \mid D_i = 0 \big].
+\text{ATU} = \mathbb{E}\big[ Y_i (1) - Y_i (0) \mid D_i = 0 \big].
 \]</span></p>
 <p>Tõlgendus: kui palju oleks muutunud mitteosalenute tulemused, kui just nemad oleksid meetmes osalenud.</p>
 <p>Inglise keeles ka <em>average treatment effect of non-treated</em>, <span class="math inline">\(ATNT\)</span>.</p>
@@ -547,15 +553,15 @@ Kui kõik töötajad oleks koolitatud, milline oleks keskmine tootlikkuse kasv e
 </section>
 <section id="valikunihe-ja-nihe-heterogeensest-mõjust" class="level3">
 <h3 class="anchored" data-anchor-id="valikunihe-ja-nihe-heterogeensest-mõjust">Valikunihe ja nihe heterogeensest mõjust</h3>
-<p>SDO saame kirjutada alljärgneval kujul - liites ja lahutades liikme <span class="math inline">\(\mathbb{E}\big[ Y_i^0 \mid D_i = 1 \big]\)</span></p>
+<p>SDO saame kirjutada alljärgneval kujul - liites ja lahutades liikme <span class="math inline">\(\mathbb{E}\big[ Y_i (0) \mid D_i = 1 \big]\)</span></p>
 <p><span class="math display">\[
 \begin{aligned}
 \text{SDO}
-&amp;= \mathbb{E}\big[ Y_i^1 \mid D_i = 1 \big]
-   - \mathbb{E}\big[ Y_i^0 \mid D_i = 0 \big] \\
-&amp;= \underbrace{\mathbb{E}\big[ Y_i^1 - Y_i^0 \mid D_i = 1 \big]}_{\text{ATT}}
-   + \underbrace{\Big(\mathbb{E}\big[ Y_i^0 \mid D_i = 1 \big]
-   - \mathbb{E}\big[ Y_i^0 \mid D_i = 0 \big]\Big)}_{\text{valikunihe}}.
+&amp;= \mathbb{E}\big[ Y_i (1) \mid D_i = 1 \big]
+   - \mathbb{E}\big[ Y_i (0) \mid D_i = 0 \big] \\
+&amp;= \underbrace{\mathbb{E}\big[ Y_i (1) - Y_i (0) \mid D_i = 1 \big]}_{\text{ATT}}
+   + \underbrace{\Big(\mathbb{E}\big[ Y_i (0) \mid D_i = 1 \big]
+   - \mathbb{E}\big[ Y_i (0) \mid D_i = 0 \big]\Big)}_{\text{valikunihe}}.
 \end{aligned}
 \]</span></p>
 <p>Lihtne erinevus sisaldab seega kahte komponenti:</p>
@@ -576,11 +582,11 @@ Kui kõik töötajad oleks koolitatud, milline oleks keskmine tootlikkuse kasv e
 <p><span class="math display">\[
 \begin{aligned}
 \text{SDO}
-&amp;= \mathbb{E}\big[ Y_i^1 \mid D_i = 1 \big]
-   - \mathbb{E}\big[ Y_i^0 \mid D_i = 0 \big] \\
-&amp;= \underbrace{\mathbb{E}\big[ Y_i^1 - Y_i^0 \big]}_{\text{ATE}}
-   + \underbrace{\Big(\mathbb{E}\big[ Y_i^0 \mid D_i = 1 \big]
-   - \mathbb{E}\big[ Y_i^0 \mid D_i = 0 \big]\Big)}_{\text{valikunihe}} \\
+&amp;= \mathbb{E}\big[ Y_i (1) \mid D_i = 1 \big]
+   - \mathbb{E}\big[ Y_i (0) \mid D_i = 0 \big] \\
+&amp;= \underbrace{\mathbb{E}\big[ Y_i (1) - Y_i (0) \big]}_{\text{ATE}}
+   + \underbrace{\Big(\mathbb{E}\big[ Y_i (0) \mid D_i = 1 \big]
+   - \mathbb{E}\big[ Y_i (0) \mid D_i = 0 \big]\Big)}_{\text{valikunihe}} \\
 &amp;+ \underbrace{(1 - p) \cdot\Big(\text{ATT}-\text{ATU}\Big)}_{\text{nihe mõju heterogeensusest}}.
 \end{aligned}
 \]</span></p>
@@ -599,8 +605,9 @@ Kui kõik töötajad oleks koolitatud, milline oleks keskmine tootlikkuse kasv e
 </li>
 </ol>
 <p><span class="math display">\[
-Y_i^1 \perp Y_j^1, \  Y_i^0 \perp Y_j^0
-\]</span> ja meetmes osalemiste sõltumatus</p>
+Y_i (1) \perp Y_j (1), \  Y_i (0) \perp Y_j (0)
+\]</span></p>
+<p>ja meetmes osalemiste sõltumatus</p>
 <p><span class="math display">\[
 D_i \perp D_j
 \]</span></p>
@@ -619,17 +626,17 @@ D_i \perp D_j
 <h2 data-number="3.6" class="anchored" data-anchor-id="sõltumatuse-eeldus"><span class="header-section-number">3.6</span> Sõltumatuse eeldus</h2>
 <p>Sõltumatuse eeldus ( <em>independence assumption</em> ) tähedab seda, et meetmes osalemine ei sõltu potentsiaalsetest tulemustest.</p>
 <p><span class="math display">\[
-\big( Y_i^0, Y_i^1 \big) \;\perp\!\!\!\perp\; D_i
+\big( Y_i (0), Y_i (1) \big) \;\perp\!\!\!\perp\; D_i
 \]</span> Kõige lihtsam olukord on juhuslik eksperiment, kus meetmes osalemine määratakse loosiga.</p>
 <p>Majandusinimeste vaatevinklist on see rumal eeldus – miks peaks inimene otsustama meetmes osalemise ilma silmas pidamata võimalikku kasu? Inimesed otsustavad osaleda meetmes, pidades silmas võitu meetmest ehk toimub iseselektsioon ( <em>self-selection</em> ). Teisest küljest ka meedet pakkuvad töötajad võivad valida osalejateks motiveeritumaid või võimekamaid indiviide (juhul kui nende endi töötasu sõltub meetme edukusest) ehk toimub nn “koore riisumine” ( <em>cream skimming</em>).</p>
 <p>See eeldus on täidetud juhusliku eksperimendi korral. See võib olla osaliselt täidetud ka siis, kui välised tegurid mõjutavad osalemist, nt seaduse muutused, COVID-19 vmt, kus inimene ise ei saa otsustada meetmes osalemist.</p>
 <p>Kui sõltumatuse eeldus on täidetud, siis potentsiaalsed tulemused ei sõltu sellest, kas inimene osales meetmes või mitte.</p>
 <p>Potentsiaalne tulemus mitteosalemise korral:</p>
 <p><span class="math display">\[
-\mathbb{E}[Y_i^0 \mid D_i = 1] = \mathbb{E}[Y_i^0 \mid D_i = 0],
+\mathbb{E}[Y_i (0) \mid D_i = 1] = \mathbb{E}[Y_i (0) \mid D_i = 0],
 \]</span> ja potentsiaalne tulemus osalemise korral:</p>
 <p><span class="math display">\[
-\mathbb{E}[Y_i^1 \mid D_i = 1] = \mathbb{E}[Y_i^1 \mid D_i = 0],
+\mathbb{E}[Y_i (1) \mid D_i = 1] = \mathbb{E}[Y_i (1) \mid D_i = 0],
 \]</span></p>
 <p>ja sellisel juhul annab lihtne keskmiste erinevus (SDO) keskmise oodatava mõju ATE:</p>
 <p><span class="math display">\[
@@ -640,7 +647,7 @@ D_i \perp D_j
 <h2 data-number="3.7" class="anchored" data-anchor-id="tingliku-sõltumatuse-eeldus"><span class="header-section-number">3.7</span> Tingliku sõltumatuse eeldus</h2>
 <p>Tingliku sõltumatuse eeldus ( <em>conditional independence assumption</em>, CIA) ütleb, et kui võtame arvesse jälgitavad tunnused (X), siis osalemisotsus ei sõltu enam potentsiaalsetest tulemustest:</p>
 <p><span class="math display">\[
-\big( Y_i^0, Y_i^1 \big) \;\perp\!\!\!\perp\; D_i \mid X_i.
+\big( Y_i (0), Y_i (1) \big) \;\perp\!\!\!\perp\; D_i \mid X_i.
 \]</span></p>
 <p>Sarnased terminid kirjanduses:</p>
 <ul>
@@ -654,12 +661,12 @@ D_i \perp D_j
 <h3 class="anchored" data-anchor-id="tingliku-keskväärtuse-sõltumatus">Tingliku keskväärtuse sõltumatus</h3>
 <p>Nõrgem versioon on tingliku keskväärtuse sõltumatuse eeldus:</p>
 <p><span class="math display">\[
-\mathbb{E}[ Y_i^0 \mid D_i=1, X_i = x]
-= \mathbb{E}[ Y_i^0 \mid D_i=0, X_i = x],
+\mathbb{E}[ Y_i (0) \mid D_i=1, X_i = x]
+= \mathbb{E}[ Y_i (0) \mid D_i=0, X_i = x],
 \]</span></p>
 <p><span class="math display">\[
-\mathbb{E}[ Y_i^1 \mid D_i=1, X_i = x]
-= \mathbb{E}[ Y_i^1 \mid D_i=0, X_i = x].
+\mathbb{E}[ Y_i (1) \mid D_i=1, X_i = x]
+= \mathbb{E}[ Y_i (1) \mid D_i=0, X_i = x].
 \]</span></p>
 <p>See eeldus ütleb, et erinevused keskmistes potentsiaalsetes tulemustes kaovad osalus- ja võrdlusrühma vahel, kui vaatleme piisavalt kitsaid alamrühmi, ehkki jaotuste kujud võivad erineda. (Nt võib tinglik dispersioon olla erinev kahes rühmas.)</p>
 </section>
@@ -735,7 +742,7 @@ D_i \perp D_j
 <p>Kui mõju on heterogeenne, võib meid huvitada tinglik keskmine mõju (<em>conditional average treatment effect</em>) teatud <span class="math inline">\(X\)</span>-väärtuse korral:</p>
 <p><span class="math display">\[
 \text{CATE}(x)
-= \mathbb{E}\big[ Y_i^1 - Y_i^0 \mid X_i = x \big].
+= \mathbb{E}\big[ Y_i (1) - Y_i (0) \mid X_i = x \big].
 \]</span></p>
 <p>CATE võimaldab uurida näiteks:</p>
 <ul>
@@ -748,7 +755,7 @@ D_i \perp D_j
 </section>
 <section id="kokkuvõte" class="level2" data-number="3.11">
 <h2 data-number="3.11" class="anchored" data-anchor-id="kokkuvõte"><span class="header-section-number">3.11</span> Kokkuvõte</h2>
-<p>Potentsiaalse tulemuse mudel formaliseerib põhjusliku mõju mõiste, kirjeldades iga indiviidi jaoks kahte potentsiaalset tulemust <span class="math inline">\(Y_i^0\)</span> ja <span class="math inline">\(Y_i^1\)</span>. Kuna reaalses elus näeme ainult üht neist, keskendume erinevatele keskmistele mõjudele (ATE, ATT, ATU, CATE, LATE, ITT) ja eeldustele, mille alusel neid saab hinnata.</p>
+<p>Potentsiaalse tulemuse mudel formaliseerib põhjusliku mõju mõiste, kirjeldades iga indiviidi jaoks kahte potentsiaalset tulemust <span class="math inline">\(Y_i (0)\)</span> ja <span class="math inline">\(Y_i (1)\)</span>. Kuna reaalses elus näeme ainult üht neist, keskendume erinevatele keskmistele mõjudele (ATE, ATT, ATU, CATE, LATE, ITT) ja eeldustele, mille alusel neid saab hinnata.</p>
 <p>Lihtne keskmiste erinevus osalenute ja mitteosalenute vahel (SDO) on enamasti nihkes keskmise mõju jaoks valikunihke ja heterogeense mõju tõttu. Selleks, et anda põhjuslik tõlgendus, on vaja tugevaid eeldusi (nt juhuslik eksperiment) või realistlikumaid tinglikke eeldusi (CIA, ühine tugi) koos sobivate meetoditega (sobitamine, regressioonimudel, kaalumised).</p>
 <p>POM on kooskõlas ka teiste lähenemistega, näiteks DAG-id (suunatud atsüklilised graafid), mis keskenduvad eelkõige identifitseerimisele. Praktikas kasutatakse sageli POM-i raamistikku koos graafiliste mudelitega, et selgelt sõnastada nii eeldused kui ka hinnatav põhjuslik mõju.</p>
 </section>
@@ -761,9 +768,9 @@ D_i \perp D_j
 <thead>
 <tr class="header">
 <th style="text-align: center;">Isik</th>
-<th style="text-align: center;">Y1</th>
-<th style="text-align: center;">Y0</th>
-<th style="text-align: center;">δ</th>
+<th style="text-align: center;">Y(1)</th>
+<th style="text-align: center;">Y(0)</th>
+<th style="text-align: center;"><span class="math inline">\(\tau\)</span></th>
 <th style="text-align: center;">D</th>
 <th style="text-align: center;">Y</th>
 </tr>
@@ -853,11 +860,11 @@ D_i \perp D_j
 </table>
 <p>Selgitused:</p>
 <ul>
-<li><span class="math inline">\(Y_1\)</span>: palk, kui nad osaleksid meetmes<br>
+<li><span class="math inline">\(Y(1)\)</span>: palk, kui nad osaleksid meetmes<br>
 </li>
-<li><span class="math inline">\(Y_0\)</span>: palk, kui nad ei osaleks meetmes<br>
+<li><span class="math inline">\(Y(0)\)</span>: palk, kui nad ei osaleks meetmes<br>
 </li>
-<li><span class="math inline">\(\delta = Y1 - Y0\)</span>: mõju koolitusest<br>
+<li><span class="math inline">\(\tau = Y(1) - Y(0)\)</span>: mõju koolitusest<br>
 </li>
 <li><span class="math inline">\(D\)</span>: koolituses osalemine (0/1)<br>
 </li>
@@ -865,20 +872,20 @@ D_i \perp D_j
 </ul>
 <p><em>Küsimused</em></p>
 <ol type="1">
-<li><p>Arvuta igale inimesele oodatav kasu koolitusmeetmest <span class="math inline">\(\delta = Y1 - Y0\)</span>.</p></li>
+<li><p>Arvuta igale inimesele oodatav kasu koolitusmeetmest <span class="math inline">\(\tau = Y(1) - Y(0)\)</span>.</p></li>
 <li><p>Arvuta keskmine mõju meetmest (ATE):</p>
 <p><span class="math display">\[
-\text{ATE} = \frac{1}{n} \sum_{i=1}^{n} \delta_i.
+\text{ATE} = \frac{1}{n} \sum_{i=1}^{n} \tau_i.
 \]</span></p></li>
-<li><p>Eeldame, et töötud teavad, milline on kasu koolitusest, ja koolituse võtavad vastu vaid need, kes sellest saavad kasu (st <span class="math inline">\(\delta &gt; 0\)</span>).<br>
+<li><p>Eeldame, et töötud teavad, milline on kasu koolitusest, ja koolituse võtavad vastu vaid need, kes sellest saavad kasu (st <span class="math inline">\(\tau &gt; 0\)</span>).<br>
 Mitu inimest võtavad koolituse vastu?</p></li>
 <li><p>Mis on keskmine kasu koolitusest neile, kes koolituses tegelikult osalevad (ATT)?</p>
 <p><span class="math display">\[
-\text{ATT} = \mathbb{E}[\delta \mid D_i = 1].
+\text{ATT} = \mathbb{E}[\tau \mid D_i = 1].
 \]</span></p></li>
 <li><p>Mis on keskmine kasu koolitusest neile, kes koolituses tegelikult ei osalenud (ATU)?</p>
 <p><span class="math display">\[
-\text{ATU} = \mathbb{E}[\delta \mid D_i = 0].
+\text{ATU} = \mathbb{E}[\tau \mid D_i = 0].
 \]</span></p></li>
 </ol>
 <p>Meie analüütikutena ei näe mõlemat potentsiaalset väljundit ja näeme vaid seda olekut, mida töötu kasutas.</p>
@@ -914,18 +921,18 @@ Mitu inimest võtavad koolituse vastu?</p></li>
 Näita käsitsi lahendust
 </summary>
 <ol type="1">
-<li>Individuaalsed mõjud <span class="math inline">\(\delta_i\)</span></li>
+<li>Individuaalsed mõjud <span class="math inline">\(\tau_i\)</span></li>
 </ol>
 <p><span class="math display">\[
-\delta_i = Y1 - Y0
+\tau_i = Y(1) - Y(0)
 \]</span></p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
 <th style="text-align: center;">Isik</th>
-<th style="text-align: center;">Y1</th>
-<th style="text-align: center;">Y0</th>
-<th style="text-align: center;">δ</th>
+<th style="text-align: center;">Y(1)</th>
+<th style="text-align: center;">Y(0)</th>
+<th style="text-align: center;"><span class="math inline">\(\tau\)</span></th>
 <th style="text-align: center;">D</th>
 <th style="text-align: center;">Y</th>
 </tr>
@@ -1026,7 +1033,7 @@ Näita käsitsi lahendust
 <ol start="3" type="1">
 <li>Kes võtavad koolituse vastu</li>
 </ol>
-<p>Eeldusel, et koolituse võtavad vaid need, kelle <span class="math inline">\(\delta &gt; 0\)</span>, võtavad koolituse vastu isikud:</p>
+<p>Eeldusel, et koolituse võtavad vaid need, kelle <span class="math inline">\(\tau &gt; 0\)</span>, võtavad koolituse vastu isikud:</p>
 <p>1, 3, 5, 6 ja 10 → kokku 5 inimest.</p>
 <ol start="4" type="1">
 <li>ATT</li>
@@ -1040,7 +1047,7 @@ Näita käsitsi lahendust
 <ol start="5" type="1">
 <li>ATU</li>
 </ol>
-<p>Mitteosalenute <span class="math inline">\(\delta &lt; 0\)</span> indiviidid: 2, 4, 7, 8, 9.</p>
+<p>Mitteosalenute <span class="math inline">\(\tau &lt; 0\)</span> indiviidid: 2, 4, 7, 8, 9.</p>
 <p><span class="math display">\[
 \text{ATU}
 = \frac{-100 - 200 - 500 - 100 - 200}{5}

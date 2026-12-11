@@ -215,7 +215,7 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./14-contdid.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Erinevuste vahe pideva sekkumise korral</span></span></a>
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Erinevuste erinevus pideva sekkumise korral</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -263,7 +263,7 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./09-synthdid.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Sünteetiline erinevuste-vahe meetod (SDID)</span></span></a>
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Sünteetiline erinevuste-erinevuse meetod (SDID)</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -302,25 +302,31 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./12-dml.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Kahekordne masinõpe (DML)</span></span></a>
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Kahekordne masinõpe (DML) üldisemalt</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./20-bayes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Bayesi meetodid mõju hindamisel</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./eesti_mojuhindamised.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Eestis tehtud põhjusliku mõju hindamise uuringud</span></span></a>
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Eestis tehtud põhjusliku mõju hindamise uuringud</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./pohimoistedkordamiseks.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Põhimõisted eksamiks kordamiseks</span></span></a>
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Põhimõisted eksamiks kordamiseks</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./lisa_eis_ettevotlusmeetmete_mojuhindamine.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Ettevõtlusmeetmete mõju hindamise näiteid</span></span></a>
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">Ettevõtlusmeetmete mõju hindamise näiteid</span></span></a>
   </div>
 </li>
       </ul>
@@ -344,7 +350,6 @@ window.Quarto = {
   </ul></li>
   <li><a href="#empiiriline-näide" id="toc-empiiriline-näide" class="nav-link" data-scroll-target="#empiiriline-näide"><span class="header-section-number">4.5</span> Empiiriline näide</a>
   <ul class="collapse">
-  <li><a href="#muutujate-selgitused" id="toc-muutujate-selgitused" class="nav-link" data-scroll-target="#muutujate-selgitused">Muutujate selgitused</a></li>
   <li><a href="#vajalikud-paketid" id="toc-vajalikud-paketid" class="nav-link" data-scroll-target="#vajalikud-paketid">Vajalikud paketid</a></li>
   <li><a href="#andmestiku-lugemine" id="toc-andmestiku-lugemine" class="nav-link" data-scroll-target="#andmestiku-lugemine">Andmestiku lugemine</a></li>
   <li><a href="#kirjeldav-analüüs" id="toc-kirjeldav-analüüs" class="nav-link" data-scroll-target="#kirjeldav-analüüs">Kirjeldav analüüs</a></li>
@@ -373,7 +378,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Muudetud</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">23/09/2026</p>
+      <p class="date-modified">11/12/2026</p>
     </div>
   </div>
     
@@ -388,25 +393,25 @@ window.Quarto = {
 <h2 data-number="4.1" class="anchored" data-anchor-id="sissejuhatus"><span class="header-section-number">4.1</span> Sissejuhatus</h2>
 <p>Selles peatükis vaatame, kuidas hinnata põhjuslikku mõju regressioonimudeli abiga. Endiselt on meil eesmärk leida meetme <span class="math inline">\(D\)</span>, näiteks tööturukoolituse või turunduskampaania mõju väljundile <span class="math inline">\(Y\)</span>, näiteks palgale või ettevõtte müügitulemustele.</p>
 <p>Meeldetuletuseks, põhjusliku mõju leidmiseks regressioonimudeliga peab endiselt kehtima tingliku sõltumatuse eeldus (CIA - <em>conditional independence assumption</em>).</p>
-<p><span class="math display">\[E[Y^0 | D=1, \mathbf{X}] = E[Y^0 | D=0, \mathbf{X}]\]</span> ja <span class="math display">\[E[Y^1 | D=1, \mathbf{X}] = E[Y^1 | D=0, \mathbf{X}]\]</span></p>
-<p>See tähendab, et pärast kõigi oluliste segavate tegurite <span class="math inline">\(\mathbf{X}\)</span> (<span class="math inline">\(X \rightarrow D\)</span> ja <span class="math inline">\(X \rightarrow Y\)</span>) arvesse võtmist ei ole potentsiaalsetel tulemustel <span class="math inline">\(Y^0\)</span> ja <span class="math inline">\(Y^1\)</span> ning meetmes osalemisel <span class="math inline">\(D\)</span> enam seost. Seega on meil osalejad ja mitteosalejad tehtud sarnaseks ja omavahel võrreldavaks.</p>
+<p><span class="math display">\[E[Y(0)| D=1, \mathbf{X}] = E[Y(0)| D=0, \mathbf{X}]\]</span> ja <span class="math display">\[E[Y(1) | D=1, \mathbf{X}] = E[Y(1) | D=0, \mathbf{X}]\]</span></p>
+<p>See tähendab, et pärast kõigi oluliste segavate tegurite <span class="math inline">\(\mathbf{X}\)</span> (<span class="math inline">\(X \rightarrow D\)</span> ja <span class="math inline">\(X \rightarrow Y\)</span>) arvesse võtmist ei ole potentsiaalsetel tulemustel <span class="math inline">\(Y(0)\)</span> ja <span class="math inline">\(Y(1)\)</span> ning meetmes osalemisel <span class="math inline">\(D\)</span> enam seost. Seega on meil osalejad ja mitteosalejad tehtud sarnaseks ja omavahel võrreldavaks.</p>
 </section>
 <section id="tavaline-regressioonimudel" class="level2" data-number="4.2">
 <h2 data-number="4.2" class="anchored" data-anchor-id="tavaline-regressioonimudel"><span class="header-section-number">4.2</span> Tavaline regressioonimudel</h2>
-<p>Kõige lihtsam mudel eeldab, et meetme mõju <span class="math inline">\(\delta\)</span> on homogeenne, st sama kõigi <span class="math inline">\(\mathbf{X}\)</span> väärtuste korral ja aditiivne.</p>
-<p><span class="math display">\[Y_i = \alpha + \delta D_i + \beta_1 X_{1i} + \beta_2 X_{2i} + \dots + \epsilon_i\]</span></p>
-<p><span class="math inline">\(\hat{\delta}\)</span> on hinnang keskmisele mõjule (ATE - <em>Average Treatment Effect</em>). Antud mudel tegelikult eeldab, et ATE = ATT = ATU ehk mõju on kõigile ühesugune.</p>
+<p>Kõige lihtsam mudel eeldab, et meetme mõju <span class="math inline">\(\tau\)</span> on homogeenne, st sama kõigi <span class="math inline">\(\mathbf{X}\)</span> väärtuste korral ja aditiivne.</p>
+<p><span class="math display">\[Y_i = \alpha + \tau D_i + \beta_1 X_{1i} + \beta_2 X_{2i} + \dots + \epsilon_i\]</span></p>
+<p><span class="math inline">\(\hat{\tau}\)</span> on hinnang keskmisele mõjule (ATE - <em>Average Treatment Effect</em>). Antud mudel tegelikult eeldab, et ATE = ATT = ATU ehk mõju on kõigile ühesugune.</p>
 <p>Regressioonimudeli parameetrid hindame vähimruutude meetodi abil ja kasutame standardvigu, mis lubaksid ka heteroskedastiivsust (nn robustsed standardvead).</p>
 <p>Sellise meetodi tugevuseks on tema lihtsus ning võimalus hinnata ka seose parameetrid siis, kui ühist tuge ei ole. Näiteks isegi kui meetmes osalejad on kõik vanusevahemikus 30-39, aga võrdlusgrupis on inimesed vanyuses 20-29 ja 40-60, siis eeldades vanuse lineaarset mõju saame ikkagi võtta vanuse efekti arvesse. (Sellisel juhul peab muidugi olema tõlgendamisel ettevaatlik.)</p>
 <p>Sageli paneme regressioonimudelisse sisse ka sõltuva tunnuse väärtuse enne meedet, et võtta arvesse tunnuste inertsi, näiteks inimese varasem palk või ettevõtte varasem läbimüük.</p>
-<p><span class="math display">\[Y_{iPost} = \alpha + \delta D_i + \beta_1 X_{1i} + \beta_2 X_{2i} + \gamma Y_{iPre} \dots + \epsilon_i\]</span> kus <span class="math inline">\(Y_{iPost}\)</span> on tulemus peale meedet ja <span class="math inline">\(Y_{iPre}\)</span> tulemus enne meedet.</p>
+<p><span class="math display">\[Y_{iPost} = \alpha + \tau D_i + \beta_1 X_{1i} + \beta_2 X_{2i} + \gamma Y_{iPre} \dots + \epsilon_i\]</span> kus <span class="math inline">\(Y_{iPost}\)</span> on tulemus peale meedet ja <span class="math inline">\(Y_{iPre}\)</span> tulemus enne meedet.</p>
 <p>See lähenemine on üsna sarnane erinevuste vahe meetodiga (<em>difference-in-differences</em>), millest tuleb eraldi juttu hiljem. Pangem aga tähele, et kui panna mudelisse viitajaga sõltuv muutuja, siis peab selle väärtus olema piisavalt enne meedet, et seda ei mõjutaks inimeste ootused meetme tuleku kohta, nii-nimetatud „<em>pre-treatment dip</em>“ (<em>lisada viide Ashenfelter (1978) artiklile</em>). Näiteks, kui töötav inimene teab, et teda varsti koondatakse ja ta peab minema kahe kuu pärast täiendõppekoolitusele, et õppida uus amet, siis juba praegusel kuul ta võib pingutada vähem ja saada vähem palka.</p>
 </section>
 <section id="regressioonimudel-interaktsiooniga-heterogeenne-mõju" class="level2" data-number="4.3">
 <h2 data-number="4.3" class="anchored" data-anchor-id="regressioonimudel-interaktsiooniga-heterogeenne-mõju"><span class="header-section-number">4.3</span> Regressioonimudel interaktsiooniga (heterogeenne mõju)</h2>
 <p>Kui on alust arvata, et meetme mõju <span class="math inline">\(D\)</span> sõltub mõnest tunnusest <span class="math inline">\(X_k\)</span> (st mõju on heterogeenne), siis saab seda arvesse võtta lisades mudelisse interaktsiooniliikme.</p>
-<p><span class="math display">\[Y_i = \alpha + \delta D_i + \gamma (D_i \cdot X_{ki}) + \mathbf{X}_i \beta + \epsilon_i\]</span></p>
-<p>Mõju sõltub nüüd inimese tunnustest. Väärtuse <span class="math inline">\(X_{ki}\)</span> korral on seega mõju hinnang <span class="math inline">\(\hat{\delta} + \hat{\gamma} X_{ki}\)</span>.</p>
+<p><span class="math display">\[Y_i = \alpha + \tau D_i + \gamma (D_i \cdot X_{ki}) + \mathbf{X}_i \beta + \epsilon_i\]</span></p>
+<p>Mõju sõltub nüüd inimese tunnustest. Väärtuse <span class="math inline">\(X_{ki}\)</span> korral on seega mõju hinnang <span class="math inline">\(\hat{\tau} + \hat{\gamma} X_{ki}\)</span>.</p>
 <p>Ülal on kasutatud kompaktsemaks kirjutamiseks tähistusi, kus paksus kirjas <span class="math inline">\(\mathbf{X}_i\)</span> on selgitavate tunnuste reavektor <span class="math inline">\(i\)</span>-nda inimese jaoks <span class="math inline">\((X_{1i}, X_{2i}, ...)\)</span>, ja <span class="math inline">\(\beta\)</span> on parameetrite veeruvektor <span class="math inline">\((\beta_1, \beta_2, ...)'\)</span></p>
 <p>Näiteks võib kliendikaardi mõju müügile olla erinev meestele ja naistele. Sellisel juhul peame lisama interaktsiooniliikme soo tunnuse ja kliendikaardi olemasolu kohta.</p>
 <p>Seda mudelit kasutades hindame CATE (<em>Conditional Average Treatment Effect</em>), st keskmise mõju konkreetsete selgitavate väärtuste korral, näiteks meeste jaoks ja naiste jaoks. Kui soovime leida keskmise mõjuhinnangu (ATE), siis peame leidma mõjuhinnangud iga <span class="math inline">\(X_{k}\)</span> väärtuse korral ning arvutame kaalutud keskmise kasutades kaaludena <span class="math inline">\(X_{k}\)</span> osakaale (nt meeste või naiste osakaale). Kui soovime leida mõju vaid osalejatele (ATT) või mitteosalejatele (ATU), siis vastavalt leiame osakaalud osalejate või mitteosalejate järgi.</p>
@@ -414,23 +419,23 @@ window.Quarto = {
 <section id="kaks-eraldi-regressioonimudelit" class="level2" data-number="4.4">
 <h2 data-number="4.4" class="anchored" data-anchor-id="kaks-eraldi-regressioonimudelit"><span class="header-section-number">4.4</span> Kaks eraldi regressioonimudelit</h2>
 <p>Ülaltoodud mudel eeldas, et meetmes osalemise mõju varieerub vaid ühe tunnuse lõikes. Paindlikum lähenemine lubab meetmel olla erineva mõjuga kõigi tunnuste lõikes, st me korrutame iga selgitava tunnuse <span class="math inline">\(X\)</span> läbi meetmes osalemise tunnusega <span class="math inline">\(D\)</span>:</p>
-<p><span class="math display">\[Y_i = \alpha + \delta D_i + \mathbf{X}_i \beta  + (D_i \cdot \mathbf{X}_{i}) \gamma + \epsilon_i\]</span></p>
-<p>See võimaldab heterogeenset funktsionaalset seost <span class="math inline">\(\mathbf{X}\)</span> ja <span class="math inline">\(Y^0\)</span> ning <span class="math inline">\(Y^1\)</span> vahel.</p>
+<p><span class="math display">\[Y_i = \alpha + \tau D_i + \mathbf{X}_i \beta  + (D_i \cdot \mathbf{X}_{i}) \gamma + \epsilon_i\]</span></p>
+<p>See võimaldab heterogeenset funktsionaalset seost <span class="math inline">\(\mathbf{X}\)</span> ja <span class="math inline">\(Y(0)\)</span> ning <span class="math inline">\(Y(1)\)</span> vahel.</p>
 <p>Keskmise mõju leidmiseks taolisest mudelist (nt ATE), peame leidma meetmes osalemise mõju iga vaatluse jaoks ja siis leidma keskmise. Seda saab teha erinevate Ri pakettidega (vt empiirilist näidet allpool).</p>
 <p>Interaktsiooniliikme lisamine igale selgitavale tunnusele on tegelikult samaväärne, kui hinnata regressioonimudelid eraldi osalejate (<span class="math inline">\(D=1\)</span>) ja mitteosalejate (<span class="math inline">\(D=0\)</span>) lõikes, sest interaktsiooniga mudelis tulebki iga parameeter erinev osalejatele ja mitteosalejatele. Kahe mudeli hindamine on regressioonimudeliga hindamise kõige paindlikum juht, kuna võimaldab funktsionaalsel seosel <span class="math inline">\(Y \sim \mathbf{X}\)</span> olla erinev osalejatel ja mitteosalejatel.</p>
 <ol type="1">
 <li><p><strong>Mudel osalejate andmetel</strong> (<span class="math inline">\(D=1\)</span>): <span class="math display">\[Y_i = \alpha_1 + \mathbf{X}_i \beta_1 + \epsilon_{i1} \quad \text{kui } D_i=1\]</span></p>
-<p>Prognoosime saadud regressioonimudeli parameetrite abile potentsiaalse tulemuse meetmes osalemise korral <strong>kõigile</strong> vaatlustele: <span class="math inline">\(\hat{Y}^1_{i} = \hat{\alpha}_1 + \mathbf{X}_i \hat{\beta}_1\)</span>.</p></li>
+<p>Prognoosime saadud regressioonimudeli parameetrite abile potentsiaalse tulemuse meetmes osalemise korral <strong>kõigile</strong> vaatlustele: <span class="math inline">\(\hat{Y}_{i}(1) = \hat{\alpha}_1 + \mathbf{X}_i \hat{\beta}_1\)</span>.</p></li>
 <li><p><strong>Mudel mitteosalejate andmetel</strong> (<span class="math inline">\(D=0\)</span>):</p></li>
 </ol>
 <p><span class="math display">\[Y_i = \alpha_0 + \mathbf{X}_i \beta_0 + \epsilon_{i0} \quad \text{kui } D_i=0\]</span></p>
-<p>Taas prognoosime <strong>kõigile</strong> vaatlustele potentsiaalse tulemuse meetmes mitteosalemise korral : <span class="math inline">\(\hat{Y}^0_{i} = \hat{\alpha}_0 + \mathbf{X}_i \hat{\beta}_0\)</span>.</p>
+<p>Taas prognoosime <strong>kõigile</strong> vaatlustele potentsiaalse tulemuse meetmes mitteosalemise korral : <span class="math inline">\(\hat{Y}_{i}(0) = \hat{\alpha}_0 + \mathbf{X}_i \hat{\beta}_0\)</span>.</p>
 <ol start="3" type="1">
-<li><strong>Mõju arvutamine</strong> : Mõju hinnang iga isiku jaoks on prognoositud potentsiaalsete tulemuste erinevus: <span class="math inline">\(\hat{\Delta}_i = \hat{Y}^1_{i} - \hat{Y}^0_{i}\)</span>. Arvutades välja nende erinevuste keskmised väärtused erinevates rühmades, saame leida meid huvitavad näitajad.
+<li><strong>Mõju arvutamine</strong> : Mõju hinnang iga isiku jaoks on prognoositud potentsiaalsete tulemuste erinevus: <span class="math inline">\(\hat{\tau}_i = \hat{Y}_{i}(1) - \hat{Y}_{i}(0)\)</span>. Arvutades välja nende erinevuste keskmised väärtused erinevates rühmades, saame leida meid huvitavad näitajad.
 <ul>
-<li>ATE (kogu populatsiooni keskmine): <span class="math inline">\(\text{ATE} = \frac{1}{N} \sum_{i=1}^N \hat{\Delta}_i\)</span></li>
-<li>ATT (meetmes tegelikult osalejate keskmine): <span class="math inline">\(\text{ATT} = \frac{1}{N_T} \sum_{i: D_i=1} \hat{\Delta}_i\)</span></li>
-<li>ATU (võrdlusrühma keskmine, kui nad oleks osalenud): <span class="math inline">\(\text{ATU} = \frac{1}{N_C} \sum_{i: D_i=0} \hat{\Delta}_i\)</span>,</li>
+<li>ATE (kogu populatsiooni keskmine): <span class="math inline">\(\text{ATE} = \frac{1}{N} \sum_{i=1}^N \hat{\tau}_i\)</span></li>
+<li>ATT (meetmes tegelikult osalejate keskmine): <span class="math inline">\(\text{ATT} = \frac{1}{N_T} \sum_{i: D_i=1} \hat{\tau}_i\)</span></li>
+<li>ATU (võrdlusrühma keskmine, kui nad oleks osalenud): <span class="math inline">\(\text{ATU} = \frac{1}{N_C} \sum_{i: D_i=0} \hat{\tau}_i\)</span>,</li>
 </ul></li>
 </ol>
 <p>kus <span class="math inline">\(N\)</span>, <span class="math inline">\(N_T\)</span> ja <span class="math inline">\(N_C\)</span> on vastavalt vaatluste arv kokku, osalusrühmas ja võrdlusrühmas.</p>
@@ -443,15 +448,13 @@ window.Quarto = {
 </section>
 <section id="empiiriline-näide" class="level2" data-number="4.5">
 <h2 data-number="4.5" class="anchored" data-anchor-id="empiiriline-näide"><span class="header-section-number">4.5</span> Empiiriline näide</h2>
-<p>Me kasutame näidisandmetena Poliitikauuringute Keskuse Praxis 2002. aastal läbiviidud uuringut aktiivse tööpoliitika mõju hindamise kohta. (Vt Leetmaa, R., Võrk, A., Eamets, R., Sõstra, K. (2003) <em>Aktiivse tööpoliitika tulemuslikkuse analüüs Eestis</em>. Tallinn: Praxis, 108 lk. Vt ka: <a href="https://www.praxis.ee/tood/aktiivse-toopoliitika-tulemuslikkuse-hindamine-eestis/">Praxis töö</a> ja <a href="https://www.researchgate.net/publication/268371718_Evaluation_of_Active_Labour_Market_Programmes_in_Estonia">Leetmaa &amp; Võrk (2004)</a>)</p>
-<p>Anonümiseeritud andmestik asub failis:<br>
-<a href="http://kodu.ut.ee/~avork/files/oppetoo/micro/atp.csv" class="uri">http://kodu.ut.ee/~avork/files/oppetoo/micro/atp.csv</a></p>
-<section id="muutujate-selgitused" class="level3">
-<h3 class="anchored" data-anchor-id="muutujate-selgitused">Muutujate selgitused</h3>
+<p>Me kasutame näidisandmetena anonümiseeritud küsitlusandmestikku Poliitikauuringute Keskuse Praxis 2002. aastal läbiviidud uuringust aktiivse tööpoliitika mõju hindamise kohta . (Vt Leetmaa, R., Võrk, A., Eamets, R., Sõstra, K. (2003) <em>Aktiivse tööpoliitika tulemuslikkuse analüüs Eestis</em>. Tallinn: Praxis, 108 lk. Vt ka: <a href="https://www.praxis.ee/tood/aktiivse-toopoliitika-tulemuslikkuse-hindamine-eestis/">Praxis töö</a> ja <a href="https://www.researchgate.net/publication/268371718_Evaluation_of_Active_Labour_Market_Programmes_in_Estonia">Leetmaa &amp; Võrk (2004)</a>)</p>
+<p><br>
+Muutujate selgitused</p>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 29%">
-<col style="width: 70%">
+<col style="width: 31%">
+<col style="width: 68%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -466,19 +469,11 @@ window.Quarto = {
 </tr>
 <tr class="even">
 <td><code>nwage</code></td>
-<td>Netopalk 2002. aasta septembris. (Tegelikult on tegemist kroonidega, aga all tekstis kasutan sageli eurot)</td>
+<td>Netopalk 2002. aasta septembris. (Tegelikult on tegemist kroonidega, aga all tekstis kasutan sageli eurot.)</td>
 </tr>
 <tr class="odd">
 <td><code>employed</code></td>
 <td>Hõiveseisund 2002. aasta septembris (1 – hõivatud, 0 – töötu või mitteaktiivne)</td>
-</tr>
-<tr class="even">
-<td><code>status</code></td>
-<td>Tööturustaatus 2002. aasta septembris (1 – hõivatud, 2 – töötu, 3 – mitteaktiivne)</td>
-</tr>
-<tr class="odd">
-<td><code>kaal</code></td>
-<td>Vaatluse statistiline kaal</td>
 </tr>
 <tr class="even">
 <td><code>male</code></td>
@@ -493,56 +488,23 @@ window.Quarto = {
 <td>Vanus aastates 2002. aastal</td>
 </tr>
 <tr class="odd">
-<td><code>langest</code></td>
-<td>Kas oskab eesti keelt? (1 - oskab, 0 - ei oska)</td>
-</tr>
-<tr class="even">
 <td><code>emplbefore</code></td>
 <td>Kas oli töökogemus enne töötuks registreerimist 2000. aastal? (1 - oli, 0 - ei olnud)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>educ</code></td>
 <td>Haridustase: 1 – ISCED 0,1,2 (põhiharidus); 2 – ISCED 3 (keskharidus); 3 – ISCED 3,4 (kutsekeskharidus); 4 – ISCED 5,6 (kõrgharidus)</td>
 </tr>
-<tr class="even">
-<td><code>county</code></td>
-<td>Maakond: Tallinn, Viljandimaa, Tartumaa, Ida-Virumaa</td>
-</tr>
 <tr class="odd">
+<td><code>county</code></td>
+<td>Maakond</td>
+</tr>
+<tr class="even">
 <td><code>town</code></td>
 <td>Elab linnas (1) või maal (0)</td>
 </tr>
-<tr class="even">
-<td><code>children</code></td>
-<td>Laste arv töötuks registreerimise hetkel</td>
-</tr>
-<tr class="odd">
-<td><code>marital</code></td>
-<td>Perekonna seis töötuks registreerimise hetkel: 0 – vallaline; 1 – abielus; 2 – vabaabielu; 3 – lahutatud; 4 – lesk</td>
-</tr>
-<tr class="even">
-<td><code>training1</code></td>
-<td>Osalusrühm tingimusel, et ei nõutud tõendit hilisema töö saamise kohta – kellelt nõuti, neil puuduv väärtus</td>
-</tr>
-<tr class="odd">
-<td><code>training2</code></td>
-<td>Võrdlusgrupp, kes soovisid, kuid ei saanud/soovinud osaleda mingil põhjusel</td>
-</tr>
-<tr class="even">
-<td><code>training3</code></td>
-<td>Kombinatsioon training2 ja training3: need osalusgrupist, kellelt ei nõutud töökohta; need võrdlusgrupist, kes uurisid koolitust, kuid ei osalenud</td>
-</tr>
-<tr class="odd">
-<td><code>training4</code></td>
-<td>Koolituse osalusrühmas ja võrdlusrühmas mõlemas ainult need, kes ise uurisid</td>
-</tr>
-<tr class="even">
-<td><code>training5</code></td>
-<td>Koolituse põhirühmas ja võrdlusrühmas mõlemas ainult need, kes ise uurisid ja kellelt ei nõutud tõendit</td>
-</tr>
 </tbody>
 </table>
-</section>
 <section id="vajalikud-paketid" class="level3">
 <h3 class="anchored" data-anchor-id="vajalikud-paketid">Vajalikud paketid</h3>
 <div class="cell">
@@ -732,31 +694,29 @@ Note:                                    *p&lt;0.1; **p&lt;0.05; ***p&lt;0.01</c
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">modelsummary</span>(<span class="at">models =</span> <span class="fu">list</span>(lin_employedrob, lin_nwagerob), </span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>             <span class="at">estimate =</span> <span class="st">"{estimate} {stars}"</span>)</span></code></pre></div><button title="Kopeeri lõikelauale" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<!-- preamble start -->
-
-    <script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.js"></script>
 
     <script>
       // Create table-specific functions using external factory
-      const tableFns_imhcprf1dz7thfcd0ynv = TinyTable.createTableFunctions("tinytable_imhcprf1dz7thfcd0ynv");
+      const tableFns_4yl76o9uc17ujpqhxz2m = TinyTable.createTableFunctions("tinytable_4yl76o9uc17ujpqhxz2m");
       // tinytable span after
       window.addEventListener('load', function () {
           var cellsToStyle = [
             // tinytable style arrays after
-          { positions: [ { i: '23', j: 2 }, { i: '23', j: 3 } ], css_id: 'tinytable_css_3gzmk25ikahwn6mjc0d6',}, 
-          { positions: [ { i: '16', j: 2 }, { i: '16', j: 3 } ], css_id: 'tinytable_css_w0nq2nw71ke419cv481h',}, 
-          { positions: [ { i: '1', j: 2 }, { i: '2', j: 2 }, { i: '3', j: 2 }, { i: '4', j: 2 }, { i: '5', j: 2 }, { i: '6', j: 2 }, { i: '7', j: 2 }, { i: '8', j: 2 }, { i: '9', j: 2 }, { i: '10', j: 2 }, { i: '11', j: 2 }, { i: '12', j: 2 }, { i: '13', j: 2 }, { i: '14', j: 2 }, { i: '15', j: 2 }, { i: '17', j: 2 }, { i: '18', j: 2 }, { i: '19', j: 2 }, { i: '20', j: 2 }, { i: '21', j: 2 }, { i: '22', j: 2 }, { i: '1', j: 3 }, { i: '2', j: 3 }, { i: '3', j: 3 }, { i: '4', j: 3 }, { i: '5', j: 3 }, { i: '6', j: 3 }, { i: '7', j: 3 }, { i: '8', j: 3 }, { i: '9', j: 3 }, { i: '10', j: 3 }, { i: '11', j: 3 }, { i: '12', j: 3 }, { i: '13', j: 3 }, { i: '14', j: 3 }, { i: '15', j: 3 }, { i: '17', j: 3 }, { i: '18', j: 3 }, { i: '19', j: 3 }, { i: '20', j: 3 }, { i: '21', j: 3 }, { i: '22', j: 3 } ], css_id: 'tinytable_css_e7u6naobdqn5z9qijfwr',}, 
-          { positions: [ { i: '0', j: 2 }, { i: '0', j: 3 } ], css_id: 'tinytable_css_o8fz2arzb9j1hvlqgs7t',}, 
-          { positions: [ { i: '23', j: 1 } ], css_id: 'tinytable_css_0spjpejoekjft7njyhpc',}, 
-          { positions: [ { i: '16', j: 1 } ], css_id: 'tinytable_css_v2xxx1afjalj5ceocefd',}, 
-          { positions: [ { i: '1', j: 1 }, { i: '2', j: 1 }, { i: '3', j: 1 }, { i: '4', j: 1 }, { i: '5', j: 1 }, { i: '6', j: 1 }, { i: '7', j: 1 }, { i: '8', j: 1 }, { i: '9', j: 1 }, { i: '10', j: 1 }, { i: '11', j: 1 }, { i: '12', j: 1 }, { i: '13', j: 1 }, { i: '14', j: 1 }, { i: '15', j: 1 }, { i: '17', j: 1 }, { i: '18', j: 1 }, { i: '19', j: 1 }, { i: '20', j: 1 }, { i: '21', j: 1 }, { i: '22', j: 1 } ], css_id: 'tinytable_css_k2zmblmttbpu08ye8wuq',}, 
-          { positions: [ { i: '0', j: 1 } ], css_id: 'tinytable_css_nnsau5aeixc49pj3980q',}, 
+          { positions: [ { i: '22', j: 2 }, { i: '22', j: 3 } ], css_id: 'tinytable_css_ixsxw9cuxfh0c7efea02',}, 
+          { positions: [ { i: '16', j: 2 }, { i: '16', j: 3 } ], css_id: 'tinytable_css_2dggswvuwl6z5bm902lr',}, 
+          { positions: [ { i: '1', j: 2 }, { i: '2', j: 2 }, { i: '3', j: 2 }, { i: '4', j: 2 }, { i: '5', j: 2 }, { i: '6', j: 2 }, { i: '7', j: 2 }, { i: '8', j: 2 }, { i: '9', j: 2 }, { i: '10', j: 2 }, { i: '11', j: 2 }, { i: '12', j: 2 }, { i: '13', j: 2 }, { i: '14', j: 2 }, { i: '15', j: 2 }, { i: '17', j: 2 }, { i: '18', j: 2 }, { i: '19', j: 2 }, { i: '20', j: 2 }, { i: '21', j: 2 }, { i: '1', j: 3 }, { i: '2', j: 3 }, { i: '3', j: 3 }, { i: '4', j: 3 }, { i: '5', j: 3 }, { i: '6', j: 3 }, { i: '7', j: 3 }, { i: '8', j: 3 }, { i: '9', j: 3 }, { i: '10', j: 3 }, { i: '11', j: 3 }, { i: '12', j: 3 }, { i: '13', j: 3 }, { i: '14', j: 3 }, { i: '15', j: 3 }, { i: '17', j: 3 }, { i: '18', j: 3 }, { i: '19', j: 3 }, { i: '20', j: 3 }, { i: '21', j: 3 } ], css_id: 'tinytable_css_7uy4nqajgss2ioypt5ya',}, 
+          { positions: [ { i: '0', j: 2 }, { i: '0', j: 3 } ], css_id: 'tinytable_css_t1e0wid1vooxyzqwr2qh',}, 
+          { positions: [ { i: '22', j: 1 } ], css_id: 'tinytable_css_be1927zdo92x90pgepuy',}, 
+          { positions: [ { i: '16', j: 1 } ], css_id: 'tinytable_css_2q5otr7ruq8susz2wfvq',}, 
+          { positions: [ { i: '1', j: 1 }, { i: '2', j: 1 }, { i: '3', j: 1 }, { i: '4', j: 1 }, { i: '5', j: 1 }, { i: '6', j: 1 }, { i: '7', j: 1 }, { i: '8', j: 1 }, { i: '9', j: 1 }, { i: '10', j: 1 }, { i: '11', j: 1 }, { i: '12', j: 1 }, { i: '13', j: 1 }, { i: '14', j: 1 }, { i: '15', j: 1 }, { i: '17', j: 1 }, { i: '18', j: 1 }, { i: '19', j: 1 }, { i: '20', j: 1 }, { i: '21', j: 1 } ], css_id: 'tinytable_css_wl4l0trf2l1d6gkn0of1',}, 
+          { positions: [ { i: '0', j: 1 } ], css_id: 'tinytable_css_bvxvk6esjp8g8bvx2re1',}, 
           ];
 
           // Loop over the arrays to style the cells
           cellsToStyle.forEach(function (group) {
               group.positions.forEach(function (cell) {
-                  tableFns_imhcprf1dz7thfcd0ynv.styleCell(cell.i, cell.j, group.css_id);
+                  tableFns_4yl76o9uc17ujpqhxz2m.styleCell(cell.i, cell.j, group.css_id);
               });
           });
       });
@@ -765,17 +725,17 @@ Note:                                    *p&lt;0.1; **p&lt;0.05; ***p&lt;0.01</c
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
     <style>
     /* tinytable css entries after */
-    #tinytable_imhcprf1dz7thfcd0ynv td.tinytable_css_3gzmk25ikahwn6mjc0d6, #tinytable_imhcprf1dz7thfcd0ynv th.tinytable_css_3gzmk25ikahwn6mjc0d6 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: black; --line-color-left: black; --line-color-right: black; --line-color-top: black; --line-width-bottom: 0.1em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
-    #tinytable_imhcprf1dz7thfcd0ynv td.tinytable_css_w0nq2nw71ke419cv481h, #tinytable_imhcprf1dz7thfcd0ynv th.tinytable_css_w0nq2nw71ke419cv481h {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: black; --line-color-left: black; --line-color-right: black; --line-color-top: black; --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
-    #tinytable_imhcprf1dz7thfcd0ynv td.tinytable_css_e7u6naobdqn5z9qijfwr, #tinytable_imhcprf1dz7thfcd0ynv th.tinytable_css_e7u6naobdqn5z9qijfwr { text-align: center }
-    #tinytable_imhcprf1dz7thfcd0ynv td.tinytable_css_o8fz2arzb9j1hvlqgs7t, #tinytable_imhcprf1dz7thfcd0ynv th.tinytable_css_o8fz2arzb9j1hvlqgs7t {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: black; --line-color-left: black; --line-color-right: black; --line-color-top: black; --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
-    #tinytable_imhcprf1dz7thfcd0ynv td.tinytable_css_0spjpejoekjft7njyhpc, #tinytable_imhcprf1dz7thfcd0ynv th.tinytable_css_0spjpejoekjft7njyhpc {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: black; --line-color-left: black; --line-color-right: black; --line-color-top: black; --line-width-bottom: 0.1em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
-    #tinytable_imhcprf1dz7thfcd0ynv td.tinytable_css_v2xxx1afjalj5ceocefd, #tinytable_imhcprf1dz7thfcd0ynv th.tinytable_css_v2xxx1afjalj5ceocefd {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: black; --line-color-left: black; --line-color-right: black; --line-color-top: black; --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
-    #tinytable_imhcprf1dz7thfcd0ynv td.tinytable_css_k2zmblmttbpu08ye8wuq, #tinytable_imhcprf1dz7thfcd0ynv th.tinytable_css_k2zmblmttbpu08ye8wuq { text-align: left }
-    #tinytable_imhcprf1dz7thfcd0ynv td.tinytable_css_nnsau5aeixc49pj3980q, #tinytable_imhcprf1dz7thfcd0ynv th.tinytable_css_nnsau5aeixc49pj3980q {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: black; --line-color-left: black; --line-color-right: black; --line-color-top: black; --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
+    #tinytable_4yl76o9uc17ujpqhxz2m td.tinytable_css_ixsxw9cuxfh0c7efea02, #tinytable_4yl76o9uc17ujpqhxz2m th.tinytable_css_ixsxw9cuxfh0c7efea02 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
+    #tinytable_4yl76o9uc17ujpqhxz2m td.tinytable_css_2dggswvuwl6z5bm902lr, #tinytable_4yl76o9uc17ujpqhxz2m th.tinytable_css_2dggswvuwl6z5bm902lr {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
+    #tinytable_4yl76o9uc17ujpqhxz2m td.tinytable_css_7uy4nqajgss2ioypt5ya, #tinytable_4yl76o9uc17ujpqhxz2m th.tinytable_css_7uy4nqajgss2ioypt5ya { text-align: center }
+    #tinytable_4yl76o9uc17ujpqhxz2m td.tinytable_css_t1e0wid1vooxyzqwr2qh, #tinytable_4yl76o9uc17ujpqhxz2m th.tinytable_css_t1e0wid1vooxyzqwr2qh {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
+    #tinytable_4yl76o9uc17ujpqhxz2m td.tinytable_css_be1927zdo92x90pgepuy, #tinytable_4yl76o9uc17ujpqhxz2m th.tinytable_css_be1927zdo92x90pgepuy {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
+    #tinytable_4yl76o9uc17ujpqhxz2m td.tinytable_css_2q5otr7ruq8susz2wfvq, #tinytable_4yl76o9uc17ujpqhxz2m th.tinytable_css_2q5otr7ruq8susz2wfvq {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
+    #tinytable_4yl76o9uc17ujpqhxz2m td.tinytable_css_wl4l0trf2l1d6gkn0of1, #tinytable_4yl76o9uc17ujpqhxz2m th.tinytable_css_wl4l0trf2l1d6gkn0of1 { text-align: left }
+    #tinytable_4yl76o9uc17ujpqhxz2m td.tinytable_css_bvxvk6esjp8g8bvx2re1, #tinytable_4yl76o9uc17ujpqhxz2m th.tinytable_css_bvxvk6esjp8g8bvx2re1 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
     </style>
     <div class="container">
-      <table class="tinytable" id="tinytable_imhcprf1dz7thfcd0ynv" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+      <table class="tinytable" id="tinytable_4yl76o9uc17ujpqhxz2m" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
         
         <thead>
               <tr>
@@ -895,11 +855,6 @@ Note:                                    *p&lt;0.1; **p&lt;0.05; ***p&lt;0.01</c
                   <td data-row="22" data-col="1">RMSE</td>
                   <td data-row="22" data-col="2">0.47</td>
                   <td data-row="22" data-col="3">1882.36</td>
-                </tr>
-                <tr>
-                  <td data-row="23" data-col="1">Std.Errors</td>
-                  <td data-row="23" data-col="2">Heteroskedasticity-robust</td>
-                  <td data-row="23" data-col="3">Heteroskedasticity-robust</td>
                 </tr>
         </tbody>
       </table>

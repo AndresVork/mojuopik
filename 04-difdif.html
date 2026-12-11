@@ -215,7 +215,7 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./14-contdid.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Erinevuste vahe pideva sekkumise korral</span></span></a>
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Erinevuste erinevus pideva sekkumise korral</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -263,7 +263,7 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./09-synthdid.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Sünteetiline erinevuste-vahe meetod (SDID)</span></span></a>
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Sünteetiline erinevuste-erinevuse meetod (SDID)</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -302,25 +302,31 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./12-dml.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Kahekordne masinõpe (DML)</span></span></a>
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Kahekordne masinõpe (DML) üldisemalt</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./20-bayes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Bayesi meetodid mõju hindamisel</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./eesti_mojuhindamised.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Eestis tehtud põhjusliku mõju hindamise uuringud</span></span></a>
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Eestis tehtud põhjusliku mõju hindamise uuringud</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./pohimoistedkordamiseks.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Põhimõisted eksamiks kordamiseks</span></span></a>
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Põhimõisted eksamiks kordamiseks</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./lisa_eis_ettevotlusmeetmete_mojuhindamine.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Ettevõtlusmeetmete mõju hindamise näiteid</span></span></a>
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">Ettevõtlusmeetmete mõju hindamise näiteid</span></span></a>
   </div>
 </li>
       </ul>
@@ -377,7 +383,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Muudetud</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">10/12/2026</p>
+      <p class="date-modified">11/12/2026</p>
     </div>
   </div>
     
@@ -409,49 +415,49 @@ window.Quarto = {
 </section>
 <section id="did-hinnang-valemina" class="level3">
 <h3 class="anchored" data-anchor-id="did-hinnang-valemina">DiD hinnang valemina</h3>
-<p>DiD hinnang (<span class="math inline">\(\hat{\delta}_{DiD}\)</span>) leitakse kui erinevus osalejate ajas toimunud muutuse ja võrdlusrühma ajas toimunud muutuse vahel:</p>
+<p>DiD hinnang (<span class="math inline">\(\hat{\tau}_{DiD}\)</span>) leitakse kui erinevus osalejate ajas toimunud muutuse ja võrdlusrühma ajas toimunud muutuse vahel:</p>
 <p><span class="math display">\[
-\hat{\delta}_{DiD} = \underbrace{(\bar{Y}_{t=1}^{D=1} - \bar{Y}_{t=0}^{D=1})}_{\text{Muutus osalejatel}} - \underbrace{(\bar{Y}_{t=1}^{D=0} - \bar{Y}_{t=0}^{D=0})}_{\text{Muutus võrdlusrühmal}}
-\]</span> Kus <span class="math inline">\(\bar{Y}_{T}^{D}\)</span> on tulemuse keskmine vastavas grupis ja ajahetkel.</p>
+\hat{\tau}_{DiD} = \underbrace{(\bar{Y}_{1} | D=1 - \bar{Y}_{0} | D=1)}_{\text{Muutus osalejatel}} - \underbrace{(\bar{Y}_{1}| D=0 - \bar{Y}_{0} | D=0)}_{\text{Muutus võrdlusrühmal}}
+\]</span> Kus <span class="math inline">\(\bar{Y}_{T}| D=d\)</span> on tulemuse keskmine vastavas grupis ajahetkel <span class="math inline">\(T\)</span>.</p>
 <p>Kui me vaatame ainult erinevust osalejate grupi piires, siis seda nimetatakse ka enne-pärast hinnanguks (<em>before-after estimator</em>). Pikema aegrea puhul, kus jälgime vaatlusi enne ja pärast meedet, on tegemist aegrea katkemise meetodiga (<em>interrupted time series analysis</em>).</p>
-<p><span class="math display">\[ \hat{\delta}_{BA} = (\bar{Y}_{t=1}^{D=1} - \bar{Y}_{t=0}^{D=1}) \]</span></p>
+<p><span class="math display">\[ \hat{\tau}_{BA} = (\bar{Y}_{1} | D=1 - \bar{Y}_{0} | D=1) \]</span></p>
 <p>Sellisel juhul kasutame osalejate mineviku väärtuseid võrdlusseisundina. Seega eeldame, et potentsiaalne tulemus peale meedet, kui meedet ei oleks tegelikult toimunud, on võrdne potentsiaalse tulemusega enne meedet.</p>
-<p><span class="math display">\[ E({Y}_{t=1}^{0}|D=1) = E({Y}_{t=0}^{0}|D=1) \]</span></p>
+<p><span class="math display">\[ E({Y}_{1}(0)|D=1) = E({Y}_{0}(0)|D=1) \]</span></p>
 <p>See eeldab potentsiaalsete tulemuste püsivust ajas ja kõik on seotud sekkumisega. See on võimalik lühikeste programmide korral. Näiteks küsime inimeste teadmisi toote kohta enne ja pärast toote reklaami.</p>
 </section>
 <section id="did-regressioonimudelina" class="level3">
 <h3 class="anchored" data-anchor-id="did-regressioonimudelina">DiD regressioonimudelina</h3>
 <p>DiD hinnangut saab leida ka lineaarse regressioonimudeli abil, kasutades interaktsiooniliiget:</p>
-<p><span class="math display">\[Y_{it} = \alpha + \beta_1 \text{D}_i + \beta_2 \text{Post}_t + \delta*(\text{D}_i \times \text{Post}_t) + \epsilon_{it}
+<p><span class="math display">\[Y_{it} = \alpha + \beta_1 \text{D}_i + \beta_2 \text{Post}_t + \tau*(\text{D}_i \times \text{Post}_t) + \epsilon_{it}
 \]</span></p>
 <p>Kus:</p>
 <ul>
 <li><span class="math inline">\(\alpha\)</span>: Kontrollgrupi keskmine enne sekkumist (<em>Constant</em>).</li>
 <li><span class="math inline">\(\beta_1\)</span>: Gruppidevaheline püsiv erinevus (<em>Treatment Group Effect</em>).</li>
 <li><span class="math inline">\(\beta_2\)</span>: Ajaline trend, mis on ühine mõlemale grupile (<em>Time Trend</em>).</li>
-<li>** <span class="math inline">\(\delta_{DiD}\)</span> **: Põhjuslik mõju ehk huvipakkuv parameeter (ATT). See näitab lisandumist tulemuses, mis tekib ainult osalejatel pärast sekkumist.</li>
+<li>** <span class="math inline">\(\tau_{DiD}\)</span> **: Põhjuslik mõju ehk huvipakkuv parameeter (ATT). See näitab lisandumist tulemuses, mis tekib ainult osalejatel pärast sekkumist.</li>
 </ul>
 <p>Pangem tähele, et DiD meetod leiab mõju osalejate jaoks (ATT - <em>Average Treatment Effect on the Treated</em>).</p>
 </section>
 <section id="paralleelse-trendi-eeldus-ja-att" class="level3">
 <h3 class="anchored" data-anchor-id="paralleelse-trendi-eeldus-ja-att">Paralleelse trendi eeldus ja ATT</h3>
 <p>DiD meetodi kehtivus sõltub <strong>paralleelse trendi eeldusest</strong> (<em>Parallel trends assumption</em>). Eeldus väidab, et sekkumise puudumisel oleks osalusrühma keskmine tulemus muutunud ajas samamoodi nagu võrdlusrühmal.</p>
-<p>Matemaatiliselt (kasutades potentsiaalseid tulemusi <span class="math inline">\(Y^0\)</span>):</p>
+<p>Matemaatiliselt (kasutades potentsiaalseid tulemusi <span class="math inline">\(Y(0)\)</span>):</p>
 <p><span class="math display">\[
-E[Y^0_{t=1} - Y^0_{t=0} | D=1] = E[Y^0_{t=1} - Y^0_{t=0} | D=0]
+E[Y_{1}(0) - Y_{0}(0) | D=1] = E[Y_{1}(0) - Y_{0}(0) | D=0]
 \]</span></p>
 <p>Kuidas see eeldus tagab, et DiD arvutus annab meile ATT hinnangu? Vaatame seda korra matemaatiliselt.</p>
 <p>Meie tegelik eesmärk on leida keskmine mõju osalejatele (ATT) ehk mis oleks meetme mõju (st potentsiaalsete tulemuste erinevus) peale meetme toimumist (ajahetkel <span class="math inline">\(t = 1\)</span>):</p>
-<p><span class="math display">\[ATT = E[Y^1_{t=1} - Y^0_{t=1} | D=1] \]</span> Kuna <span class="math inline">\(Y^0_{t=1}\)</span> (osalejate tulemus ilma sekkumiseta) ei ole vaadeldav, siis kasutame paralleelse trendi eeldust selle asendamiseks. Teeme selle läbi samm-haaval. Vaata selgitusi peale valemit.</p>
-<p><span class="math display">\[\begin{aligned}ATT &amp; = E[Y^1_{t=1} - Y^0_{t=1} | D=1] \\
-\text(1) &amp; = E[Y^1_{t=1}|D=1] -E[Y^0_{t=1} | D=1]  \\
-\text(2) &amp; = E[Y^1_{t=1}|D=1] -E[Y^0_{t=1} | D=1] + \underbrace{E[Y^0_{t=0} | D=1] - E[Y^0_{t=0} | D=1]}_{\text{Liidame ja lahutame}} \\
-\text(3) &amp; = \underbrace{E[Y^1_{t=1}|D=1] - E[Y^0_{t=0} | D=1]}_{\text{Tegelik muutus}} - \underbrace{(E[Y^0_{t=1} | D=1] - E[Y^0_{t=0} | D=1])}_{\text{Muutus ilma meetmeta}} \\
-\text(4) &amp; = E[Y^1_{t=1}|D=1] - E[Y^0_{t=0} | D=1] - \underbrace{(E[Y^0_{t=1} | D=0] - E[Y^0_{t=0} | D=0])}_{\text{Paralleelse trendi eeldus}} \\
-\text(5) &amp; = E[Y_{t=1}|D=1] - E[Y_{t=0} | D=1] - (E[Y_{t=1} | D=0] - E[Y_{t=0} | D=0])
+<p><span class="math display">\[ATT = E[Y_{1}(1) - Y_{1}(0) | D=1] \]</span> Kuna <span class="math inline">\(Y^0_{1}\)</span> (osalejate tulemus ilma sekkumiseta ajahetkel <span class="math inline">\(t=1\)</span>) ei ole vaadeldav, siis kasutame paralleelse trendi eeldust selle asendamiseks. Teeme selle läbi samm-haaval. Vaata selgitusi peale valemit.</p>
+<p><span class="math display">\[\begin{aligned}ATT &amp; = E[Y_{1}(1) - Y_{1}(0) | D=1] \\
+\text(1) &amp; = E[Y_{1}(1) |D=1] -E[Y_{1}(0) | D=1]  \\
+\text(2) &amp; = E[Y_{1}(1) |D=1] -E[Y_{1}(0) | D=1] + \underbrace{E[Y_{0}(0) | D=1] - E[Y_{0}(0) | D=1]}_{\text{Liidame ja lahutame}} \\
+\text(3) &amp; = \underbrace{E[Y_{1}(1)|D=1] - E[Y_{0}(0) | D=1]}_{\text{Tegelik muutus}} - \underbrace{(E[Y_{1}(0) | D=1] - E[Y_{0}(0) | D=1])}_{\text{Muutus ilma meetmeta}} \\
+\text(4) &amp; = E[Y_{1}(1) |D=1] - E[Y_{0}(0) | D=1] - \underbrace{(E[Y_{1}(0) | D=0] - E[Y_{0}(0) | D=0])}_{\text{Paralleelse trendi eeldus}} \\
+\text(5) &amp; = E[Y_{1}|D=1] - E[Y_{0} | D=1] - (E[Y_{1} | D=0] - E[Y_{0} | D=0])
 \end{aligned}
 \]</span></p>
-<p>Rida (1) on see, mis meid tegelikult huvitab ja kirjutame selle lihtsalt pikemalt lahti. Real (2) liidame ja lahutame potentsiaalse tulemuse enne meedet osalusrühma seas. Sisuliselt liidame nulli. Real (3) muudame lihtsat liidetavate järjekorda. Esimene liige on nüüd tegelik muutus osalejatel: <span class="math inline">\(E[Y^1_{t=1} | D=1] - E[Y^0_{t=0} | D=1]\)</span> ja teine liige on muutus osalejatel, kui sekkumist poleks olnud. Nüüd toome sisse paralleelse trendi eelduse. Eelduse kohaselt on muutus osalejate seas võrdne muutusega võrdlusrühma seas (rida (4) teine pool). Viimaks asendame potentsiaalsed tulemused tegelike väärtustega ja saamegi meie DiD hinnangu.</p>
+<p>Rida (1) on see, mis meid tegelikult huvitab ja kirjutame selle lihtsalt pikemalt lahti. Real (2) liidame ja lahutame potentsiaalse tulemuse enne meedet osalusrühma seas. Sisuliselt liidame nulli. Real (3) muudame lihtsat liidetavate järjekorda. Esimene liige on nüüd tegelik muutus osalejatel: <span class="math inline">\(E[Y_{1}(1) | D=1] - E[Y_{0}(0) | D=1]\)</span> ja teine liige on muutus osalejatel, kui sekkumist poleks olnud. Nüüd toome sisse paralleelse trendi eelduse. Eelduse kohaselt on muutus osalejate seas võrdne muutusega võrdlusrühma seas (rida (4) teine pool). Viimaks asendame potentsiaalsed tulemused tegelike väärtustega ja saamegi meie DiD hinnangu.</p>
 <p>Seega, kui on täidetud paralleelse trendi eeldus, siis annab taoline arvutus meile mõju osalejate jaoks:</p>
 <p><span class="math display">\[
 ATT = (\text{Osalusrühma muutus}) - (\text{Võrdlusrühma muutus})
@@ -461,7 +467,7 @@ ATT = (\text{Osalusrühma muutus}) - (\text{Võrdlusrühma muutus})
 <h3 class="anchored" data-anchor-id="kahesuunaline-fikseeritud-efektide-mudel-twfe">Kahesuunaline fikseeritud efektide mudel (TWFE)</h3>
 <p>Kui andmed on paneelkujul, st me jälgime palju objekte eri ajahetkedel, kasutatakse lineaarset paneelandmete fikseeritud efektidega mudelit - TWFE mudel (<em>Two-way Fixed Effects model</em>). See on ka 2x2 DiD disaini üldistus, mis lubab, et meil toimuda meetmes osalemine erinevatel ajahetkedel. Näiteks mõned ettevõtted saavad toetust ühel aastal, järgmised teisel aastal jne. Sellisel juhul <span class="math inline">\(D\)</span> väärtus objekti jaoks sõltub ajahetkest ja tähistame seda <span class="math inline">\(D_{it}\)</span>.</p>
 <p><span class="math display">\[
-Y_{it} = \alpha_i + \gamma_t + \delta D_{it} + \mathbf{X}_{it}\beta + \epsilon_{it}
+Y_{it} = \alpha_i + \gamma_t + \tau D_{it} + \mathbf{X}_{it}\beta + \epsilon_{it}
 \]</span></p>
 <p>Kus:</p>
 <ul>
@@ -469,7 +475,7 @@ Y_{it} = \alpha_i + \gamma_t + \delta D_{it} + \mathbf{X}_{it}\beta + \epsilon_{
 <li><span class="math inline">\(\alpha_i\)</span> (<em>Unit Fixed Effects</em>): objektispetsiifiline fikseeritud efekt. See kontrollib kõiki tegureid, mis on objektile <span class="math inline">\(i\)</span> omased ja ajas ei muutu (nt asukoht, kultuur, geneetika). Asendab ülal olnud <span class="math inline">\(\text{D}_i\)</span> muutujat.</li>
 <li><span class="math inline">\(\gamma_t\)</span> (<em>Time Fixed Effects</em>): ajaspetsiifiline fikseeritud efekt. See kontrollib šokke, mis mõjutavad kõiki objekte antud aastal <span class="math inline">\(t\)</span> ühtemoodi (nt majanduskriis, seadusemuudatused). Asendab ülal <span class="math inline">\(\text{Post}_t\)</span> muutujat.</li>
 <li><span class="math inline">\(D_{it}\)</span> (Treatment Indicator): Binaarne muutuja, mis on 1, kui objekt <span class="math inline">\(i\)</span> on ajal <span class="math inline">\(t\)</span> sekkumise all. Näiteks kui ettevõtte sai toetust 2020. aastal, siis selle ettevõtte jaoks on see muutuja null enne 2020. aastat ja üks 2020. aastal ja edasi.</li>
-<li><span class="math inline">\(\delta\)</span>: ATT hinnang (eeldusel, et mõju on ajas homogeenne).</li>
+<li><span class="math inline">\(\tau\)</span>: ATT hinnang (eeldusel, et mõju on ajas homogeenne).</li>
 <li><span class="math inline">\(\mathbf{X}_{it}\)</span>: Muud ajas muutuvad ja objektide vahel erinevad selgitavad tunnused.</li>
 </ul>
 <p>See mudel eeldab, et mõju avaldub meetme aastal ja on pärast seda püsiv. Kui mõju tegelikult ajas muutub (näiteks alguses on väike, pärast kasvab), siis ülaltoodud mudel seda ei võimalda leida. Selleks, et näidata ajas toimuvat muutust, kasutatakse dünaamilist mudelit.</p>
@@ -526,26 +532,26 @@ H_1: \text{vähemalt üks  } \beta_k \neq 0, \qquad k &lt; -1.
 <p>Selle lubamiseks kasutatakse tänapäeval paindlikumaid mudeleid.</p>
 <p>Tavaline kahesuunaliste fikseeritud efektidega (TWFE) DiD mudel on</p>
 <p><span class="math display">\[
-Y_{it}=\alpha_i+\gamma_t+\delta D_{it}+\varepsilon_{it}.
+Y_{it}=\alpha_i+\gamma_t+\tau D_{it}+\varepsilon_{it}.
 \]</span></p>
-<p>Üks kordaja <span class="math inline">\(\delta\)</span> püüab kokku võtta kõik kohordi- ja ajaspetsiifilised mõjud. TWFE kordaja on tegelikult kõigi erinevate 2×2 DiD võrdluste kaalutud keskmine.</p>
+<p>Üks kordaja <span class="math inline">\(\tau\)</span> püüab kokku võtta kõik kohordi- ja ajaspetsiifilised mõjud. TWFE kordaja on tegelikult kõigi erinevate 2×2 DiD võrdluste kaalutud keskmine.</p>
 <!-- TOOD:! Lisada siia valem TWFE kui 2x2 keskmine -->
 <p>Erineval ajal toimunud sekkumiste korral võib TWFE kasutada juba varem koolitust saanud inimesi hiljem koolitatute võrdlusrühmana. Kui varasema kohordi palk on koolituse mõjul juba muutunud ja see mõju kasvab või kahaneb ajas, siis ei ole see enam sobiv võrdlusrühm. Seetõttu ei pruugi TWFE kordaja olla soovitud keskmine ATT, isegi kui paralleelsete trendide eeldus peab paika.</p>
 <p>Tavaline <strong>TWFE sündmusuuring</strong> (<em>event-study</em>) lisab eraldi kordajad meetmest möödunud aastatele:</p>
 <p><span class="math display">\[
 Y_{it}=\alpha_i+\gamma_t+\sum_{k\neq -1}\beta_k\mathbf{1}(t-G_i=k)+\varepsilon_{it},
 \]</span></p>
-<p>kus <span class="math inline">\(G_i\)</span> on koolituse algusaasta, <span class="math inline">\(k=t-G_i\)</span> on sündmusaeg ja <span class="math inline">\(k=-1\)</span> on võrdlusperiood; mitte kunagi mitteosalejate sündmusaja indikaatorid on nullid. See lubab mõjul ajas muutuda, kuid <strong>ei lahenda automaatselt eri kohortide heterogeensete mõjude probleemi</strong>.</p>
+<p>kus <span class="math inline">\(G_i\)</span> on koolituse algusaasta, <span class="math inline">\(k=t-G_i\)</span> on sündmusaeg ja <span class="math inline">\(k=-1\)</span> on võrdlusperiood; mitte kunagi mitteosalejate sündmusaja indikaatorid on nullid. See lubab mõjul ajas muutuda, kuid ei lahenda automaatselt eri kohortide heterogeensete mõjude probleemi.</p>
 <section id="sunabrahami-meetodi-põhimõte" class="level4">
 <h4 class="anchored" data-anchor-id="sunabrahami-meetodi-põhimõte">Sun–Abrahami meetodi põhimõte</h4>
 <p>Sun–Abraham (2021) hindab <em>kohordi ja sündmusaja</em> mõjud eraldi ning liidab need alles seejärel dünaamiliseks keskmiseks. Defineerime</p>
 <p><span class="math display">\[
-\delta_{g,k} = CATT_{g,k}=E[Y_{i,g+k}^1-Y_{i,g+k}^0\mid G_i=g],\qquad k\geq 0.
+\tau_{g,k} = CATT_{g,k}=E[Y_{i,g+k}^1-Y_{i,g+k}^0\mid G_i=g],\qquad k\geq 0.
 \]</span></p>
 <p>Siin <span class="math inline">\(CATT_{2010,1}\)</span> on näiteks 2010. aastal koolitatute keskmine mõju 2011. aastal. Lihtsustatud kohordispetsiifiliste indikaatoritega mudel on</p>
 <p><span class="math display">\[
 Y_{it}=\alpha_i+\gamma_t+
-\sum_g\sum_{k\neq -1}\delta_{g,k}
+\sum_g\sum_{k\neq -1}\tau_{g,k}
 \mathbf{1}(G_i=g)\mathbf{1}(t-g=k)+\varepsilon_{it}.
 \]</span></p>
 <p>See tähendab, et iga osalusgrupi kohordi jaoks teeme eraldi indikaatormuutujad enne ja pärast meedet ning paneme need mudelisse. Seega tuleb üsna palju tunnuseid mudelisse.</p>
@@ -567,7 +573,7 @@ ATT(g,t)=E[Y_{it}^1-Y_{it}^0\mid G_i=g],\quad t\geq g.
 <p><span class="math display">\[
 ATT(g,t)=E[Y_t-Y_{g-1}\mid G=g] -E[Y_t-Y_{g-1}\mid G=\infty].
 \]</span></p>
-<p>Näiteks, kui 2010. aasta koolituskohordi palk tõusis 2009. ja 2011. aasta vahel 900 eurot ning koolituses mitte kunagi osalenutel 500 eurot, siis <span class="math inline">\(ATT(2010,2011)=400\)</span> eurot. Oluline on kasutada <strong>sama lähteperioodi</strong> mõlema rühma jaoks.</p>
+<p>Näiteks, kui 2010. aasta koolituskohordi palk tõusis 2009. ja 2011. aasta vahel 900 eurot ning koolituses mitte kunagi osalenutel 500 eurot, siis <span class="math inline">\(ATT(2010,2011)=400\)</span> eurot. Oluline on kasutada sama lähteperioodi mõlema rühma jaoks.</p>
 <p>Pärast <span class="math inline">\(ATT(g,t)\)</span> hinnangute leidmist võib arvutada erinevaid kokkuvõtteid:</p>
 <p><span class="math display">\[
 \underbrace{ATT^{CS}_k=\sum_{g\in\mathcal G_k}w_{g,k}ATT(g,g+k)}_{\text{dünaamiline mõju}},
@@ -602,7 +608,7 @@ ATT(g,t)=E[Y_t-Y_{g-1}\mid G=g] -E[Y_t-Y_{g-1}\mid G=\infty].
 <tbody>
 <tr class="odd">
 <td style="text-align: left;"><strong>Tavaline DiD (TWFE)</strong></td>
-<td style="text-align: left;">Üks kordaja <span class="math inline">\(\delta\)</span></td>
+<td style="text-align: left;">Üks kordaja <span class="math inline">\(\tau\)</span></td>
 <td style="text-align: left;">Paralleelsed trendid; ’staggered-disain’is ATT tõlgendamiseks täiendavad piirangud mõjudele</td>
 <td style="text-align: left;">Lihtne arvutada ja selgitada</td>
 <td style="text-align: left;">2×2 disain või põhjendatult homogeenne mõju</td>
@@ -684,7 +690,7 @@ ATT(g,t)=E[Y_t-Y_{g-1}\mid G=g] -E[Y_t-Y_{g-1}\mid G=\infty].
 <section id="näide-tööturukoolituse-mõju-kohta" class="level2" data-number="5.3">
 <h2 data-number="5.3" class="anchored" data-anchor-id="näide-tööturukoolituse-mõju-kohta"><span class="header-section-number">5.3</span> Näide tööturukoolituse mõju kohta</h2>
 <p>Kasutame näitena anonümiseeritud andmeid Poliitikauuringute Keskuse Praxis raportist Leetmaa, Võrk, Kupts, Kirss (2015) „Programmi Täiskasvanute tööalane koolitus ja arendustegevused võrdlusrühmapõhine mõju hindamine“ <a href="https://www.praxis.ee/tood/programmi-taiskasvanute-tooalane-koolitus-ja-arendustegevused-moju-hindamine/" class="uri">https://www.praxis.ee/tood/programmi-taiskasvanute-tooalane-koolitus-ja-arendustegevused-moju-hindamine/</a></p>
-<p>Andmestik on pisut hägustatud, mistõttu päris samu punkthinnanguid ei saa, mis algses uuringus.</p>
+<p>Andmestik on hägustatud, mistõttu samu punkthinnanguid ei saa, mis algses uuringus.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(coefplot)</span>
@@ -745,10 +751,6 @@ ATT(g,t)=E[Y_t-Y_{g-1}\mid G=g] -E[Y_t-Y_{g-1}\mid G=\infty].
 <tr class="even">
 <td><code>seisund</code></td>
 <td>Seisund koolitusse minemisel: 1 – töötav; 2 – mitteaktiivne; 3 – töötu</td>
-</tr>
-<tr class="odd">
-<td><code>kulu</code></td>
-<td>Koolituse kulu eurodes osaleja kohta</td>
 </tr>
 </tbody>
 </table>
@@ -1395,9 +1397,7 @@ Estimation Method:  Doubly Robust</code></pre>
 </div>
 <p><code>att_gt()</code> hindab mõju eraldi iga meetme osaleva kohordi ja kalendriaasta kombinatsiooni jaoks. Näiteks saab 2010. aastal koolitatud rühmal olla 2011. aastal ühesugune mõju ja 2012. aastal teistsugune mõju. Kontrollrühmaks määrame siin selgelt <code>nevertreated</code>, st inimesed, kes ei saanud koolitust ühelgi vaatlusperioodil.</p>
 <p>Selline ülesehitus väldib vajadust suruda kogu informatsioon kohe ühte TWFE koefitsienti. Meetod teeb esmalt sobivad 2×2 DiD võrdlused ja alles seejärel agregeerib need vastavalt uurimisküsimusele. <code>est_method = "dr"</code> kasutab doubly robust DiD hinnangut; kuna <code>xformla = ~ 1</code>, ei lisa me selles etapis uusi selgitavaid tegureid.</p>
-<ol start="2010" type="1">
-<li>aastal koolitust saanud kohordi puhul on mõju alates 2011. aastast selgelt positiivne: hinnangud on ligikaudu 0,512, 0,760 ja 0,681 tuhat eurot aastatel 2011–2013. 2011. aastal koolitust saanud kohordi hinnangud on aga väiksemad ja simuleeritud usaldusvahemiku järgi statistiliselt ebaolulised (välja arvatud 2012 aasta mõju 0.410, mis on statistiliselt oluline 0.05 olulisuse nivool).</li>
-</ol>
+<p>Kohordi puhul, kes said 2010. aastal koolitust, on mõju alates 2011. aastast selgelt positiivne: hinnangud on ligikaudu 0,512, 0,760 ja 0,681 tuhat eurot aastatel 2011–2013. 2011. aastal koolitust saanud kohordi hinnangud on aga väiksemad ja simuleeritud usaldusvahemiku järgi statistiliselt ebaolulised (välja arvatud 2012 aasta mõju 0.410, mis on statistiliselt oluline 0.05 olulisuse nivool).</p>
 <p>Paralleelsete trendide ühise pre-testi p-väärtus on umbes 0,33, mistõttu andmed ei anna põhjust paralleelsete trendide eeldust enne meedet tagasi lükata.</p>
 <p><strong>Keskmine efekt</strong></p>
 <div class="cell">
@@ -1505,7 +1505,7 @@ Estimation Method:  Doubly Robust</code></pre>
 <h3 class="anchored" data-anchor-id="viited">Viited:</h3>
 <p>Callaway, Brantly and Pedro H.C. Sant’Anna. “Difference-in-Differences with Multiple Time Periods.” Journal of Econometrics, Vol. 225, No.&nbsp;2, pp.&nbsp;200-230, 2021. <a href="https://doi.org/10.1016/j.jeconom.2020.12.001" class="uri">https://doi.org/10.1016/j.jeconom.2020.12.001</a></p>
 <p>Liyang Sun, Sarah Abraham, “Estimating dynamic treatment effects in event studies with heterogeneous treatment effects”, Journal of Econometrics, Volume 225, Issue 2, 2021, Pages 175-199, <a href="https://doi.org/10.1016/j.jeconom.2020.09.006" class="uri">https://doi.org/10.1016/j.jeconom.2020.09.006</a></p>
-<p>Lisada viiteid juurde.</p>
+<p><em>TODO:! Lisada algallikate viited juurde</em></p>
 
 
 </section>
@@ -1919,8 +1919,8 @@ Estimation Method:  Doubly Robust</code></pre>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./14-contdid.html" class="pagination-link" aria-label="Erinevuste vahe pideva sekkumise korral">
-        <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Erinevuste vahe pideva sekkumise korral</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./14-contdid.html" class="pagination-link" aria-label="Erinevuste erinevus pideva sekkumise korral">
+        <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Erinevuste erinevus pideva sekkumise korral</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

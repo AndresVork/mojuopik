@@ -215,7 +215,7 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./14-contdid.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Erinevuste vahe pideva sekkumise korral</span></span></a>
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Erinevuste erinevus pideva sekkumise korral</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -263,7 +263,7 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./09-synthdid.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Sünteetiline erinevuste-vahe meetod (SDID)</span></span></a>
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Sünteetiline erinevuste-erinevuse meetod (SDID)</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -302,25 +302,31 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./12-dml.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Kahekordne masinõpe (DML)</span></span></a>
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Kahekordne masinõpe (DML) üldisemalt</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./20-bayes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Bayesi meetodid mõju hindamisel</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./eesti_mojuhindamised.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Eestis tehtud põhjusliku mõju hindamise uuringud</span></span></a>
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Eestis tehtud põhjusliku mõju hindamise uuringud</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./pohimoistedkordamiseks.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Põhimõisted eksamiks kordamiseks</span></span></a>
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Põhimõisted eksamiks kordamiseks</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./lisa_eis_ettevotlusmeetmete_mojuhindamine.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Ettevõtlusmeetmete mõju hindamise näiteid</span></span></a>
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">Ettevõtlusmeetmete mõju hindamise näiteid</span></span></a>
   </div>
 </li>
       </ul>
@@ -373,7 +379,7 @@ window.Quarto = {
   <li><a href="#jääkide-meetod-iv-kontekstis" id="toc-jääkide-meetod-iv-kontekstis" class="nav-link" data-scroll-target="#jääkide-meetod-iv-kontekstis">Jääkide meetod IV-kontekstis</a></li>
   <li><a href="#millal-kasutada-lassoga-iv-lähenemist" id="toc-millal-kasutada-lassoga-iv-lähenemist" class="nav-link" data-scroll-target="#millal-kasutada-lassoga-iv-lähenemist">Millal kasutada LASSOga IV-lähenemist</a></li>
   </ul></li>
-  <li><a href="#double-machine-learning-ja-laiendused" id="toc-double-machine-learning-ja-laiendused" class="nav-link" data-scroll-target="#double-machine-learning-ja-laiendused"><span class="header-section-number">17.13</span> Double machine learning ja laiendused</a>
+  <li><a href="#lasso-kui-kahekordne-masinõppe-meetod" id="toc-lasso-kui-kahekordne-masinõppe-meetod" class="nav-link" data-scroll-target="#lasso-kui-kahekordne-masinõppe-meetod"><span class="header-section-number">17.13</span> LASSO kui kahekordne masinõppe meetod</a>
   <ul class="collapse">
   <li><a href="#praktilised-soovitused-lasso-kasutamiseks-mõju-hindamisel" id="toc-praktilised-soovitused-lasso-kasutamiseks-mõju-hindamisel" class="nav-link" data-scroll-target="#praktilised-soovitused-lasso-kasutamiseks-mõju-hindamisel">Praktilised soovitused LASSO kasutamiseks mõju hindamisel</a></li>
   </ul></li>
@@ -412,7 +418,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Muudetud</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">26/11/2026</p>
+      <p class="date-modified">11/12/2026</p>
     </div>
   </div>
     
@@ -661,7 +667,7 @@ Y_i = \alpha D_i + X_i'\beta + u_i,
 <p>See tähendab, et oleme eemaldanud (<em>partial out</em>) <span class="math inline">\(X\)</span>-de mõju nii tulemusest kui meetmest ja hindame seejärel seost nende jääkide vahel.</p>
 <p>Mõju hindamisel eeldame endiselt tinglikku sõltumatust (CIA)</p>
 <p><span class="math display">\[
-(Y^0_i, Y^1_i) \perp D_i \mid X_i
+(Y_i(0), Y_i(1)) \perp D_i \mid X_i
 \]</span> Kui see eeldus kehtib, siis on meetme keskmine mõju identifitseeritud mudelis</p>
 <p><span class="math display">\[
 Y_i = \alpha D_i + X_i'\beta + u_i
@@ -777,15 +783,15 @@ Y_i = \alpha D_i + X_i'\beta + u_i
 </section>
 <section id="jääkide-meetod-iv-kontekstis" class="level3">
 <h3 class="anchored" data-anchor-id="jääkide-meetod-iv-kontekstis">Jääkide meetod IV-kontekstis</h3>
-<p>LASSOga IV-metoodika põhineb jääkide ideel, mida vaatasime eelnevalt, kuid nüüd rakendame seda nii <span class="math inline">\(Y\)</span>, $D kui ka <span class="math inline">\(Z\)</span> suhtes.</p>
+<p>LASSOga IV-metoodika põhineb jääkide ideel, mida vaatasime eelnevalt, kuid nüüd rakendame seda nii <span class="math inline">\(Y\)</span>, <span class="math inline">\(D\)</span> kui ka <span class="math inline">\(Z\)</span> suhtes.</p>
 <p>Üldised sammud:</p>
 <ol type="1">
 <li>Leia post-LASSOga jääkliikmed <span class="math inline">\(Y\)</span> seosest <span class="math inline">\(X\)</span> suhtes:</li>
 </ol>
-<p><span class="math display">\[\hat{m}_Y(X_i) = \hat{\mathbb{E}}[Y_i \mid X_i], \quad rY_i = Y_i - \hat{m}_Y(X_i)\]</span> 2. Leia post-LASSOga jääkliikmed (D) seosest (X) suhtes:</p>
-<p><span class="math display">\[ \hat{m}_D(X_i) = \hat{\mathbb{E}}[D_i \mid X_i], \quad rD_i = D_i - \hat{m}_D(X_i)\]</span> 3. Leia LASSOga jääkliikmed (Z) seosest (X) suhtes:</p>
+<p><span class="math display">\[\hat{m}_Y(X_i) = \hat{\mathbb{E}}[Y_i \mid X_i], \quad rY_i = Y_i - \hat{m}_Y(X_i)\]</span> 2. Leia post-LASSOga jääkliikmed <span class="math inline">\(D\)</span> seosest <span class="math inline">\(X\)</span> suhtes:</p>
+<p><span class="math display">\[ \hat{m}_D(X_i) = \hat{\mathbb{E}}[D_i \mid X_i], \quad rD_i = D_i - \hat{m}_D(X_i)\]</span> 3. Leia LASSOga jääkliikmed <span class="math inline">\(Z\)</span> seosest <span class="math inline">\(X\)</span> suhtes:</p>
 <p><span class="math display">\[ \hat{m}_Z(X_i) = \hat{\mathbb{E}}[Z_i \mid X_i], \quad rZ_i = Z_i - \hat{m}_Z(X_i)\]</span></p>
-<p>Kui instrumente on mitu, tehakse see iga Z jaoks eraldi.</p>
+<p>Kui instrumente on mitu, tehakse see iga <span class="math inline">\(Z\)</span> jaoks eraldi.</p>
 <ol start="4" type="1">
 <li>Rakenda IV regressioonimudelit jääkide vahel. Kahesammulisena tehes oleks see järgmine: (päriselt teeb arvuti selle maatriksarvutusena korraga)</li>
 </ol>
@@ -801,25 +807,24 @@ Y_i = \alpha D_i + X_i'\beta + u_i
 <h3 class="anchored" data-anchor-id="millal-kasutada-lassoga-iv-lähenemist">Millal kasutada LASSOga IV-lähenemist</h3>
 <p>LASSOga IV-lähenemine sobib eriti siis, kui:</p>
 <ul>
-<li>instrumente ja kontrollmuutujaidon palju, sh paljud võimalikud interaktsioonid ja polünoomid;</li>
+<li>instrumente ja kontrollmuutujaid on palju, sh paljud võimalikud interaktsioonid ja polünoomid;</li>
 <li>eeldame, et tegelik „tõeline“ mudel on hõre (<em>sparse</em>), st vaid väike osa tunnustest omab olulist mõju;</li>
 <li>soovime teha põhjuslikku järeldamist, mitte leida prognoosimudelit.</li>
 </ul>
-<p>Oluline on:</p>
+<p>Oluline on sellisel juhul:</p>
 <ul>
-<li>kasutada teooriapõhist <span class="math inline">\(\lambda\)</span> valikut (mis ongi Ri käsu <code>rlasso</code> vaikeseaded),</li>
-<li>kontrollida instrumentide tugevust (esimese sammu F-statistika jmt),</li>
-<li>mitte tugineda ainult CV-põhisele glmnet-LASSOle, kui eesmärk on põhjuslik mõju.</li>
+<li>kasutada pigem teooriapõhist <span class="math inline">\(\lambda\)</span> valikut (mis ongi Ri käsu <code>rlasso</code> vaikeseaded),</li>
+<li>kontrollida instrumentide tugevust (esimese sammu F-statistik jmt).</li>
 </ul>
 </section>
 </section>
-<section id="double-machine-learning-ja-laiendused" class="level2" data-number="17.13">
-<h2 data-number="17.13" class="anchored" data-anchor-id="double-machine-learning-ja-laiendused"><span class="header-section-number">17.13</span> Double machine learning ja laiendused</h2>
-<p>Jääkide meetod ja topeltvalik on erijuhud üldisemast <strong>double machine learning</strong> (DML) raamistikust, kus:</p>
+<section id="lasso-kui-kahekordne-masinõppe-meetod" class="level2" data-number="17.13">
+<h2 data-number="17.13" class="anchored" data-anchor-id="lasso-kui-kahekordne-masinõppe-meetod"><span class="header-section-number">17.13</span> LASSO kui kahekordne masinõppe meetod</h2>
+<p>Jääkide meetod ja topeltvalik on erijuhud üldisemast kahekordsest masinõppe raamistikust (double machine learning, DML), kus:</p>
 <ul>
 <li><span class="math inline">\(Y\)</span> ja <span class="math inline">\(D\)</span> seosed <span class="math inline">\(X\)</span>-dega modelleeritakse masinõppega (LASSO, juhumetsad, boosting, närvivõrgud),</li>
 <li>meetme mõju hinnatakse seejärel regressiooniga jääkide vahel,</li>
-<li>andmed jagatakse sageli osadeks, et vähendada üle-sobitamise nihet (cross-fitting).</li>
+<li>andmed jagatakse sageli osadeks, et vähendada üle-sobitamise nihet (<em>cross-fitting</em>).</li>
 </ul>
 <p>Üldine idee:</p>
 <ol type="1">
@@ -854,7 +859,7 @@ Y_i = \alpha D_i + X_i'\beta + u_i
 <ul>
 <li>jääkide meetodit <em>(partialling out</em>),</li>
 <li>topeltvalikut (<em>double selection</em>),</li>
-<li>või jääkide meetodit instrumentmuutuja jaoks (<code>rlassoIV</code>).</li>
+<li>või vajadusel jääkide meetodit instrumentmuutuja jaoks (<code>rlassoIV</code>).</li>
 </ul></li>
 </ul></li>
 <li><p>Jääkide meetod:</p>
@@ -889,27 +894,29 @@ Y_i = \alpha D_i + X_i'\beta + u_i
 </section>
 <section id="lassoga-prognoosimine" class="level3">
 <h3 class="anchored" data-anchor-id="lassoga-prognoosimine">LASSOga prognoosimine</h3>
-<p>Analüüsime tööpoliitika meetme mõju inimese palgale.</p>
+<p>Analüüsime tööpoliitika meetme mõju töötu olnud inimese palgale. Kasutame selleks kunstlikke andmeid</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">load</span>(<span class="fu">url</span>(<span class="st">"http://kodu.ut.ee/~avork/files/oppetoo/pohjustagajarg/atp.RData"</span>))</span></code></pre></div><button title="Kopeeri lõikelauale" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">load</span>(<span class="fu">url</span>(<span class="st">"http://kodu.ut.ee/~avork/files/oppetoo/pohjustagajarg/atpml.RData"</span>))</span></code></pre></div><button title="Kopeeri lõikelauale" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Teeme andmemaatriksid</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">#sõltuvad tunnused</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>employed <span class="ot">&lt;-</span> atp<span class="sc">$</span>employed24</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>wage <span class="ot">&lt;-</span> atp<span class="sc">$</span>wage24</span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="co">#Meetme muutuja</span></span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>training <span class="ot">&lt;-</span> atp<span class="sc">$</span>training</span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="co">#selgitavad tunnused</span></span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="co"># workload jääb ka välja, see instrument</span></span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>xw <span class="ot">&lt;-</span> <span class="fu">model.matrix</span>(<span class="sc">~</span> training <span class="sc">+</span> year <span class="sc">+</span> age <span class="sc">+</span> gender <span class="sc">+</span> collar <span class="sc">+</span> immigrant <span class="sc">+</span> rural <span class="sc">+</span> region <span class="sc">+</span> educ <span class="sc">+</span> lastemp <span class="sc">+</span> benefit, <span class="at">data =</span> atp)</span>
-<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="co">#viskame vabaliikme välja, selle paneb mudel is</span></span>
-<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>xw <span class="ot">&lt;-</span> xw[, <span class="fu">colnames</span>(xw) <span class="sc">!=</span> <span class="st">"(Intercept)"</span>, drop <span class="ot">=</span> <span class="cn">FALSE</span>]</span>
-<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="co">#Instrument</span></span>
-<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>workload <span class="ot">&lt;-</span> atp<span class="sc">$</span>workload</span></code></pre></div><button title="Kopeeri lõikelauale" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co">#Hõivatus 24 kuud peale töötuks jäämist</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>employed <span class="ot">&lt;-</span> atp<span class="sc">$</span>employed24</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co">#Palk 24 kuud peale töötuks jäämist</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>wage <span class="ot">&lt;-</span> atp<span class="sc">$</span>wage24</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="co">#Koolituses osalemine töötuse perioodil</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>training <span class="ot">&lt;-</span> atp<span class="sc">$</span>training</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="co">#selgitavad tunnused</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="co"># workload jääb ka välja, seda kasutame hiljem võimaliku instrumendina</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>xw <span class="ot">&lt;-</span> <span class="fu">model.matrix</span>(<span class="sc">~</span> training <span class="sc">+</span> year <span class="sc">+</span> age <span class="sc">+</span> gender <span class="sc">+</span> collar <span class="sc">+</span> immigrant <span class="sc">+</span> rural <span class="sc">+</span> region <span class="sc">+</span> educ <span class="sc">+</span> benefit, <span class="at">data =</span> atp)</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="co">#viskame vabaliikme välja, selle paneb mudel is</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>xw <span class="ot">&lt;-</span> xw[, <span class="fu">colnames</span>(xw) <span class="sc">!=</span> <span class="st">"(Intercept)"</span>, drop <span class="ot">=</span> <span class="cn">FALSE</span>]</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="co">#Instrument</span></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>workload <span class="ot">&lt;-</span> atp<span class="sc">$</span>workload</span></code></pre></div><button title="Kopeeri lõikelauale" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>glmnet() funktsioon sobitab LASSO regressioonimudeli, kui määrata alpha = 1.</p>
 <p>LASSO eri lambda väärtuste korral</p>
@@ -947,64 +954,67 @@ Call:  glmnet(x = xw, y = wage, alpha = 1)
 24  8 17.30  25.300
 25  9 17.48  23.050
 26  9 17.63  21.000
-27 11 17.78  19.140
-28 11 17.97  17.440
-29 11 18.12  15.890
-30 11 18.25  14.480
-31 11 18.36  13.190
-32 11 18.45  12.020
-33 11 18.53  10.950
-34 11 18.59   9.978
-35 11 18.64   9.092
-36 11 18.68   8.284
-37 11 18.72   7.548
-38 11 18.75   6.877
-39 12 18.78   6.266
-40 12 18.80   5.710
-41 12 18.82   5.203
-42 13 18.84   4.740
-43 14 18.86   4.319
-44 15 18.88   3.936
-45 15 18.89   3.586
-46 15 18.91   3.267
-47 16 18.92   2.977
-48 17 18.93   2.713
-49 17 18.95   2.472
-50 17 18.97   2.252
-51 17 18.98   2.052
-52 17 18.99   1.870
-53 17 19.00   1.704
-54 17 19.01   1.552
-55 17 19.01   1.414
-56 17 19.02   1.289
-57 17 19.02   1.174
-58 17 19.03   1.070
-59 17 19.03   0.975
-60 17 19.03   0.888
-61 17 19.03   0.809
-62 17 19.04   0.737
-63 17 19.04   0.672
-64 17 19.04   0.612
-65 18 19.04   0.558
-66 18 19.04   0.508
-67 18 19.04   0.463
-68 18 19.04   0.422
-69 18 19.04   0.384
-70 18 19.04   0.350
-71 18 19.04   0.319
-72 18 19.04   0.291
-73 18 19.04   0.265
-74 18 19.04   0.242
-75 18 19.04   0.220</code></pre>
+27 10 17.77  19.140
+28 10 17.94  17.440
+29 10 18.09  15.890
+30 10 18.21  14.480
+31 10 18.32  13.190
+32 10 18.40  12.020
+33 10 18.47  10.950
+34 10 18.53   9.978
+35 10 18.58   9.092
+36 10 18.62   8.284
+37 10 18.65   7.548
+38 10 18.68   6.877
+39 11 18.70   6.266
+40 11 18.72   5.710
+41 11 18.74   5.203
+42 11 18.76   4.740
+43 12 18.78   4.319
+44 13 18.79   3.936
+45 13 18.81   3.586
+46 14 18.82   3.267
+47 14 18.83   2.977
+48 15 18.84   2.713
+49 15 18.86   2.472
+50 15 18.87   2.252
+51 15 18.89   2.052
+52 15 18.90   1.870
+53 15 18.90   1.704
+54 15 18.91   1.552
+55 15 18.92   1.414
+56 15 18.92   1.289
+57 15 18.92   1.174
+58 15 18.93   1.070
+59 15 18.93   0.975
+60 15 18.93   0.888
+61 15 18.93   0.809
+62 15 18.94   0.737
+63 15 18.94   0.672
+64 15 18.94   0.612
+65 15 18.94   0.558
+66 15 18.94   0.508
+67 15 18.94   0.463
+68 15 18.94   0.422
+69 15 18.94   0.384
+70 15 18.94   0.350
+71 15 18.94   0.319
+72 15 18.94   0.291
+73 15 18.94   0.265</code></pre>
 </div>
 </div>
-<p>Kus - Df - nullist erinevate parameetrite arv (lisaks vabaliikmele) - %Dev - mitu protsenti mudel kirjeldab ära sõltuvas muutujas - valimisisene <span class="math inline">\(R^2\)</span> - Lambda - karistusteguri väärtus</p>
+<p>Kus</p>
+<ul>
+<li>Df - nullist erinevate parameetrite arv (lisaks vabaliikmele)</li>
+<li>%Dev - mitu protsenti mudel kirjeldab ära sõltuvas muutujas - valimisisene <span class="math inline">\(R^2\)</span></li>
+<li>Lambda - karistusteguri väärtus</li>
+</ul>
 <p>Näiteks, vaatame, mis tunnuseid jäid sisse, kui lambda on 8 p</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Kõik kordajad</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">coef</span>(lassomodel, <span class="at">s =</span> lassomodel<span class="sc">$</span>lambda[<span class="dv">8</span>])</span></code></pre></div><button title="Kopeeri lõikelauale" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>19 x 1 sparse Matrix of class "dgCMatrix"
+<pre><code>16 x 1 sparse Matrix of class "dgCMatrix"
                  s=112.0854
 (Intercept)       480.06819
 training            .      
@@ -1021,9 +1031,6 @@ regionGotham        .
 regionMetropolis    .      
 educSecondary       .      
 educTertiary      153.60004
-lastemp1_2          .      
-lastemp2_4          .      
-lastempover4        .      
 benefit            31.41079</code></pre>
 </div>
 </div>
@@ -1040,8 +1047,8 @@ Call:  cv.glmnet(x = xw, y = wage, type.measure = "mse", nfolds = 5,      alpha 
 Measure: Mean-Squared Error 
 
     Lambda Index Measure   SE Nonzero
-min  0.291    72  387299 3330      18
-1se 14.476    30  390594 3009      11</code></pre>
+min  0.265    73  387543 3187      15
+1se 14.476    30  390692 3007      10</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co">#min -  näitab lambdat, kus MSE on miniminaalne  - kõik 18 muutujat jäävad sisse</span></span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="co">#1se -  näitab lambdat, kus MSE ei erine rohkem minimaalsest kui 1 standardviga,  11 muutujat jäävad sisse</span></span></code></pre></div><button title="Kopeeri lõikelauale" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1072,27 +1079,24 @@ min  0.291    72  387299 3330      18
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Kordajad valitud lambda korral</span></span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">coef</span>(cv_model, <span class="at">s =</span> <span class="st">"lambda.1se"</span>), <span class="dv">5</span>)</span></code></pre></div><button title="Kopeeri lõikelauale" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>19 x 1 sparse Matrix of class "dgCMatrix"
+<pre><code>16 x 1 sparse Matrix of class "dgCMatrix"
                  lambda.1se
-(Intercept)       206.79537
-training           91.83401
+(Intercept)       208.96164
+training           92.02629
 year2007            .      
 age3049             .      
-age5064           -31.28077
-gendermale        113.45286
-collarwhite       209.21340
-immigrant1        -86.93322
-rural             -43.18239
+age5064           -31.11709
+gendermale        113.15864
+collarwhite       209.60088
+immigrant1        -86.60321
+rural             -43.22489
 regionBludhaven     .      
 regionCentral       .      
-regionGotham      105.48341
+regionGotham      105.63351
 regionMetropolis    .      
-educSecondary      34.90779
-educTertiary      306.12387
-lastemp1_2          .      
-lastemp2_4         15.53192
-lastempover4        .      
-benefit           157.27243</code></pre>
+educSecondary      35.05679
+educTertiary      306.33896
+benefit           157.31639</code></pre>
 </div>
 </div>
 </section>
@@ -1112,7 +1116,7 @@ benefit           157.27243</code></pre>
 <div class="cell-output cell-output-stdout">
 <pre><code> [1] "training"      "age5064"       "gendermale"    "collarwhite"  
  [5] "immigrant1"    "rural"         "regionGotham"  "educSecondary"
- [9] "educTertiary"  "lastemp2_4"    "benefit"      </code></pre>
+ [9] "educTertiary"  "benefit"      </code></pre>
 </div>
 </div>
 <p>Valem Post-LASSO jaoks</p>
@@ -1121,7 +1125,7 @@ benefit           157.27243</code></pre>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>formula_str <span class="ot">&lt;-</span> <span class="fu">paste</span>(<span class="st">"wage ~"</span>, <span class="fu">paste</span>(selected_vars, <span class="at">collapse =</span> <span class="st">" + "</span>))</span>
 <span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>formula_str</span></code></pre></div><button title="Kopeeri lõikelauale" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] "wage ~ training + age5064 + gendermale + collarwhite + immigrant1 + rural + regionGotham + educSecondary + educTertiary + lastemp2_4 + benefit"</code></pre>
+<pre><code>[1] "wage ~ training + age5064 + gendermale + collarwhite + immigrant1 + rural + regionGotham + educSecondary + educTertiary + benefit"</code></pre>
 </div>
 </div>
 <p>Jätame alles vaid vajalikud tunnused</p>
@@ -1139,48 +1143,46 @@ lm(formula = as.formula(formula_str), data = atp3)
 
 Residuals:
      Min       1Q   Median       3Q      Max 
--1334.70  -495.51   -62.61   493.93  2107.02 
+-1291.25  -503.51   -60.08   495.87  2097.87 
 
 Coefficients:
               Estimate Std. Error t value Pr(&gt;|t|)    
-(Intercept)      98.63      22.59   4.365 1.29e-05 ***
-training        115.92      17.19   6.745 1.65e-11 ***
-age5064         -80.36      18.93  -4.245 2.22e-05 ***
-gendermale      159.35      15.16  10.512  &lt; 2e-16 ***
-collarwhite     203.25      17.35  11.712  &lt; 2e-16 ***
-immigrant1     -135.12      20.95  -6.449 1.20e-10 ***
-rural           -69.96      18.92  -3.698 0.000219 ***
-regionGotham    126.04      15.87   7.943 2.27e-15 ***
-educSecondary   136.42      21.82   6.253 4.27e-10 ***
-educTertiary    405.96      23.28  17.438  &lt; 2e-16 ***
-lastemp2_4       53.25      19.93   2.672 0.007559 ** 
-benefit         172.29      15.65  11.007  &lt; 2e-16 ***
+(Intercept)     106.05      22.43   4.728 2.31e-06 ***
+training        116.58      17.19   6.781 1.29e-11 ***
+age5064         -79.80      18.94  -4.214 2.54e-05 ***
+gendermale      158.34      15.16  10.444  &lt; 2e-16 ***
+collarwhite     204.58      17.35  11.789  &lt; 2e-16 ***
+immigrant1     -133.99      20.96  -6.393 1.72e-10 ***
+rural           -70.10      18.92  -3.704 0.000214 ***
+regionGotham    126.55      15.87   7.973 1.79e-15 ***
+educSecondary   136.93      21.83   6.274 3.73e-10 ***
+educTertiary    406.70      23.29  17.464  &lt; 2e-16 ***
+benefit         172.44      15.66  11.012  &lt; 2e-16 ***
 ---
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 
-Residual standard error: 621.8 on 7128 degrees of freedom
-Multiple R-squared:  0.1889,    Adjusted R-squared:  0.1877 
-F-statistic: 150.9 on 11 and 7128 DF,  p-value: &lt; 2.2e-16</code></pre>
+Residual standard error: 622 on 7129 degrees of freedom
+Multiple R-squared:  0.1881,    Adjusted R-squared:  0.187 
+F-statistic: 165.2 on 10 and 7129 DF,  p-value: &lt; 2.2e-16</code></pre>
 </div>
 </div>
-<p>Näeme, et tööturukoolituses osalemine suurendab töötasu 24 kuud peale töötust 116 eurot.</p>
+<p>Näeme, et tööturukoolituses osalemine suurendab töötasu 24 kuud peale töötust ca 116 eurot.</p>
 <p>LASSO ja post-LASSO hinnangute võrdlemisest on ka kohe näha, kuidas LASSO kordajad on nulli suunas nihkega.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cbind</span>(<span class="st">"LASSO"</span><span class="ot">=</span>lasso_coef[lasso_coef <span class="sc">!=</span> <span class="dv">0</span>], <span class="st">"Post-LASSO"</span> <span class="ot">=</span> <span class="fu">coef</span>(postlassools))</span></code></pre></div><button title="Kopeeri lõikelauale" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>                  LASSO Post-LASSO
-(Intercept)   206.79537   98.62660
-training       91.83401  115.91801
-age5064       -31.28077  -80.35839
-gendermale    113.45286  159.35081
-collarwhite   209.21340  203.25151
-immigrant1    -86.93322 -135.12195
-rural         -43.18239  -69.95690
-regionGotham  105.48341  126.04001
-educSecondary  34.90779  136.41659
-educTertiary  306.12387  405.96396
-lastemp2_4     15.53192   53.25186
-benefit       157.27243  172.29347</code></pre>
+(Intercept)   208.96164  106.05356
+training       92.02629  116.57708
+age5064       -31.11709  -79.79746
+gendermale    113.15864  158.34233
+collarwhite   209.60088  204.57944
+immigrant1    -86.60321 -133.99075
+rural         -43.22489  -70.10248
+regionGotham  105.63351  126.55448
+educSecondary  35.05679  136.92795
+educTertiary  306.33896  406.70183
+benefit       157.31639  172.44432</code></pre>
 </div>
 </div>
 <p>Ülesanne: leidke sarnaselt tööturukoolituse mõju töötamise tõenäosusele 24 kuud peale töötust.</p>
@@ -1201,30 +1203,29 @@ rlasso.formula(formula = wage ~ xw, post = FALSE)
 
 Post-Lasso Estimation:  FALSE 
 
-Total number of variables: 18
-Number of selected variables: 11 
+Total number of variables: 15
+Number of selected variables: 10 
 
 Residuals: 
-    Min      1Q  Median      3Q     Max 
--1219.5  -489.3   -98.3   502.7  2166.2 
+     Min       1Q   Median       3Q      Max 
+-1204.81  -486.65   -99.82   501.72  2161.88 
 
               Estimate
-(Intercept)     194.82
-training         93.58
-age5064         -36.16
-gendermale      119.22
-collarwhite     205.77
-immigrant1      -96.52
-rural           -50.17
-regionGotham    107.54
-educSecondary    49.51
-educTertiary    319.63
-lastemp2_4       19.52
-benefit         159.41
+(Intercept)     196.23
+training         94.14
+age5064         -36.57
+gendermale      119.41
+collarwhite     206.24
+immigrant1      -96.62
+rural           -50.51
+regionGotham    107.99
+educSecondary    50.95
+educTertiary    321.14
+benefit         159.65
 
-Residual standard error: 623.1
-Multiple R-squared:  0.1841
-Adjusted R-squared:  0.1829
+Residual standard error: 623.3
+Multiple R-squared:  0.1838
+Adjusted R-squared:  0.1826
 Joint significance test:
  the sup score statistic for joint significance test is  9031 with a p-value of     0</code></pre>
 </div>
@@ -1240,7 +1241,7 @@ rlasso.formula(formula = wage ~ xw, post = TRUE)
 
 Post-Lasso Estimation:  TRUE 
 
-Total number of variables: 18
+Total number of variables: 15
 Number of selected variables: 8 
 
 Residuals: 
@@ -1270,25 +1271,22 @@ Joint significance test:
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cbind</span>(<span class="fu">coef</span>(lasso.reg), <span class="fu">coef</span>(postlasso.reg))</span></code></pre></div><button title="Kopeeri lõikelauale" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>                      [,1]      [,2]
-(Intercept)      194.81903  188.9117
-training          93.58062  125.0077
+(Intercept)      196.22610  188.9117
+training          94.14544  125.0077
 year2007           0.00000    0.0000
 age3049            0.00000    0.0000
-age5064          -36.15743    0.0000
-gendermale       119.21537  147.9060
-collarwhite      205.76755  221.2547
-immigrant1       -96.51517 -141.2864
-rural            -50.17263  -80.6236
+age5064          -36.57439    0.0000
+gendermale       119.41142  147.9060
+collarwhite      206.23835  221.2547
+immigrant1       -96.62338 -141.2864
+rural            -50.51397  -80.6236
 regionBludhaven    0.00000    0.0000
 regionCentral      0.00000    0.0000
-regionGotham     107.53779  131.2802
+regionGotham     107.99272  131.2802
 regionMetropolis   0.00000    0.0000
-educSecondary     49.51007    0.0000
-educTertiary     319.62981  295.6335
-lastemp1_2         0.00000    0.0000
-lastemp2_4        19.52423    0.0000
-lastempover4       0.00000    0.0000
-benefit          159.40601  172.5891</code></pre>
+educSecondary     50.94792    0.0000
+educTertiary     321.14442  295.6335
+benefit          159.64757  172.5891</code></pre>
 </div>
 </div>
 <p>Võite võrrelda lambdasid. Need on igale muutujale erinevad ning suuremad post-LASSO lähenemise korral.</p>
@@ -1297,24 +1295,21 @@ benefit          159.40601  172.5891</code></pre>
 <span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>                   <span class="st">"postlasso"</span> <span class="ot">=</span> postlasso.reg<span class="sc">$</span>lambda)</span></code></pre></div><button title="Kopeeri lõikelauale" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>                    lasso postlasso
-training         81889.15 179928.58
-year2007         90056.13 198352.36
-age3049          90251.30 198755.02
-age5064          75449.16 166196.56
-gendermale       90019.00 198278.05
-collarwhite      95037.60 209056.71
-immigrant1       63972.47 141250.83
-rural            67723.92 149349.76
-regionBludhaven  44795.82  99024.37
-regionCentral    73807.47 162667.38
-regionGotham     91590.87 201674.36
-regionMetropolis 56564.38 124787.44
-educSecondary    82898.57 182814.56
-educTertiary     93202.51 205135.26
-lastemp1_2       59336.73 130331.68
-lastemp2_4       68593.00 151118.02
-lastempover4     84380.51 185736.65
-benefit          90804.70 199927.19</code></pre>
+training         80723.37 177302.53
+year2007         88761.74 195457.41
+age3049          88947.06 195854.20
+age5064          74386.87 163770.92
+gendermale       88724.70 195384.18
+collarwhite      93660.40 206005.54
+immigrant1       63094.29 139189.28
+rural            66737.57 147170.01
+regionBludhaven  44170.85  97579.11
+regionCentral    72733.19 160293.25
+regionGotham     90274.78 198730.93
+regionMetropolis 55743.33 122966.17
+educSecondary    81710.12 180146.38
+educTertiary     91860.44 202141.31
+benefit          89497.41 197009.25</code></pre>
 </div>
 </div>
 </section>
@@ -1333,7 +1328,7 @@ benefit          90804.70 199927.19</code></pre>
 <pre><code>wage ~ training + year2007 + age3049 + age5064 + gendermale + 
     collarwhite + immigrant1 + rural + regionBludhaven + regionCentral + 
     regionGotham + regionMetropolis + educSecondary + educTertiary + 
-    lastemp1_2 + lastemp2_4 + lastempover4 + benefit</code></pre>
+    benefit</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="co">#OLS kõik koos</span></span>
 <span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>full.fit <span class="ot">=</span> <span class="fu">lm</span>(fmla, <span class="at">data =</span> atp3)</span>
@@ -1346,44 +1341,41 @@ lm(formula = fmla, data = atp3)
 
 Residuals:
      Min       1Q   Median       3Q      Max 
--1351.46  -492.42   -52.65   491.91  2098.51 
+-1303.17  -493.27   -52.63   494.03  2100.70 
 
 Coefficients:
                  Estimate Std. Error t value Pr(&gt;|t|)    
-(Intercept)        19.324     38.888   0.497  0.61926    
-training          115.534     17.195   6.719 1.97e-11 ***
-year2007           -9.366     14.843  -0.631  0.52806    
-age3049           -33.124     18.221  -1.818  0.06911 .  
-age5064          -109.746     23.264  -4.717 2.43e-06 ***
-gendermale        162.399     15.189  10.692  &lt; 2e-16 ***
-collarwhite       203.583     17.600  11.567  &lt; 2e-16 ***
-immigrant1       -105.077     23.151  -4.539 5.75e-06 ***
-rural             -74.538     19.045  -3.914 9.17e-05 ***
-regionBludhaven    88.100     39.775   2.215  0.02680 *  
-regionCentral     106.073     34.697   3.057  0.00224 ** 
-regionGotham      209.808     31.695   6.620 3.86e-11 ***
-regionMetropolis   97.966     37.709   2.598  0.00940 ** 
-educSecondary     138.399     21.867   6.329 2.62e-10 ***
-educTertiary      410.613     23.461  17.502  &lt; 2e-16 ***
-lastemp1_2          3.068     24.286   0.126  0.89947    
-lastemp2_4         62.919     21.891   2.874  0.00406 ** 
-lastempover4       24.778     20.054   1.236  0.21666    
-benefit           176.651     16.055  11.003  &lt; 2e-16 ***
+(Intercept)         27.50      38.67   0.711  0.47694    
+training           116.29      17.20   6.761 1.48e-11 ***
+year2007           -10.14      14.84  -0.683  0.49443    
+age3049            -25.17      17.52  -1.437  0.15087    
+age5064            -98.71      22.00  -4.486 7.37e-06 ***
+gendermale         160.40      15.17  10.573  &lt; 2e-16 ***
+collarwhite        207.91      17.41  11.944  &lt; 2e-16 ***
+immigrant1        -103.22      23.15  -4.458 8.38e-06 ***
+rural              -74.52      19.05  -3.912 9.25e-05 ***
+regionBludhaven     89.59      39.78   2.252  0.02433 *  
+regionCentral      106.03      34.70   3.056  0.00225 ** 
+regionGotham       210.69      31.69   6.648 3.18e-11 ***
+regionMetropolis    98.61      37.71   2.615  0.00894 ** 
+educSecondary      139.80      21.85   6.397 1.68e-10 ***
+educTertiary       411.98      23.45  17.568  &lt; 2e-16 ***
+benefit            178.53      15.97  11.179  &lt; 2e-16 ***
 ---
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 
-Residual standard error: 621.5 on 7121 degrees of freedom
-Multiple R-squared:  0.1905,    Adjusted R-squared:  0.1884 
-F-statistic: 93.07 on 18 and 7121 DF,  p-value: &lt; 2.2e-16</code></pre>
+Residual standard error: 621.7 on 7124 degrees of freedom
+Multiple R-squared:  0.1895,    Adjusted R-squared:  0.1877 
+F-statistic:   111 on 15 and 7124 DF,  p-value: &lt; 2.2e-16</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Eraldi soovi korral</span></span>
 <span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(full.fit)<span class="sc">$</span>coef[<span class="st">"training"</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>]</span></code></pre></div><button title="Kopeeri lõikelauale" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>  Estimate Std. Error 
- 115.53364   17.19528 </code></pre>
+ 116.28678   17.20015 </code></pre>
 </div>
 </div>
-<p>Koolituses osalemine tõstab hilisemat palka 115 eurot</p>
+<p>Koolituses osalemine tõstab hilisemat palka 116 eurot</p>
 </section>
 <section id="jääkliikmete-meetod-olsiga" class="level2" data-number="17.19">
 <h2 data-number="17.19" class="anchored" data-anchor-id="jääkliikmete-meetod-olsiga"><span class="header-section-number">17.19</span> Jääkliikmete meetod OLSiga</h2>
@@ -1424,24 +1416,24 @@ lm(formula = rY ~ rD)
 
 Residuals:
      Min       1Q   Median       3Q      Max 
--1351.46  -492.42   -52.65   491.91  2098.51 
+-1303.17  -493.27   -52.63   494.03  2100.70 
 
 Coefficients:
              Estimate Std. Error t value Pr(&gt;|t|)    
-(Intercept) 1.170e-14  7.346e+00   0.000        1    
-rD          1.155e+02  1.717e+01   6.727 1.87e-11 ***
+(Intercept) 1.544e-14  7.351e+00   0.000        1    
+rD          1.163e+02  1.718e+01   6.767 1.41e-11 ***
 ---
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 
-Residual standard error: 620.8 on 7138 degrees of freedom
-Multiple R-squared:  0.0063,    Adjusted R-squared:  0.00616 
-F-statistic: 45.25 on 1 and 7138 DF,  p-value: 1.867e-11</code></pre>
+Residual standard error: 621.1 on 7138 degrees of freedom
+Multiple R-squared:  0.006375,  Adjusted R-squared:  0.006236 
+F-statistic:  45.8 on 1 and 7138 DF,  p-value: 1.415e-11</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="co">#kompaktselt</span></span>
 <span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(partial.fit.ls)<span class="sc">$</span>coef[<span class="st">"rD"</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>]</span></code></pre></div><button title="Kopeeri lõikelauale" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>  Estimate Std. Error 
- 115.53364   17.17479 </code></pre>
+ 116.28678   17.18327 </code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Täpselt sama, mis oli OLS kõik koos (!)</span></span></code></pre></div><button title="Kopeeri lõikelauale" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
@@ -1495,7 +1487,7 @@ F-statistic: 45.25 on 1 and 7138 DF,  p-value: 1.867e-11</code></pre>
 <pre><code>  gendermale  collarwhite   immigrant1        rural regionGotham educTertiary 
            4            5            6            7           10           13 
      benefit 
-          17 </code></pre>
+          14 </code></pre>
 </div>
 </div>
 <p>Tunnused, mis jäävad teise seosesse.</p>
@@ -1506,7 +1498,7 @@ F-statistic: 45.25 on 1 and 7138 DF,  p-value: 1.867e-11</code></pre>
 <span id="cb54-4"><a href="#cb54-4" aria-hidden="true" tabindex="-1"></a>S2</span></code></pre></div><button title="Kopeeri lõikelauale" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>     age3049 regionGotham educTertiary      benefit 
-           2           10           13           17 </code></pre>
+           2           10           13           14 </code></pre>
 </div>
 </div>
 <p>Leiame ühisosa, need on veeruindeksid X-st</p>
@@ -1514,7 +1506,7 @@ F-statistic: 45.25 on 1 and 7138 DF,  p-value: 1.867e-11</code></pre>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a>S <span class="ot">&lt;-</span> <span class="fu">sort</span>(<span class="fu">unique</span>(<span class="fu">c</span>(S1, S2)))</span>
 <span id="cb56-2"><a href="#cb56-2" aria-hidden="true" tabindex="-1"></a>S</span></code></pre></div><button title="Kopeeri lõikelauale" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1]  2  4  5  6  7 10 13 17</code></pre>
+<pre><code>[1]  2  4  5  6  7 10 13 14</code></pre>
 </div>
 </div>
 <p>Jätame need X-i veerud alles.</p>
@@ -1585,13 +1577,13 @@ F-statistic: 176.5 on 9 and 7130 DF,  p-value: &lt; 2.2e-16</code></pre>
 <p><strong>Leidke ise mõju töötamise tõenäosusele.</strong></p>
 <section id="instrument-muutuja-meetod" class="level3">
 <h3 class="anchored" data-anchor-id="instrument-muutuja-meetod">Instrument-muutuja meetod</h3>
-<p>Kasutame instrumendina tunnust <code>workload</code>, mis iseloomustab Töötukassa konsultandi tööintensiivsust. Mida suurem see on, seda rohkem on ühe konsultandi kohta töötuid ja seda raskem võiks olla inimesel jõuda tööturukoolituseni.</p>
+<p>Kasutame instrumendina tunnust <code>workload</code>, mis iseloomustagu tööturuasutuse konsultandi tööintensiivsust. Mida suurem see on, seda rohkem on ühe konsultandi kohta töötuid ja seda raskem võiks olla inimesel jõuda tööturukoolituseni.</p>
 <p>Kasutame jääkide meetodit. Ühe käsuga teeb selle ära järgmine käsk:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb68"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb68-1"><a href="#cb68-1" aria-hidden="true" tabindex="-1"></a>ivlasso <span class="ot">=</span> <span class="fu">rlassoIV</span>(wage <span class="sc">~</span> training <span class="sc">+</span> year <span class="sc">+</span> age <span class="sc">+</span> gender <span class="sc">+</span> collar <span class="sc">+</span> </span>
-<span id="cb68-2"><a href="#cb68-2" aria-hidden="true" tabindex="-1"></a>                     immigrant <span class="sc">+</span> rural <span class="sc">+</span> region<span class="sc">+</span> educ <span class="sc">+</span> lastemp <span class="sc">+</span> benefit <span class="sc">|</span> </span>
+<span id="cb68-2"><a href="#cb68-2" aria-hidden="true" tabindex="-1"></a>                     immigrant <span class="sc">+</span> rural <span class="sc">+</span> region<span class="sc">+</span> educ <span class="sc">+</span> benefit <span class="sc">|</span> </span>
 <span id="cb68-3"><a href="#cb68-3" aria-hidden="true" tabindex="-1"></a>                     workload <span class="sc">+</span>  year <span class="sc">+</span> age <span class="sc">+</span> gender <span class="sc">+</span> collar <span class="sc">+</span> </span>
-<span id="cb68-4"><a href="#cb68-4" aria-hidden="true" tabindex="-1"></a>                     immigrant <span class="sc">+</span> rural <span class="sc">+</span> region<span class="sc">+</span> educ <span class="sc">+</span> lastemp <span class="sc">+</span> benefit, <span class="at">data =</span> atp, <span class="at">select.X =</span> <span class="cn">TRUE</span>, <span class="at">select.Z =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb68-4"><a href="#cb68-4" aria-hidden="true" tabindex="-1"></a>                     immigrant <span class="sc">+</span> rural <span class="sc">+</span> region<span class="sc">+</span> educ <span class="sc">+</span> benefit, <span class="at">data =</span> atp, <span class="at">select.X =</span> <span class="cn">TRUE</span>, <span class="at">select.Z =</span> <span class="cn">FALSE</span>)</span>
 <span id="cb68-5"><a href="#cb68-5" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb68-6"><a href="#cb68-6" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(ivlasso)</span></code></pre></div><button title="Kopeeri lõikelauale" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -1604,9 +1596,9 @@ training  13.31 40.16   0.332    0.74</code></pre>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb70"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb70-1"><a href="#cb70-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ivreg)</span>
 <span id="cb70-2"><a href="#cb70-2" aria-hidden="true" tabindex="-1"></a><span class="co">#Leiame jääkliikmed</span></span>
-<span id="cb70-3"><a href="#cb70-3" aria-hidden="true" tabindex="-1"></a>rY <span class="ot">=</span> <span class="fu">rlasso</span>(wage <span class="sc">~</span> year <span class="sc">+</span> age <span class="sc">+</span> gender <span class="sc">+</span> collar <span class="sc">+</span> immigrant <span class="sc">+</span> rural <span class="sc">+</span> region<span class="sc">+</span> educ <span class="sc">+</span> lastemp <span class="sc">+</span> benefit, <span class="at">data =</span> atp)<span class="sc">$</span>res</span>
-<span id="cb70-4"><a href="#cb70-4" aria-hidden="true" tabindex="-1"></a>rD <span class="ot">=</span> <span class="fu">rlasso</span>(training <span class="sc">~</span> year <span class="sc">+</span> age <span class="sc">+</span> gender <span class="sc">+</span> collar <span class="sc">+</span> immigrant <span class="sc">+</span> rural <span class="sc">+</span> region<span class="sc">+</span> educ <span class="sc">+</span> lastemp <span class="sc">+</span> benefit, <span class="at">data =</span> atp)<span class="sc">$</span>res</span>
-<span id="cb70-5"><a href="#cb70-5" aria-hidden="true" tabindex="-1"></a>rZ <span class="ot">=</span> <span class="fu">rlasso</span>(workload <span class="sc">~</span> year <span class="sc">+</span> age <span class="sc">+</span> gender <span class="sc">+</span> collar <span class="sc">+</span> immigrant <span class="sc">+</span> rural <span class="sc">+</span> region<span class="sc">+</span> educ <span class="sc">+</span> lastemp <span class="sc">+</span> benefit, <span class="at">data =</span> atp)<span class="sc">$</span>res</span>
+<span id="cb70-3"><a href="#cb70-3" aria-hidden="true" tabindex="-1"></a>rY <span class="ot">=</span> <span class="fu">rlasso</span>(wage <span class="sc">~</span> year <span class="sc">+</span> age <span class="sc">+</span> gender <span class="sc">+</span> collar <span class="sc">+</span> immigrant <span class="sc">+</span> rural <span class="sc">+</span> region<span class="sc">+</span> educ <span class="sc">+</span> benefit, <span class="at">data =</span> atp)<span class="sc">$</span>res</span>
+<span id="cb70-4"><a href="#cb70-4" aria-hidden="true" tabindex="-1"></a>rD <span class="ot">=</span> <span class="fu">rlasso</span>(training <span class="sc">~</span> year <span class="sc">+</span> age <span class="sc">+</span> gender <span class="sc">+</span> collar <span class="sc">+</span> immigrant <span class="sc">+</span> rural <span class="sc">+</span> region<span class="sc">+</span> educ <span class="sc">+</span> benefit, <span class="at">data =</span> atp)<span class="sc">$</span>res</span>
+<span id="cb70-5"><a href="#cb70-5" aria-hidden="true" tabindex="-1"></a>rZ <span class="ot">=</span> <span class="fu">rlasso</span>(workload <span class="sc">~</span> year <span class="sc">+</span> age <span class="sc">+</span> gender <span class="sc">+</span> collar <span class="sc">+</span> immigrant <span class="sc">+</span> rural <span class="sc">+</span> region<span class="sc">+</span> educ <span class="sc">+</span> benefit, <span class="at">data =</span> atp)<span class="sc">$</span>res</span>
 <span id="cb70-6"><a href="#cb70-6" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb70-7"><a href="#cb70-7" aria-hidden="true" tabindex="-1"></a><span class="co">#Ja nüüd instrument-muutuja meetod</span></span>
 <span id="cb70-8"><a href="#cb70-8" aria-hidden="true" tabindex="-1"></a>tempivregmanually <span class="ot">&lt;-</span> <span class="fu">ivreg</span>(rY <span class="sc">~</span> rD <span class="sc">|</span> rZ)</span>

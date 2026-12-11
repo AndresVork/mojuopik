@@ -1,0 +1,1460 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="et" xml:lang="et"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.26">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Lisa B — Bayesi meetodid mõju hindamisel – Põhjuslike seoste hindamine majanduses</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./eesti_mojuhindamised.html" rel="next">
+<link href="./12-dml.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-587c61ba64f3a5504c4d52d930310e48.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-70a47bd5681a7291082a5b9f83d58762.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Tulemusi pole",
+    "search-matching-documents-text": "sobivat dokumenti",
+    "search-copy-link-title": "Kopeeri link otsingule",
+    "search-hide-matches-text": "Peida lisavastavused",
+    "search-more-match-text": "veel üks vastavus selles dokumendis",
+    "search-more-matches-text": "rohkem vastavusi selles dokumendis",
+    "search-clear-button-title": "Puhasta",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Tühista",
+    "search-submit-button-title": "Esita",
+    "search-label": "Otsi"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Lülita külgriba navigeerimist" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./12-dml.html">Lisad</a></li><li class="breadcrumb-item"><a href="./20-bayes.html"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Bayesi meetodid mõju hindamisel</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Lülita külgriba navigeerimist" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Otsi" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Põhjuslike seoste hindamine majanduses</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/AndresVork/mojuopik" title="Lähtekood" class="quarto-navigation-tool px-1" aria-label="Lähtekood"><i class="bi bi-github"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Otsi"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Sissejuhatus</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-identifitseerimine.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Põhjusliku mõju identifitseerimise võimalikkusest</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./02-dag.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Suunatud atsüklilised graafid (DAG)</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./02-pomate.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Potentsiaalse tulemuse mudel</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./03-regressioon.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Regressioonimudeli kasutamine</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./04-difdif.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Erinevuste erinevus (DIF-DIF)</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./14-contdid.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Erinevuste erinevus pideva sekkumise korral</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./06-sobitamine.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Sobitamine</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./05-rdd.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Regressiooni katkemise meetod</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./06-rdit.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Regressiooni katkemine ajas</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./05-ruumiline-rdd.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Regressiooni katkemine ruumis</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./07-ipw-aipw.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Pöördtõenäosusega kaalumine (IPW) ja AIPW</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./07-ivmeetod.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Instrumentmuutuja meetod</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./08-synthcontr.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Sünteetilise võrdlusobjekti meetod</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./09-synthdid.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Sünteetiline erinevuste-erinevuse meetod (SDID)</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./09-synthascm.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Kohandatud sünteetilise kontrolli meetod (ASCM)</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./09-masinope-kausaalmets.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Masinõppemeetodid mõju hindamisel: puust kausaalmetsani</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-mllasso.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">LASSO mõju hindamisel</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Kasutatud kirjandus</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Lisad</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Lülita sektsiooni">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./12-dml.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Kahekordne masinõpe (DML) üldisemalt</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./20-bayes.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Bayesi meetodid mõju hindamisel</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./eesti_mojuhindamised.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Eestis tehtud põhjusliku mõju hindamise uuringud</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./pohimoistedkordamiseks.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Põhimõisted eksamiks kordamiseks</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lisa_eis_ettevotlusmeetmete_mojuhindamine.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">Ettevõtlusmeetmete mõju hindamise näiteid</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Sisukord</h2>
+   
+  <ul>
+  <li><a href="#bayesi-lähenemise-seos-õpiku-meetoditega" id="toc-bayesi-lähenemise-seos-õpiku-meetoditega" class="nav-link active" data-scroll-target="#bayesi-lähenemise-seos-õpiku-meetoditega"><span class="header-section-number">B.1</span> Bayesi lähenemise seos õpiku meetoditega</a></li>
+  <li><a href="#bayesi-statistika-olulisemad-mõisted" id="toc-bayesi-statistika-olulisemad-mõisted" class="nav-link" data-scroll-target="#bayesi-statistika-olulisemad-mõisted"><span class="header-section-number">B.2</span> Bayesi statistika olulisemad mõisted</a></li>
+  <li><a href="#bayesi-meetodite-põhimõte" id="toc-bayesi-meetodite-põhimõte" class="nav-link" data-scroll-target="#bayesi-meetodite-põhimõte"><span class="header-section-number">B.3</span> Bayesi meetodite põhimõte</a>
+  <ul class="collapse">
+  <li><a href="#klassikaline-ja-bayesi-lähenemine" id="toc-klassikaline-ja-bayesi-lähenemine" class="nav-link" data-scroll-target="#klassikaline-ja-bayesi-lähenemine">Klassikaline ja Bayesi lähenemine</a></li>
+  <li><a href="#arvuline-näide-koolituse-mõju-palgale" id="toc-arvuline-näide-koolituse-mõju-palgale" class="nav-link" data-scroll-target="#arvuline-näide-koolituse-mõju-palgale">Arvuline näide: koolituse mõju palgale</a></li>
+  <li><a href="#usaldusvahemik-ja-bayesi-tõenäosusvahemik" id="toc-usaldusvahemik-ja-bayesi-tõenäosusvahemik" class="nav-link" data-scroll-target="#usaldusvahemik-ja-bayesi-tõenäosusvahemik">Usaldusvahemik ja Bayesi tõenäosusvahemik</a></li>
+  </ul></li>
+  <li><a href="#bayesi-meetodid-ja-potentsiaalse-tulemuse-mudel" id="toc-bayesi-meetodid-ja-potentsiaalse-tulemuse-mudel" class="nav-link" data-scroll-target="#bayesi-meetodid-ja-potentsiaalse-tulemuse-mudel"><span class="header-section-number">B.4</span> Bayesi meetodid ja potentsiaalse tulemuse mudel</a></li>
+  <li><a href="#bayesi-erinevuste-erinevuse-meetod-did" id="toc-bayesi-erinevuste-erinevuse-meetod-did" class="nav-link" data-scroll-target="#bayesi-erinevuste-erinevuse-meetod-did"><span class="header-section-number">B.5</span> Bayesi erinevuste erinevuse meetod (DiD)</a>
+  <ul class="collapse">
+  <li><a href="#lihtne-regressioonimudel" id="toc-lihtne-regressioonimudel" class="nav-link" data-scroll-target="#lihtne-regressioonimudel">Lihtne regressioonimudel</a></li>
+  <li><a href="#heterogeensed-mõjud-ja-osaline-koondamine" id="toc-heterogeensed-mõjud-ja-osaline-koondamine" class="nav-link" data-scroll-target="#heterogeensed-mõjud-ja-osaline-koondamine">Heterogeensed mõjud ja osaline koondamine</a></li>
+  </ul></li>
+  <li><a href="#bayesi-instrumentaalmuutujate-meetod-iv" id="toc-bayesi-instrumentaalmuutujate-meetod-iv" class="nav-link" data-scroll-target="#bayesi-instrumentaalmuutujate-meetod-iv"><span class="header-section-number">B.6</span> Bayesi instrumentaalmuutujate meetod (IV)</a></li>
+  <li><a href="#bayesi-regressioonikatkestuse-meetod-rdd" id="toc-bayesi-regressioonikatkestuse-meetod-rdd" class="nav-link" data-scroll-target="#bayesi-regressioonikatkestuse-meetod-rdd"><span class="header-section-number">B.7</span> Bayesi regressioonikatkestuse meetod (RDD)</a></li>
+  <li><a href="#bayesi-sünteetiline-kontroll-ja-vastandstsenaariumi-prognoosimine" id="toc-bayesi-sünteetiline-kontroll-ja-vastandstsenaariumi-prognoosimine" class="nav-link" data-scroll-target="#bayesi-sünteetiline-kontroll-ja-vastandstsenaariumi-prognoosimine"><span class="header-section-number">B.8</span> Bayesi sünteetiline kontroll ja vastandstsenaariumi prognoosimine</a></li>
+  <li><a href="#bayesi-meetodid-regulariseerimine-ja-masinõpe" id="toc-bayesi-meetodid-regulariseerimine-ja-masinõpe" class="nav-link" data-scroll-target="#bayesi-meetodid-regulariseerimine-ja-masinõpe"><span class="header-section-number">B.9</span> Bayesi meetodid, regulariseerimine ja masinõpe</a>
+  <ul class="collapse">
+  <li><a href="#ridge-ja-lasso-seos-bayesi-meetoditega" id="toc-ridge-ja-lasso-seos-bayesi-meetoditega" class="nav-link" data-scroll-target="#ridge-ja-lasso-seos-bayesi-meetoditega">Ridge ja LASSO seos Bayesi meetoditega</a></li>
+  <li><a href="#bayesi-kausaalmetsad" id="toc-bayesi-kausaalmetsad" class="nav-link" data-scroll-target="#bayesi-kausaalmetsad">Bayesi kausaalmetsad</a></li>
+  </ul></li>
+  <li><a href="#bayesi-regressiooni-praktiline-näide-r-is" id="toc-bayesi-regressiooni-praktiline-näide-r-is" class="nav-link" data-scroll-target="#bayesi-regressiooni-praktiline-näide-r-is"><span class="header-section-number">B.10</span> Bayesi regressiooni praktiline näide R-is</a></li>
+  <li><a href="#kokkuvõte-ja-aruteluküsimused" id="toc-kokkuvõte-ja-aruteluküsimused" class="nav-link" data-scroll-target="#kokkuvõte-ja-aruteluküsimused"><span class="header-section-number">B.11</span> Kokkuvõte ja aruteluküsimused</a></li>
+  <li><a href="#soovituslik-kirjandus-ja-materjalid" id="toc-soovituslik-kirjandus-ja-materjalid" class="nav-link" data-scroll-target="#soovituslik-kirjandus-ja-materjalid"><span class="header-section-number">B.12</span> Soovituslik kirjandus ja materjalid</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/AndresVork/mojuopik/blob/main/20-bayes.qmd" class="toc-action"><i class="bi bi-github"></i>Vaata allikat</a></li><li><a href="https://github.com/AndresVork/mojuopik/issues/new" class="toc-action"><i class="bi empty"></i>Teata probleemist</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./12-dml.html">Lisad</a></li><li class="breadcrumb-item"><a href="./20-bayes.html"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Bayesi meetodid mõju hindamisel</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Lisa B — Bayesi meetodid mõju hindamisel</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    <div>
+    <div class="quarto-title-meta-heading">Muudetud</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date-modified">11/12/2026</p>
+    </div>
+  </div>
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Selles lisapeatükis tutvume põgusalt Bayesi (<em>Bayesian</em>) statistika ja ökonomeetria põhimõtetega ning vaatame, kuidas neid saab kasutada põhjusliku mõju hindamisel. Peatükk eeldab, et lugeja tunneb eelnevalt käsitletud potentsiaalse tulemuse mudelit, regressioonanalüüsi ning õpikus käsitletud peamisi põhjusliku mõju hindamise meetodeid.</p>
+<p>Põhjusliku mõju hindamisel eristame kahte küsimust:</p>
+<ol type="1">
+<li>Põhjusliku mõju identifitseerimine (<em>causal identification</em>) – millistel eeldustel on meil võimalik vaadeldavate andmete põhjal teha järeldusi põhjusliku mõju kohta?</li>
+<li>Statistiline hindamine ja järeldamine (<em>estimation and inference</em>) – kuidas hinnata põhjusliku mõju suurust ning kirjeldada hinnanguga kaasnevat ebakindlust?</li>
+</ol>
+<p>Bayesi ökonomeetria pakub alternatiivset raamistikku teisele küsimusele vastamiseks. Bayesi meetodite kasutamine ei kõrvalda automaatselt mittejälgitavatest teguritest tingitud segavat mõju, valikunihet ega näiteks erinevuste erinevuse (DiD) meetodi paralleelsete trendide eelduse rikkumist.</p>
+<p>Bayesi lähenemise üks võimalus on aga sõnastada täiendavad eeldused tundmatute või siis nõrgalt identifitseeritud parameetrite kohta tõenäosusjaotuste abil.</p>
+<p>Näiteks, kui instrumentmuutuja meetodi korral on meil eeldus, et instrument (<span class="math inline">\(Z\)</span>) ei tohi mõjutada otse uuritavat tunnust (<span class="math inline">\(Y\)</span>). Nüüd aga laseme selle eelduse vabaks ja vaatame, kuidas meie mõjuhinnangu jaotus muutub, kui see eeldus on pisut rikutud.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Märkus</span>Peamine idee
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Bayesi meetod ei asenda põhjusliku mõju identifitseerimise strateegiat. See võimaldab kombineerida varasemaid teadmisi ja andmetest saadavat informatsiooni ning kirjeldada põhjusliku mõju ebakindlust tõenäosusjaotuse abil.</p>
+</div>
+</div>
+<section id="bayesi-lähenemise-seos-õpiku-meetoditega" class="level2" data-number="B.1">
+<h2 data-number="B.1" class="anchored" data-anchor-id="bayesi-lähenemise-seos-õpiku-meetoditega"><span class="header-section-number">B.1</span> Bayesi lähenemise seos õpiku meetoditega</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 31%">
+<col style="width: 68%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Meetod</th>
+<th>Bayesi lähenemise võimalik lisaväärtus</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Suunatud atsüklilised graafid (DAG)</td>
+<td>DAGiga kooskõlas oleva tõenäosusmudeli koostamine</td>
+</tr>
+<tr class="even">
+<td>Potentsiaalse tulemuse mudel</td>
+<td>Mittejälgitavate potentsiaalsete tulemuste ebakindluse kirjeldamine</td>
+</tr>
+<tr class="odd">
+<td>Regressiooniga kohandamine ja G-arvutus</td>
+<td>Keskmise põhjusliku mõju järeljaotuse leidmine</td>
+</tr>
+<tr class="even">
+<td>Sobitamine</td>
+<td>Osalemise tõenäosuse ja tulemusmudeli ebakindluse arvestamine sobivate Bayesi meetoditega</td>
+</tr>
+<tr class="odd">
+<td>IPW ja AIPW</td>
+<td>Abimudelite ebakindluse arvestamine</td>
+</tr>
+<tr class="even">
+<td>DiD</td>
+<td>Tundlikkus paralleelsete trendide eelduse suhtes</td>
+</tr>
+<tr class="odd">
+<td>RDD ja RKD</td>
+<td>Katkemise järeljaotus, paindlikud funktsionaalsed kujud</td>
+</tr>
+<tr class="even">
+<td>IV</td>
+<td>Endogeense tunnuse (D) ja tulemustunnuse (Y) ühine mudel</td>
+</tr>
+<tr class="odd">
+<td>Sünteetiline kontroll</td>
+<td>Vastandstsenaariumi prognoosi jaotus</td>
+</tr>
+<tr class="even">
+<td>LASSO ja Ridge</td>
+<td>Regulariseerimise tõlgendamine eeljaotuste kaudu</td>
+</tr>
+<tr class="odd">
+<td>Kausaalmetsad</td>
+<td>Bayesi regressioonipuud, BART ja BCF</td>
+</tr>
+</tbody>
+</table>
+<p>Vaata põhjalikumalt Bayesi meetodi kohta on-line õpikust Andrés Ramírez-Hassan <a href="https://andresramirezhassan-introduction-bayesian-econometrics-gui.share.connect.posit.cloud/">“Introduction to Bayesian Econometrics. A GUIded toolkit using R”</a>.</p>
+</section>
+<section id="bayesi-statistika-olulisemad-mõisted" class="level2" data-number="B.2">
+<h2 data-number="B.2" class="anchored" data-anchor-id="bayesi-statistika-olulisemad-mõisted"><span class="header-section-number">B.2</span> Bayesi statistika olulisemad mõisted</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 66%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Mõiste</th>
+<th>Selgitus või seos klassikalise statistikaga</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Eeljaotus (<em>prior distribution</em>)</td>
+<td>Varasem informatsioon või eeldused tundmatute parameetrite kohta</td>
+</tr>
+<tr class="even">
+<td>Tõepära (<em>likelihood</em>)</td>
+<td>Sama funktsioon, mida kasutatakse suurima tõepära meetodis (ML)</td>
+</tr>
+<tr class="odd">
+<td>Järeljaotus (<em>posterior distribution</em>)</td>
+<td>Parameetrite ebakindluse kirjeldus pärast andmete analüüsimist</td>
+</tr>
+<tr class="even">
+<td>Tõenäosusvahemik (<em>credible interval</em>)</td>
+<td>Vahemik, mis sisaldab etteantud osa järeljaotuse tõenäosusmassist, sageli 95%</td>
+</tr>
+<tr class="odd">
+<td>MCMC (Monte Carlo Markov Chain)</td>
+<td>Simulatsioonimeetod järeljaotuse omaduste numbriliseks hindamiseks</td>
+</tr>
+<tr class="even">
+<td>Järelprognoosijaotus</td>
+<td>Uute või mittevaadeldud tulemuste prognoos koos parameetrite ebakindlusega</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="bayesi-meetodite-põhimõte" class="level2" data-number="B.3">
+<h2 data-number="B.3" class="anchored" data-anchor-id="bayesi-meetodite-põhimõte"><span class="header-section-number">B.3</span> Bayesi meetodite põhimõte</h2>
+<section id="klassikaline-ja-bayesi-lähenemine" class="level3">
+<h3 class="anchored" data-anchor-id="klassikaline-ja-bayesi-lähenemine">Klassikaline ja Bayesi lähenemine</h3>
+<p>Oletame, et soovime hinnata tööturukoolitusel osalemise mõju inimese kuupalgale. Kasutame lineaarset regressioonimudelit:</p>
+<p><span class="math display">\[
+Y_i=\alpha+\tau D_i+X_i'\beta+\varepsilon_i,
+\]</span></p>
+<p>kus <span class="math inline">\(Y_i\)</span> on inimese kuupalk, <span class="math inline">\(D_i\)</span> näitab koolitusel osalemist, <span class="math inline">\(X_i\)</span> on teiste selgitavate tunnuste vektor ning <span class="math inline">\(\tau\)</span> on koolitusega seotud palgaerinevust kirjeldav parameeter. Seda saab tõlgendada põhjusliku mõjuna, kui vastavad identifitseerimise ja mudeli eeldused kehtivad.</p>
+<p>Klassikalises ehk sageduslikus (<em>frequentist</em>) statistikas käsitletakse parameetrit <span class="math inline">\(\tau\)</span> kui fikseeritud, kuid tundmatut suurust. Erinevate juhuvalimite korral saaksime erinevad hinnangud <span class="math inline">\(\hat\tau\)</span>.</p>
+<p>Bayesi statistikas kirjeldame oma ebakindlust tundmatu parameetri suhtes tõenäosusjaotuse abil. Näiteks võime enne andmete analüüsimist eeldada, et</p>
+<p><span class="math display">\[
+\tau\sim N(0,200^2).
+\]</span></p>
+<p>See on parameetri a priori jaotus ehk eeljaotus (<em>prior distribution</em>). Antud juhul on eeljaotuse keskväärtus null eurot ja standardhälve 200 eurot. Positiivsed ja negatiivsed mõjud on enne andmete nägemist võrdselt tõenäolised. Ligikaudu 95% eeljaotuse tõenäosusmassist (1.96*200) jääb vahemikku <span class="math inline">\([-392;392]\)</span> eurot.</p>
+<p>Bayesi valemi abil ühendame eeljaotuse andmetest saadava informatsiooniga. Olgu <span class="math inline">\(\theta\)</span> kõigi mudeli tundmatute parameetrite vektor ja <span class="math inline">\(\mathcal D\)</span> vaadeldud andmed. Siis</p>
+<p><span class="math display">\[
+p(\theta\mid\mathcal D)=
+\frac{p(\mathcal D\mid\theta)p(\theta)}
+{p(\mathcal D)},
+\]</span></p>
+<p>kus</p>
+<ul>
+<li><span class="math inline">\(p(\theta)\)</span> on eeljaotus (<em>prior</em>);</li>
+<li><span class="math inline">\(p(\mathcal D\mid\theta)\)</span> on tõepärafunktsioon (<em>likelihood function</em>), kui seda käsitleda parameetrite funktsioonina fikseeritud andmete korral;</li>
+<li><span class="math inline">\(p(\theta\mid\mathcal D)\)</span> on a posteriori jaotus ehk järeljaotus (<em>posterior distribution</em>);</li>
+<li><span class="math inline">\(p(\mathcal D)=\int p(\mathcal D\mid\theta)p(\theta)\,d\theta\)</span> on normeeriv tegur (pidevate parameetrite korral).</li>
+</ul>
+<p>Kuna nimetaja ei sõltu parameetrist <span class="math inline">\(\theta\)</span>, kirjutatakse Bayesi valem sageli kujul</p>
+<p><span class="math display">\[
+\underbrace{p(\theta\mid\mathcal D)}_{\text{järeljaotus}}
+\propto
+\underbrace{p(\mathcal D\mid\theta)}_{\text{tõepära}}
+\times
+\underbrace{p(\theta)}_{\text{eeljaotus}}.
+\]</span></p>
+<p>Järeljaotus võtab kokku meie teadmised parameetrite kohta pärast andmete analüüsimist, tingimusel et valitud mudel ja eeljaotused kehtivad.</p>
+</section>
+<section id="arvuline-näide-koolituse-mõju-palgale" class="level3">
+<h3 class="anchored" data-anchor-id="arvuline-näide-koolituse-mõju-palgale">Arvuline näide: koolituse mõju palgale</h3>
+<p>Oletame lihtsustatult, et klassikalise regressioonanalüüsi põhjal saime koolituse mõju hinnanguks 150 eurot ja selle standardveaks 80 eurot. Kasutame normaaljaotuse lähendust:</p>
+<p><span class="math display">\[
+\hat\tau\mid\tau\sim N(\tau,s^2), \qquad \hat\tau=150,\quad s=80.
+\]</span></p>
+<p>Eeljaotus olgu <span class="math inline">\(\tau\sim N(\mu_0,\sigma_0^2)\)</span>, kus <span class="math inline">\(\mu_0=0\)</span> ja <span class="math inline">\(\sigma_0=200\)</span>. Selles lihtsustatud näites käsitleme hinnangu standardviga teadaolevana. Normaaljaotusega eeljaotuse ja normaaljaotusega tõepära korral saame samuti normaaljaotusega järeljaotuse (:</p>
+<p><span class="math display">\[
+\tau\mid\hat\tau\sim N(\mu_1,\sigma_1^2),
+\]</span></p>
+<p>kus</p>
+<p><span class="math display">\[
+\sigma_1^2=\left(\frac{1}{\sigma_0^2}+\frac{1}{s^2}\right)^{-1},
+\]</span></p>
+<p><span class="math display">\[
+\mu_1=\sigma_1^2\left(\frac{\mu_0}{\sigma_0^2}+\frac{\hat\tau}{s^2}\right)
+=\frac{s^2}{s^2+\sigma_0^2}\mu_0+
+\frac{\sigma_0^2}{s^2+\sigma_0^2}\hat\tau.
+\]</span></p>
+<p>Seega on järeljaotuse keskväärtus eeljaotuse keskväärtuse ja andmetest saadud hinnangu kaalutud keskmine. Suurema täpsusega informatsioon saab suurema kaalu.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>mu0 <span class="ot">&lt;-</span> <span class="dv">0</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>sd0 <span class="ot">&lt;-</span> <span class="dv">200</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>tau_hat <span class="ot">&lt;-</span> <span class="dv">150</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>se <span class="ot">&lt;-</span> <span class="dv">80</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>var1 <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">/</span> sd0<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> <span class="dv">1</span> <span class="sc">/</span> se<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>mu1 <span class="ot">&lt;-</span> var1 <span class="sc">*</span> (mu0 <span class="sc">/</span> sd0<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> tau_hat <span class="sc">/</span> se<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>sd1 <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(var1)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="dv">600</span>, <span class="dv">600</span>, <span class="at">length.out =</span> <span class="dv">1000</span>)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>prior <span class="ot">&lt;-</span> <span class="fu">dnorm</span>(x, mu0, sd0)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>likelihood <span class="ot">&lt;-</span> <span class="fu">dnorm</span>(x, tau_hat, se)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>posterior <span class="ot">&lt;-</span> <span class="fu">dnorm</span>(x, mu1, sd1)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(x, prior, <span class="at">type =</span> <span class="st">"l"</span>, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">lty =</span> <span class="dv">2</span>,</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>     <span class="at">col =</span> <span class="st">"grey45"</span>, <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fu">max</span>(prior, likelihood, posterior) <span class="sc">*</span> <span class="fl">1.1</span>),</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Koolituse mõju kuupalgale (eurot)"</span>, <span class="at">ylab =</span> <span class="st">"Tihedus"</span>)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="fu">lines</span>(x, likelihood, <span class="at">col =</span> <span class="st">"darkorange3"</span>, <span class="at">lwd =</span> <span class="dv">2</span>)</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="fu">lines</span>(x, posterior, <span class="at">col =</span> <span class="st">"steelblue4"</span>, <span class="at">lwd =</span> <span class="dv">2</span>)</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">v =</span> <span class="dv">0</span>, <span class="at">lty =</span> <span class="dv">3</span>, <span class="at">col =</span> <span class="st">"grey65"</span>)</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="fu">legend</span>(<span class="st">"topleft"</span>, <span class="fu">c</span>(<span class="st">"Eeljaotus"</span>, <span class="st">"Normeeritud tõepära"</span>, <span class="st">"Järeljaotus"</span>),</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>       <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"grey45"</span>, <span class="st">"darkorange3"</span>, <span class="st">"steelblue4"</span>),</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>       <span class="at">lty =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">1</span>, <span class="dv">1</span>), <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">bty =</span> <span class="st">"n"</span>, <span class="at">cex =</span> <span class="fl">0.85</span>)</span></code></pre></div><button title="Kopeeri lõikelauale" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div id="fig-bayes-prior-posterior" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-bayes-prior-posterior-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="20-bayes_files/figure-html/fig-bayes-prior-posterior-1.png" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bayes-prior-posterior-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Joonis&nbsp;B.1: Eeljaotus, normeeritud tõepärafunktsioon ja järeljaotus koolituse mõju näitel.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">keskvaartus =</span> mu1, <span class="at">standardhalve =</span> sd1,</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>        <span class="at">alumine_piir =</span> <span class="fu">qnorm</span>(<span class="fl">0.025</span>, mu1, sd1),</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>        <span class="at">ulemine_piir =</span> <span class="fu">qnorm</span>(<span class="fl">0.975</span>, mu1, sd1),</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>        <span class="at">toenaosus_pos =</span> <span class="fu">pnorm</span>(<span class="dv">0</span>, mu1, sd1, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>        <span class="at">toenaosus_ule100 =</span> <span class="fu">pnorm</span>(<span class="dv">100</span>, mu1, sd1, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>)), <span class="dv">3</span>)</span></code></pre></div><button title="Kopeeri lõikelauale" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>     keskvaartus    standardhalve     alumine_piir     ulemine_piir 
+         129.310           74.278          -16.272          274.893 
+   toenaosus_pos toenaosus_ule100 
+           0.959            0.653 </code></pre>
+</div>
+</div>
+<p>Järeljaotuse keskväärtus on ligikaudu 129 eurot ning standardhälve 74 eurot. Järeljaotuse 95% tõenäosusvahemik (<em>credible interval</em>) on ligikaudu <span class="math inline">\([-16;275]\)</span> eurot.</p>
+<p>Selle näite põhjal saab teha kolm olulist järeldust:</p>
+<ul>
+<li>Kui andmetest saadav hinnang on väga täpne, on eeljaotuse mõju suhteliselt väike.</li>
+<li>Kui andmetest saadav hinnang on ebatäpne, mõjutab eeljaotus järeljaotust rohkem.</li>
+<li>Mida väiksem on nulli ümber koondunud eeljaotuse standardhälve, seda tugevamalt tõmmatakse hinnangut nulli poole (<em>shrinkage</em>). TODO:! Näidata seost regulariseerimisega (vt peatükki LASSO mudeli kohta).</li>
+</ul>
+</section>
+<section id="usaldusvahemik-ja-bayesi-tõenäosusvahemik" class="level3">
+<h3 class="anchored" data-anchor-id="usaldusvahemik-ja-bayesi-tõenäosusvahemik">Usaldusvahemik ja Bayesi tõenäosusvahemik</h3>
+<p>Klassikalise ja Bayesi statistika üks olulisi erinevusi on vahemikhinnangute tõlgendamine.</p>
+<p>Klassikalise 95% usaldusvahemiku (<em>confidence interval</em>) koostamise meetod annab korduvates juhuvalimites vahemikke, millest 95% sisaldab tegelikku parameetri väärtust, kui vajalikud eeldused kehtivad. Konkreetse juba arvutatud vahemiku korral ei omistata fikseeritud parameetrile 95% tõenäosust.</p>
+<p>Bayesi 95% tõenäosusvahemik sisaldab seevastu 95% parameetri järeljaotuse tõenäosusmassist. Tõlgendus kehtib tingimusel, et kasutatud mudel, eeljaotused ja andmed on antud.</p>
+<table class="caption-top table">
+<caption>Klassikalise ja Bayesi lähenemise võrdlus koolituse mõju näitel.</caption>
+<colgroup>
+<col style="width: 28%">
+<col style="width: 33%">
+<col style="width: 37%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Küsimus</th>
+<th>Klassikaline lähenemine</th>
+<th>Bayesi lähenemine</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Kui suur on hinnatud mõju?</td>
+<td>Punkthinnang 150 eurot</td>
+<td>Järeljaotuse keskväärtus 129 eurot</td>
+</tr>
+<tr class="even">
+<td>Kui suur on ebakindlus?</td>
+<td>95% usaldusvahemik, ligikaudu <span class="math inline">\([-7;307]\)</span></td>
+<td>95% tõenäosusvahemik, ligikaudu <span class="math inline">\([-16;275]\)</span></td>
+</tr>
+<tr class="odd">
+<td>Kas mõju on positiivne?</td>
+<td>Ühepoolne hüpoteesi test<br>
+<span class="math inline">\(p=0.0304\)</span></td>
+<td><span class="math inline">\(P(\tau&gt;0\mid\mathcal D)\approx 0.959\)</span></td>
+</tr>
+<tr class="even">
+<td>Kas mõju ületab 100 eurot?</td>
+<td>Hüpoteesitest läve väärtuse suhtes <span class="math inline">\(p=0.266\)</span></td>
+<td><span class="math inline">\(P(\tau&gt;100\mid\mathcal D)\approx 0.653\)</span></td>
+</tr>
+<tr class="odd">
+<td>Kas programm on majanduslikult tasuv?</td>
+<td>Mõju ja kulude täiendav analüüs</td>
+<td>Näiteks positiivse netotulu järeljaotuse tõenäosus</td>
+</tr>
+</tbody>
+</table>
+<p>Statistiline olulisus ei tähenda tingimata majanduslikku olulisust. Poliitikakujundajatele võib olla kasulik teadmine, kui tõenäoliselt ületab programmi mõju mingi majanduslikult olulise läve, selleks, et arvutada koolituse kulu-tulusus. .</p>
+</section>
+</section>
+<section id="bayesi-meetodid-ja-potentsiaalse-tulemuse-mudel" class="level2" data-number="B.4">
+<h2 data-number="B.4" class="anchored" data-anchor-id="bayesi-meetodid-ja-potentsiaalse-tulemuse-mudel"><span class="header-section-number">B.4</span> Bayesi meetodid ja potentsiaalse tulemuse mudel</h2>
+<p>Potentsiaalse tulemuse mudeli kohaselt on inimese individuaalne põhjuslik mõju</p>
+<p><span class="math display">\[
+\tau_i=Y_i(1)-Y_i(0).
+\]</span></p>
+<p>Põhjusliku mõju hindamise fundamentaalne probleem seisneb selles, et sama inimese kohta saame vaadelda ainult ühte potentsiaalset tulemust. Teine on puudu. Bayesi statistikas saab seda käsitleda puuduva informatsiooni probleemina ning kirjeldada mittevaadeldava potentsiaalse tulemuse ebakindlust prognoosijaotuse abil (TODO:! Rubin, 1978; Li, Ding ja Mealli, 2023).</p>
+<p>Näiteks eeldame tinglikku sõltumatust (CIA) ja ühist tuge:</p>
+<p><span class="math display">\[
+(Y_i(0),Y_i(1))\perp D_i\mid X_i,
+\qquad 0&lt;P(D_i=1\mid X_i)&lt;1.
+\]</span></p>
+<p>Lisaks eeldame kooskõlalisust (<em>consistency</em>, see tähendab, et jälgimegi seda potentsiaalset tulemust andmetes, vastavalt kas meede oli) ning mõju puudumist objektide vahel (<em>no interference</em>, SUTVA). Sel juhul saame keskmise põhjusliku mõju identifitseerida tulemuse tingimuslike keskväärtuste abil:</p>
+<p><span class="math display">\[
+ATE=E_X\left[E(Y\mid D=1,X)-E(Y\mid D=0,X)\right].
+\]</span></p>
+<p>Bayesi regressioonimudelist genereeritud parameetrite järeljaotuse iga tõmbe <span class="math inline">\(s\)</span> korral saame arvutada tingimuslikud oodatavad potentsiaalsed tulemused <span class="math inline">\(m_1^{(s)}(X_i)\)</span> ja <span class="math inline">\(m_0^{(s)}(X_i)\)</span> ning nende keskmise erinevuse:</p>
+<p><span class="math display">\[
+ATE^{(s)}=\frac{1}{n}\sum_{i=1}^{n}
+\left[m_1^{(s)}(X_i)-m_0^{(s)}(X_i)\right].
+\]</span></p>
+<p>Siin standardiseerime mõju valimi selgitavate tunnuste jaotuse suhtes. See on Bayesi G-arvutuse (<em>Bayesian G-computation</em>) üks võimalus. Näiteks 4000 järeljaotusest võetud tõmbe põhjal saame 4000 ATE väärtust, mille alusel arvutame järeljaotuse keskväärtuse, standardhälbe, kvantiilid ja tõenäosused.</p>
+<p>Kui soovime selle asemel hinnata konkreetses lõplikus valimis realiseerunud individuaalsete mõjude keskmist, saame simuleerida ka puuduvaid potentsiaalseid tulemusi, mitte ainult nende tingimuslikke keskväärtusi. Individuaalsete mõjude jaotus ja kahe potentsiaalse tulemuse ühine jaotus ei ole üldjuhul andmetest ilma täiendavate eeldusteta identifitseeritud.</p>
+</section>
+<section id="bayesi-erinevuste-erinevuse-meetod-did" class="level2" data-number="B.5">
+<h2 data-number="B.5" class="anchored" data-anchor-id="bayesi-erinevuste-erinevuse-meetod-did"><span class="header-section-number">B.5</span> Bayesi erinevuste erinevuse meetod (DiD)</h2>
+<section id="lihtne-regressioonimudel" class="level3">
+<h3 class="anchored" data-anchor-id="lihtne-regressioonimudel">Lihtne regressioonimudel</h3>
+<p>Kahe rühma ja kahe perioodi korral saame kasutada juba tuttavat regressioonimudelit:</p>
+<p><span class="math display">\[
+Y_{it}=\alpha+\beta D_i+\gamma Post_t+
+\tau(D_i\times Post_t)+\varepsilon_{it}.
+\]</span></p>
+<p>Kordaja <span class="math inline">\(\tau\)</span> kirjeldab erinevuste erinevust. Põhjuslik tõlgendus eeldab muu hulgas paralleelseid trende sekkumise puudumisel, ennetava käitumise puudumist ning sobivat võrdlusrühma.</p>
+<p>Bayesi lähenemise korral määrame mudeli tundmatutele parameetritele eeljaotused ning hindame nende järeljaotused.</p>
+</section>
+<section id="heterogeensed-mõjud-ja-osaline-koondamine" class="level3">
+<h3 class="anchored" data-anchor-id="heterogeensed-mõjud-ja-osaline-koondamine">Heterogeensed mõjud ja osaline koondamine</h3>
+<p>Oletame, et soovime hinnata ettevõtlustoetuse mõju erinevates majandusharudes. Võiksime hinnata iga haru kohta eraldi DiD-mudeli. Mõnes harus võib aga olla vähe ettevõtteid, mistõttu hinnangud on ebatäpsed.</p>
+<p>Hierarhilises Bayesi mudelis võime eeldada, et haruspetsiifilised mõjud pärinevad ühisest jaotusest:</p>
+<p><span class="math display">\[
+\tau_j\mid\mu_\tau,\sigma_\tau\sim N(\mu_\tau,\sigma_\tau^2),
+\]</span></p>
+<p>kus <span class="math inline">\(j\)</span> tähistab majandusharu, <span class="math inline">\(\mu_\tau\)</span> üldist keskmist mõju ja <span class="math inline">\(\sigma_\tau\)</span> mõjude varieeruvust harude vahel. Ka hüperparameetritele saab määrata eeljaotused.</p>
+<p>Selline mudel võimaldab osalist koondamist (<em>partial pooling</em>). Väiksema täpsusega hinnangud liiguvad üldise keskväärtuse poole rohkem kui täpsemad hinnangud. Erinevalt täielikust koondamisest ei eeldata, et mõjud on kõikides harudes võrdsed.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>haru <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Tööstus"</span>, <span class="st">"Jaekaubandus"</span>, <span class="st">"IT-teenused"</span>, <span class="st">"Ehitus"</span>, <span class="st">"Turism"</span>)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>hinnang <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">185</span>, <span class="dv">100</span>, <span class="dv">360</span>, <span class="dv">40</span>, <span class="sc">-</span><span class="dv">60</span>)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>standardviga <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">20</span>, <span class="dv">45</span>, <span class="dv">130</span>, <span class="dv">80</span>, <span class="dv">170</span>)</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Näites käsitleme hüperparameetreid teadaolevatena.</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>mu_tau <span class="ot">&lt;-</span> <span class="dv">150</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>sd_tau <span class="ot">&lt;-</span> <span class="dv">75</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>kaal <span class="ot">&lt;-</span> sd_tau<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> (sd_tau<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> standardviga<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>koondatud <span class="ot">&lt;-</span> kaal <span class="sc">*</span> hinnang <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">-</span> kaal) <span class="sc">*</span> mu_tau</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>y <span class="ot">&lt;-</span> <span class="fu">rev</span>(<span class="fu">seq_along</span>(haru))</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>oldpar <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">8</span>, <span class="dv">2</span>, <span class="dv">1</span>))</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(hinnang, y, <span class="at">xlim =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">100</span>, <span class="dv">400</span>), <span class="at">ylim =</span> <span class="fu">c</span>(<span class="fl">0.5</span>, <span class="fl">5.8</span>),</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>     <span class="at">yaxt =</span> <span class="st">"n"</span>, <span class="at">ylab =</span> <span class="st">""</span>, <span class="at">xlab =</span> <span class="st">"Mõjuhinnang"</span>, <span class="at">pch =</span> <span class="dv">16</span>,</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>     <span class="at">col =</span> <span class="st">"darkorange3"</span>, <span class="at">cex =</span> <span class="fl">1.2</span>)</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a><span class="fu">axis</span>(<span class="dv">2</span>, <span class="at">at =</span> y, <span class="at">labels =</span> haru, <span class="at">las =</span> <span class="dv">1</span>, <span class="at">tick =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">v =</span> mu_tau, <span class="at">col =</span> <span class="st">"grey45"</span>, <span class="at">lty =</span> <span class="dv">2</span>)</span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a><span class="fu">segments</span>(hinnang, y, koondatud, y, <span class="at">col =</span> <span class="st">"grey65"</span>, <span class="at">lwd =</span> <span class="dv">2</span>)</span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a><span class="fu">points</span>(hinnang, y, <span class="at">col =</span> <span class="st">"darkorange3"</span>, <span class="at">pch =</span> <span class="dv">16</span>, <span class="at">cex =</span> <span class="fl">1.2</span>)</span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a><span class="fu">points</span>(koondatud, y, <span class="at">col =</span> <span class="st">"steelblue4"</span>, <span class="at">pch =</span> <span class="dv">16</span>, <span class="at">cex =</span> <span class="fl">1.2</span>)</span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a><span class="fu">legend</span>(<span class="st">"topright"</span>, <span class="fu">c</span>(<span class="st">"Eraldi hinnang"</span>, <span class="st">"Osaliselt koondatud"</span>),</span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>       <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"darkorange3"</span>, <span class="st">"steelblue4"</span>), <span class="at">pch =</span> <span class="dv">16</span>, <span class="at">bty =</span> <span class="st">"n"</span>, <span class="at">cex =</span> <span class="fl">0.8</span>)</span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(oldpar)</span></code></pre></div><button title="Kopeeri lõikelauale" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div id="fig-bayes-pooling" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-bayes-pooling-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="20-bayes_files/figure-html/fig-bayes-pooling-1.png" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bayes-pooling-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Joonis&nbsp;B.2: Osaline koondamine: illustratiivsed majandusharude mõjuhinnangud enne ja pärast koondamist.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Sellist koondamist saab kasutada ka klassikalistes mitmetasandilistes mudelites. Bayesi raamistik võimaldab mugavalt edasi kanda ebakindlust kõigi mudeli parameetrite ja hüperparameetrite kohta.</p>
+<p>Ajaliselt erineva sekkumise algusega (<em>staggered adoption</em>) DiD korral ei lahenda Bayesi hindamine iseenesest tavapärase kahepoolsete fikseeritud efektidega regressiooni (TWFE) probleeme. Endiselt tuleb valida sobivad võrdlusrühmad ning defineerida ja identifitseerida huvipakkuvad rühma- ja perioodispetsiifilised mõjud.</p>
+</section>
+</section>
+<section id="bayesi-instrumentaalmuutujate-meetod-iv" class="level2" data-number="B.6">
+<h2 data-number="B.6" class="anchored" data-anchor-id="bayesi-instrumentaalmuutujate-meetod-iv"><span class="header-section-number">B.6</span> Bayesi instrumentaalmuutujate meetod (IV)</h2>
+<p>Tavalises instrumentaalmuutujate meetodis kasutame sageli kaheastmelist vähimruutude meetodit (2SLS). Bayesi lähenemise üks võimalus on kirjeldada endogeense selgitava tunnuse ja tulemustunnuse tekkimist ühise tõenäosusmudeliga:</p>
+<p><span class="math display">\[
+\begin{aligned}
+D_i&amp;=Z_i'\pi+X_i'\gamma+v_i,\\
+Y_i&amp;=\tau D_i+X_i'\beta+u_i.
+\end{aligned}
+\]</span></p>
+<p>Näiteks võime pideva endogeense tunnuse korral eeldada, et tingimuslikult eksogeensetele tunnustele kehtib</p>
+<p><span class="math display">\[
+\begin{pmatrix}u_i\\v_i\end{pmatrix}
+\sim N\left(
+\begin{pmatrix}0\\0\end{pmatrix},
+\begin{pmatrix}
+\sigma_u^2 &amp; \rho\sigma_u\sigma_v\\
+\rho\sigma_u\sigma_v &amp; \sigma_v^2
+\end{pmatrix}
+\right).
+\]</span></p>
+<p>Kui <span class="math inline">\(\rho\neq 0\)</span>, on <span class="math inline">\(D_i\)</span> tulemusvõrrandis endogeenne. Bayesi meetodi korral määrame eeljaotused nii regressioonikordajatele kui ka vealiikmete kovariatsioonimaatriksi parameetritele ning hindame nende ühise järeljaotuse.</p>
+<p>Selline lähenemine võib olla kasulik keerulisemate mittelineaarsete mudelite korral või siis, kui instrumendid on nõrgad. Binaarse endogeense tunnuse korral tuleb kasutada sobivat mudelit, näiteks latentse tunnusega probit-mudelit, mitte rakendada eespool toodud normaaljaotuse eeldust otse binaarsele tunnusele.</p>
+<p>Oluline on aga meeles pidada, et Bayesi meetod ei muuda nõrka instrumenti tugevaks ega mittekehtivat instrumenti kehtivaks. Nõrkade instrumentide korral võib järeljaotus sõltuda olulisel määral eeljaotusest. Instrumendi relevantsuse, eksogeensuse ja välistava kitsenduse eeldused tuleb endiselt sisuliselt põhjendada. Samuti ei ole konstantse mõjuga struktuurimudeli kordaja automaatselt sama mis binaarse instrumendiga identifitseeritud lokaalne keskmine põhjuslik mõju (LATE).</p>
+<p>Õpikus käsitletud Card (1995) hariduse tasuvuse näites saaks võrrelda klassikalise IV-meetodi tulemusi Bayesi ühise regressioonimudeli tulemustega ning uurida nende tundlikkust eeljaotuste suhtes.</p>
+<p>Endale: IV meetodi puhul saame Bayesi puhul hinnata ka</p>
+</section>
+<section id="bayesi-regressioonikatkestuse-meetod-rdd" class="level2" data-number="B.7">
+<h2 data-number="B.7" class="anchored" data-anchor-id="bayesi-regressioonikatkestuse-meetod-rdd"><span class="header-section-number">B.7</span> Bayesi regressioonikatkestuse meetod (RDD)</h2>
+<p>Olgu <span class="math inline">\(R_i\)</span> sekkumise määramise tunnus (<em>running variable</em>), <span class="math inline">\(c\)</span> läviväärtus ja <span class="math inline">\(D_i=\mathbb{1}(R_i\geq c)\)</span> sekkumises osalemise tunnus terava regressioonikatkestuse disaini korral.</p>
+<p>Läviväärtuse ümbruses võime kasutada lokaalset lineaarset mudelit</p>
+<p><span class="math display">\[
+Y_i=\alpha+\beta_1(R_i-c)+\tau D_i+
+\beta_2D_i(R_i-c)+\varepsilon_i,
+\qquad |R_i-c|\leq h,
+\]</span></p>
+<p>kus <span class="math inline">\(h\)</span> on akna laius (<em>bandwidth</em>). Parameeter <span class="math inline">\(\tau\)</span> kirjeldab tulemusnäitaja tingimusliku keskväärtuse hüpet läviväärtusel.</p>
+<p>Bayesi mudelis saame määrata regressioonikordajatele eeljaotused ja leida <span class="math inline">\(\tau\)</span> järeljaotuse. Keerukamates mudelites saab kasutada paindlikumaid seosefunktsioone ja analüüsida tulemuste tundlikkust näiteks funktsionaalse kuju või akna laiuse suhtes.</p>
+<p>Hägusa regressioonikatkestuse (<em>fuzzy RDD</em>) korral on mõju tavapäraste IV-eelduste kehtimisel identifitseeritud tulemuse ja sekkumises osalemise tõenäosuse hüpete suhtena:</p>
+<p><span class="math display">\[
+\tau_{FRD}=\frac{\Delta_Y}{\Delta_D}.
+\]</span></p>
+<p>Ühise Bayesi mudeli korral saab iga järeljaotuse tõmbe põhjal arvutada nende hüpete suhte <span class="math inline">\(\tau_{FRD}^{(s)}=\Delta_Y^{(s)}/\Delta_D^{(s)}\)</span>. Kui sekkumises osalemise tõenäosuse hüpe on nullilähedane, võib suhte järeljaotus olla väga hajus või raskesti kokkuvõetav.</p>
+<p>Bayesi regressioon ei kõrvalda RDD põhilisi identifitseerimise eeldusi: potentsiaalsete tulemuste tingimuslike keskväärtuste pidevust läviväärtusel ning hägusa disaini puhul vajalikke täiendavaid instrumentaalmuutuja eeldusi. Ka klassikalise lokaalse regressiooni nihke ja akna valikuga seotud probleemid ei kao pelgalt Bayesi hindamise kasutuselevõtuga.</p>
+</section>
+<section id="bayesi-sünteetiline-kontroll-ja-vastandstsenaariumi-prognoosimine" class="level2" data-number="B.8">
+<h2 data-number="B.8" class="anchored" data-anchor-id="bayesi-sünteetiline-kontroll-ja-vastandstsenaariumi-prognoosimine"><span class="header-section-number">B.8</span> Bayesi sünteetiline kontroll ja vastandstsenaariumi prognoosimine</h2>
+<p>Sünteetilise kontrolli meetodis (SCM) konstrueerime teiste objektide põhjal sekkumises osalenud objekti jaoks vastandstsenaariumi ehk hinnangu sellele, milline oleks olnud tulemus ilma sekkumiseta.</p>
+<p>Tavalises SCM-mudelis prognoosime sekkumises osalenud objekti tulemust ilma sekkumiseta järgmiselt:</p>
+<p><span class="math display">\[
+\widehat Y_{1t}(0)=\sum_{j=2}^{J+1}\widehat w_jY_{jt},
+\qquad \widehat w_j\geq 0,\qquad \sum_j\widehat w_j=1.
+\]</span></p>
+<p>Bayesi sünteetilise kontrolli mudelites saab näiteks kirjeldada kaalude ja prognoosivea ebakindlust ning genereerida mittevaadeldava tulemuse järelprognoosijaotuse (<em>posterior predictive distribution</em>).</p>
+<p>Teine, sellega seotud lähenemine on Bayesi struktuursete aegridade mudel (<em>Bayesian structural time series</em>, BSTS), mida kasutatakse näiteks R-paketis <code>CausalImpact</code> (Brodersen jt, 2015). See ei ole tingimata sama mudel mis klassikaline SCM: vastandstsenaariumi võib kirjeldada trendi, sesoonsuse ja kontrollaegridade regressioonimudeli abil.</p>
+<p>Iga järelprognoosijaotuse tõmbe <span class="math inline">\(s\)</span> korral saame arvutada sekkumise mõju:</p>
+<p><span class="math display">\[
+\tau_t^{(s)}=Y_{1t}-Y_{1t}^{(s)}(0).
+\]</span></p>
+<p>Selle põhjal saab kirjeldada nii perioodispetsiifilise kui ka kumulatiivse mõju ebakindlust.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>aeg <span class="ot">&lt;-</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">11</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>T0 <span class="ot">&lt;-</span> <span class="dv">6</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>y <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">86</span>, <span class="dv">92</span>, <span class="dv">89</span>, <span class="dv">101</span>, <span class="dv">98</span>, <span class="dv">117</span>, <span class="dv">127</span>, <span class="dv">137</span>, <span class="dv">147</span>, <span class="dv">152</span>, <span class="dv">166</span>)</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>cf <span class="ot">&lt;-</span> <span class="fu">c</span>(y[<span class="dv">1</span><span class="sc">:</span>T0], <span class="dv">116</span>, <span class="dv">117</span>, <span class="dv">119</span>, <span class="dv">122</span>, <span class="dv">126</span>)</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>cf_sd <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">5</span>, <span class="dv">8</span>, <span class="dv">11</span>, <span class="dv">14</span>, <span class="dv">17</span>)</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>post <span class="ot">&lt;-</span> (T0 <span class="sc">+</span> <span class="dv">1</span>)<span class="sc">:</span><span class="fu">length</span>(aeg)</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>lo <span class="ot">&lt;-</span> cf <span class="sc">-</span> <span class="fl">1.96</span> <span class="sc">*</span> cf_sd</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>hi <span class="ot">&lt;-</span> cf <span class="sc">+</span> <span class="fl">1.96</span> <span class="sc">*</span> cf_sd</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(aeg, y, <span class="at">type =</span> <span class="st">"n"</span>, <span class="at">ylim =</span> <span class="fu">range</span>(y, lo, hi),</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Aeg"</span>, <span class="at">ylab =</span> <span class="st">"Tulemusnäitaja"</span>)</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="fu">polygon</span>(<span class="fu">c</span>(aeg[<span class="fu">c</span>(T0, post)], <span class="fu">rev</span>(aeg[<span class="fu">c</span>(T0, post)])),</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>        <span class="fu">c</span>(lo[<span class="fu">c</span>(T0, post)], <span class="fu">rev</span>(hi[<span class="fu">c</span>(T0, post)])),</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>        <span class="at">col =</span> <span class="fu">adjustcolor</span>(<span class="st">"steelblue"</span>, <span class="at">alpha.f =</span> <span class="fl">0.22</span>), <span class="at">border =</span> <span class="cn">NA</span>)</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a><span class="fu">lines</span>(aeg, y, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">col =</span> <span class="st">"grey25"</span>)</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a><span class="fu">lines</span>(aeg[<span class="fu">c</span>(T0, post)], cf[<span class="fu">c</span>(T0, post)], <span class="at">lwd =</span> <span class="dv">2</span>,</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>      <span class="at">lty =</span> <span class="dv">2</span>, <span class="at">col =</span> <span class="st">"steelblue4"</span>)</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">v =</span> T0 <span class="sc">+</span> <span class="fl">0.5</span>, <span class="at">lty =</span> <span class="dv">3</span>)</span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a><span class="fu">legend</span>(<span class="st">"topleft"</span>, <span class="fu">c</span>(<span class="st">"Vaadeldud tulemus"</span>, <span class="st">"Vastandstsenaarium"</span>,</span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>                   <span class="st">"95% järelprognoosivahemik"</span>),</span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>       <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"grey25"</span>, <span class="st">"steelblue4"</span>, <span class="fu">adjustcolor</span>(<span class="st">"steelblue"</span>, <span class="fl">0.22</span>)),</span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>       <span class="at">lty =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">1</span>), <span class="at">lwd =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">8</span>), <span class="at">bty =</span> <span class="st">"n"</span>, <span class="at">cex =</span> <span class="fl">0.8</span>)</span></code></pre></div><button title="Kopeeri lõikelauale" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div id="fig-bayes-counterfactual" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-bayes-counterfactual-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="20-bayes_files/figure-html/fig-bayes-counterfactual-1.png" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bayes-counterfactual-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Joonis&nbsp;B.3: Illustratiivne vastandstsenaarium koos 95% järelprognoosivahemikuga. Tegemist on näidisandmete, mitte tegelikult hinnatud mudeliga.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Ka siin sõltub põhjuslik tõlgendus sellest, kas sekkumiseelsel perioodil hinnatud seos sobib kirjeldama vastandstsenaariumi sekkumisjärgsel perioodil. Kontrollobjektid ei tohi olla uuritava sekkumise poolt mõjutatud ning muid samaaegseid šokke tuleb arvesse võtta.</p>
+<p>Õpikus kasutatud Saksamaa taasühinemise näites võiks võrrelda nelja meetodit: klassikaline sünteetiline kontroll (SCM), sünteetiline DiD (SDID), laiendatud sünteetiline kontroll (ASCM) ja Bayesi vastandstsenaariumi mudel.</p>
+</section>
+<section id="bayesi-meetodid-regulariseerimine-ja-masinõpe" class="level2" data-number="B.9">
+<h2 data-number="B.9" class="anchored" data-anchor-id="bayesi-meetodid-regulariseerimine-ja-masinõpe"><span class="header-section-number">B.9</span> Bayesi meetodid, regulariseerimine ja masinõpe</h2>
+<section id="ridge-ja-lasso-seos-bayesi-meetoditega" class="level3">
+<h3 class="anchored" data-anchor-id="ridge-ja-lasso-seos-bayesi-meetoditega">Ridge ja LASSO seos Bayesi meetoditega</h3>
+<p>Bayesi järeljaotuse moodi ehk maksimaalse a posteriori hinnangu (<em>maximum a posteriori</em>, MAP) saame leida maksimeerides järeljaotuse tihedust:</p>
+<p><span class="math display">\[
+\widehat\theta_{MAP}=\arg\max_\theta
+\{\log p(\mathcal D\mid\theta)+\log p(\theta)\}.
+\]</span></p>
+<p>Kui lineaarse normaaljaotusega regressiooni korral on vealiikme dispersioon fikseeritud, vastab regressioonikordajate sõltumatu nullkeskmisega normaalne eeljaotus Ridge’i ruutkaristusele ja Laplace’i eeljaotus LASSO absoluutväärtuskaristusele (vastava skaleerimise korral).</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 32%">
+<col style="width: 41%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Regulariseerimismeetod</th>
+<th>Regressioonikordaja eeljaotus</th>
+<th>Karistusliige</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ridge</td>
+<td><span class="math inline">\(\beta_j\sim N(0,a^2)\)</span></td>
+<td><span class="math inline">\(\sum_j\beta_j^2\)</span></td>
+</tr>
+<tr class="even">
+<td>LASSO</td>
+<td><span class="math inline">\(\beta_j\sim Laplace(0,b)\)</span></td>
+<td><span class="math inline">\(\sum_j|\beta_j|\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>See samaväärsus puudutab MAP-hinnangut, mitte kogu järeljaotust ega tingimata järeljaotuse keskväärtust. Näiteks pideva Laplace’i eeljaotuse korral ei ole kordaja järeljaotuse tõenäosusmass täpselt nullis üldjuhul positiivne, kuigi LASSO punkthinnang võib olla null.</p>
+<p>Bayesi masinõppes kasutatakse ka teisi eeljaotusi, näiteks <em>horseshoe</em>-eeljaotust, mis võimaldab väikseid kordajaid tugevalt nulli poole tõmmata ja samal ajal suuri kordajaid vähem mõjutada. Põhjusliku mõju hindamisel tuleb endiselt pöörata tähelepanu segavate tunnuste kontrollimisele ning vältida huvipakkuva mõjuhinnangu sobimatut regulariseerimist. Bayesi eeljaotuse valik ei ole iseenesest samaväärne õpikus käsitletud range LASSO (<em>rigorous LASSO</em>) või topeltvaliku meetodiga.</p>
+</section>
+<section id="bayesi-kausaalmetsad" class="level3">
+<h3 class="anchored" data-anchor-id="bayesi-kausaalmetsad">Bayesi kausaalmetsad</h3>
+<p>Õpikus käsitletud regressioonipuude ja kausaalmetsade kõrval on võimalik kasutada Bayesi regressioonipuid (<em>Bayesian additive regression trees</em>, BART) ning spetsiaalselt põhjusliku mõju hindamiseks välja töötatud Bayesi kausaalmetsi (<em>Bayesian causal forests</em>, BCF; Hahn, Murray ja Carvalho, 2020).</p>
+<p>BCF-mudeli üks tüüpiline kuju on</p>
+<p><span class="math display">\[
+Y_i=\mu(X_i,\widehat e(X_i))+D_i\tau(X_i)+\varepsilon_i,
+\]</span></p>
+<p>kus</p>
+<ul>
+<li><span class="math inline">\(\widehat e(X_i)\)</span> on hinnatud sekkumises osalemise tõenäosus (<em>propensity score</em>);</li>
+<li><span class="math inline">\(\mu(X_i,\widehat e(X_i))\)</span> kirjeldab oodatavat tulemust ilma sekkumiseta;</li>
+<li><span class="math inline">\(\tau(X_i)\)</span> kirjeldab tunnuste <span class="math inline">\(X_i\)</span> järgi varieeruvat tingimuslikku keskmist põhjuslikku mõju (CATE), kui identifitseerimise eeldused kehtivad.</li>
+</ul>
+<p>Mõlemat funktsiooni kirjeldatakse eraldi Bayesi regressioonipuude kogumiga. See võimaldab kasutada baasprognoosi ja mõjude heterogeensuse jaoks erineva tugevusega regulariseerimist. Hinnatud osalemise tõenäosuse lisamine baasprognoosi mudelisse aitab vähendada teatavat regulariseerimisest tingitud segavate tegurite mõju (<em>regularization-induced confounding</em>).</p>
+<p>Bayesi kausaalmetsa abil saame kirjeldada nii keskmise mõju kui ka eri tunnustega inimeste või ettevõtete tingimuslike keskmiste mõjude järeljaotust. Tavapärases rakenduses on endiselt vaja tingimusliku sõltumatuse ja ühise toetuse eeldusi.</p>
+<p>R-is saab Bayesi kausaalmetsi hinnata paketiga <a href="https://cran.r-project.org/package=bcf"><code>bcf</code></a> ning võrrelda tulemusi näiteks õpikus kasutatud paketiga <code>grf</code>.</p>
+</section>
+</section>
+<section id="bayesi-regressiooni-praktiline-näide-r-is" class="level2" data-number="B.10">
+<h2 data-number="B.10" class="anchored" data-anchor-id="bayesi-regressiooni-praktiline-näide-r-is"><span class="header-section-number">B.10</span> Bayesi regressiooni praktiline näide R-is</h2>
+<p>Bayesi mudelite hindamiseks kasutatakse sageli simulatsioonimeetodeid. Markovi ahelate Monte Carlo meetodite (MCMC) idee on genereerida omavahel sõltuvaid tõmbeid ahelast, mille statsionaarne jaotus on soovitud järeljaotus. Pärast piisavat kohanemist ja konvergentsi saab nende tõmmete põhjal lähendada järeljaotuse omadusi.</p>
+<p>Üks võimalus Bayesi regressioonimudelite hindamiseks on R-pakett <a href="https://paulbuerkner.com/brms/"><code>brms</code></a>, mis kasutab Stan-i ja R-i regressioonimudelite tuttavat süntaksit. Allpool on lihtne kahe rühma ja kahe perioodi DiD näide. Tegemist on simuleeritud korduvate ristandmetega, kus igas rühma ja perioodi kombinatsioonis on sõltumatud vaatlused. Palka mõõdame sadades eurodes.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">123</span>)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">400</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">expand.grid</span>(<span class="at">treated =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">1</span>, <span class="at">post =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">1</span>,</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>                  <span class="at">observation =</span> <span class="fu">seq_len</span>(n <span class="sc">/</span> <span class="dv">4</span>))</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>df<span class="sc">$</span>wage <span class="ot">&lt;-</span> <span class="fu">with</span>(df, <span class="dv">15</span> <span class="sc">+</span> <span class="dv">1</span> <span class="sc">*</span> treated <span class="sc">+</span> <span class="fl">0.5</span> <span class="sc">*</span> post <span class="sc">+</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>                  <span class="fl">1.5</span> <span class="sc">*</span> treated <span class="sc">*</span> post <span class="sc">+</span> <span class="fu">rnorm</span>(n, <span class="at">sd =</span> <span class="dv">4</span>))</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>model_ols <span class="ot">&lt;-</span> <span class="fu">lm</span>(wage <span class="sc">~</span> treated <span class="sc">*</span> post, <span class="at">data =</span> df)</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(model_ols)</span></code></pre></div><button title="Kopeeri lõikelauale" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Call:
+lm(formula = wage ~ treated * post, data = df)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-10.2310  -2.6625  -0.1609   2.6267  13.3925 
+
+Coefficients:
+             Estimate Std. Error t value Pr(&gt;|t|)    
+(Intercept)   15.1661     0.3879  39.096   &lt;2e-16 ***
+treated        0.9971     0.5486   1.818   0.0699 .  
+post           0.7014     0.5486   1.278   0.2018    
+treated:post   0.7071     0.7758   0.911   0.3626    
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 3.879 on 396 degrees of freedom
+Multiple R-squared:  0.04887,   Adjusted R-squared:  0.04167 
+F-statistic: 6.783 on 3 and 396 DF,  p-value: 0.0001807</code></pre>
+</div>
+</div>
+<p>Bayesi mudelis määrame regressioonikordajatele eeljaotused. Näiteks eeldame enne andmete analüüsimist, et DiD-kordaja standardhälve on 2 ehk 200 eurot. Teiste parameetrite eeljaotused on samuti illustratiivsed ning lähtuvad palga mõõtühikust. Tegelikus uuringus tuleb eeljaotusi põhjendada.</p>
+<p>Järgmiste koodiplokkide automaatne käivitamine õpiku renderdamisel on välja lülitatud (<code>eval: false</code>), sest Stan-i mudeli kompileerimine ja MCMC hindamine võib võtta aega ning eeldab vastava tarkvara olemasolu. Koodi saab käivitada R-is.</p>
+<p><strong>EI TÖÖTA</strong></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co">#install.packages("brms", dependencies = TRUE)</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(BH)</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(brms)</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>model_bayes <span class="ot">&lt;-</span> <span class="fu">brm</span>(</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>  wage <span class="sc">~</span> treated <span class="sc">*</span> post,</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> df,</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">family =</span> <span class="fu">gaussian</span>(),</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">prior =</span> <span class="fu">c</span>(</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>    <span class="fu">prior</span>(<span class="fu">normal</span>(<span class="dv">15</span>, <span class="dv">5</span>), <span class="at">class =</span> <span class="st">"Intercept"</span>),</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>    <span class="fu">prior</span>(<span class="fu">normal</span>(<span class="dv">0</span>, <span class="dv">2</span>), <span class="at">class =</span> <span class="st">"b"</span>),</span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>    <span class="fu">prior</span>(<span class="fu">exponential</span>(<span class="fl">0.25</span>), <span class="at">class =</span> <span class="st">"sigma"</span>)</span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>  <span class="at">chains =</span> <span class="dv">4</span>,</span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>  <span class="at">iter =</span> <span class="dv">1000</span>,</span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>  <span class="at">seed =</span> <span class="dv">123</span></span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(model_bayes)</span>
+<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(model_bayes)</span>
+<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a><span class="fu">pp_check</span>(model_bayes)</span></code></pre></div><button title="Kopeeri lõikelauale" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Funktsioon <code>summary()</code> esitab regressioonikordajate järeljaotuse keskväärtused, standardhälbed ja tõenäosusvahemikud ning MCMC diagnostika näitajad. Funktsioon <code>plot()</code> võimaldab vaadata järeljaotusi ja simulatsiooniahelate käitumist. Funktsioon <code>pp_check()</code> aitab hinnata, kas mudeli genereeritud andmed sarnanevad tegelike andmetega.</p>
+<p>Kordaja <code>b_treated:post</code> järeljaotuse põhjal arvutame DiD-mõju eurodes, selle 95% tõenäosusvahemiku ning tõenäosuse, et mõju on positiivne või ületab 100 eurot.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(posterior)</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>draws <span class="ot">&lt;-</span> <span class="fu">as_draws_df</span>(model_bayes)</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>tau <span class="ot">&lt;-</span> <span class="dv">100</span> <span class="sc">*</span> draws[[<span class="st">"b_treated:post"</span>]]</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(tau)</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="fu">sd</span>(tau)</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="fu">quantile</span>(tau, <span class="fu">c</span>(<span class="fl">0.025</span>, <span class="fl">0.975</span>))</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(tau <span class="sc">&gt;</span> <span class="dv">0</span>)</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(tau <span class="sc">&gt;</span> <span class="dv">100</span>)</span></code></pre></div><button title="Kopeeri lõikelauale" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Enne järeljaotuse põhjal järelduste tegemist tuleb kontrollida simulatsiooniahelate konvergentsi. Näiteks peaks <span class="math inline">\(\widehat R\)</span> olema ligikaudu 1 (soovitatavalt alla 1,01) ja efektiivne valimi maht (<em>effective sample size</em>, ESS) piisavalt suur. Stan-i korral tuleb tähelepanu pöörata ka divergentsetele iteratsioonidele. Samuti tuleb teha eeljaotuste tundlikkuse analüüsi ja kontrollida mudeli sobivust.</p>
+<p>Paneelandmete korral tuleks arvestada sama objekti korduvate vaatluste sõltuvusega ning vajaduse korral ka kõrgema taseme klasterdumisega. Käesolev lihtne mudel ei ole üldine paneelandmete DiD lahendus.</p>
+</section>
+<section id="kokkuvõte-ja-aruteluküsimused" class="level2" data-number="B.11">
+<h2 data-number="B.11" class="anchored" data-anchor-id="kokkuvõte-ja-aruteluküsimused"><span class="header-section-number">B.11</span> Kokkuvõte ja aruteluküsimused</h2>
+<p>Bayesi statistika võimaldab ühendada varasema informatsiooni vaadeldud andmetega ning väljendada ebakindlust põhjusliku mõju kohta tõenäosusjaotusena. Eriti kasulik võib see olla heterogeensete mõjude analüüsis, väikese valimi või ebatäpsete hinnangute korral, keeruliste mudelite hindamisel ning majanduspoliitiliste otsuste tegemisel ebakindluse tingimustes.</p>
+<p>Bayesi meetodite peamine piirang põhjusliku mõju hindamisel on sama mis klassikaliste meetodite korral: hinnangu põhjuslik tõlgendus sõltub uurimisdisainist ja identifitseerimise eeldustest. Kui andmed ei võimalda mõju identifitseerida, võib täpne järeljaotus tuleneda tugevatest eeljaotustest või muudest mudeli eeldustest. Seda tuleb tulemuste esitamisel selgelt kirjeldada.</p>
+<p>Aruteluküsimused:</p>
+<ol type="1">
+<li>Muuda koolituse mõju näites eeljaotuse standardhälve 200 eurolt 50 eurole. Kuidas muutuvad järeljaotuse keskväärtus, tõenäosusvahemik ja positiivse mõju tõenäosus? Miks?</li>
+<li>Miks võib osaline koondamine olla kasulik tööturumeetmete mõju hindamisel eri vanuserühmades?</li>
+<li>Miks ei lahenda Bayesi regressioon iseenesest DiD paralleelsete trendide eelduse rikkumist ega IV-meetodi nõrga instrumendi probleemi?</li>
+<li>Mille poolest erineb klassikalise sünteetilise kontrolli punkthinnang Bayesi vastandstsenaariumi järelprognoosijaotusest?</li>
+<li>Milliseid eeljaotusi kasutaksid ettevõtlustoetuse mõju hindamisel juhul, kui varasemad uuringud annavad vastuolulisi tulemusi? Kuidas kontrolliksid tulemuste tundlikkust?</li>
+<li>Oletame, et koolitusprogramm maksab 1000 eurot inimese kohta ja suurendab palka 12 kuu jooksul. Kuidas arvutaksid järeljaotuse tõmmete põhjal tõenäosuse, et palgatõus ületab koolituse maksumuse? Milliseid täiendavaid eeldusi ja andmeid vajaksid tegeliku sotsiaalmajandusliku tasuvuse analüüsiks?</li>
+</ol>
+</section>
+<section id="soovituslik-kirjandus-ja-materjalid" class="level2" data-number="B.12">
+<h2 data-number="B.12" class="anchored" data-anchor-id="soovituslik-kirjandus-ja-materjalid"><span class="header-section-number">B.12</span> Soovituslik kirjandus ja materjalid</h2>
+<ul>
+<li>Brodersen, K. H., Gallusser, F., Koehler, J., Remy, N. ja Scott, S. L. (2015). Inferring causal impact using Bayesian structural time-series models. <em>Annals of Applied Statistics</em>, 9(1), 247–274. <a href="https://doi.org/10.1214/14-AOAS788" class="uri">https://doi.org/10.1214/14-AOAS788</a></li>
+<li>Card, D. (1995). Using geographic variation in college proximity to estimate the return to schooling. Teoses L. N. Christofides, E. K. Grant ja R. Swidinsky (toim.), <em>Aspects of Labour Market Behaviour: Essays in Honour of John Vanderkamp</em>. University of Toronto Press.</li>
+<li>Hahn, P. R., Murray, J. S. ja Carvalho, C. M. (2020). Bayesian regression tree models for causal inference: Regularization, confounding, and heterogeneous effects. <em>Bayesian Analysis</em>, 15(3), 965–1056. <a href="https://doi.org/10.1214/19-BA1195" class="uri">https://doi.org/10.1214/19-BA1195</a></li>
+<li>Li, F., Ding, P. ja Mealli, F. (2023). Bayesian causal inference: A critical review. <em>Philosophical Transactions of the Royal Society A</em>, 381, 20220153. <a href="https://doi.org/10.1098/rsta.2022.0153" class="uri">https://doi.org/10.1098/rsta.2022.0153</a></li>
+<li>McElreath, R. (2020). <em>Statistical Rethinking: A Bayesian Course with Examples in R and Stan</em>. 2. trükk. CRC Press. <a href="https://xcelab.net/rm/">Õppematerjalid</a>.</li>
+<li>Rubin, D. B. (1978). Bayesian inference for causal effects: The role of randomization. <em>Annals of Statistics</em>, 6(1), 34–58. <a href="https://doi.org/10.1214/aos/1176344064" class="uri">https://doi.org/10.1214/aos/1176344064</a></li>
+<li>R-paketi <code>brms</code> <a href="https://paulbuerkner.com/brms/">dokumentatsioon</a>.</li>
+<li>R-paketi <code>bcf</code> <a href="https://cran.r-project.org/package=bcf">dokumentatsioon</a>.</li>
+<li>R-paketi <code>CausalImpact</code> <a href="https://google.github.io/CausalImpact/">dokumentatsioon</a>.</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Kopeeritud!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Kopeeritud!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/andresvork\.github\.io\/mojuopik");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./12-dml.html" class="pagination-link" aria-label="Kahekordne masinõpe (DML) üldisemalt">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Kahekordne masinõpe (DML) üldisemalt</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./eesti_mojuhindamised.html" class="pagination-link" aria-label="Eestis tehtud põhjusliku mõju hindamise uuringud">
+        <span class="nav-page-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Eestis tehtud põhjusliku mõju hindamise uuringud</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/AndresVork/mojuopik/blob/main/20-bayes.qmd" class="toc-action"><i class="bi bi-github"></i>Vaata allikat</a></li><li><a href="https://github.com/AndresVork/mojuopik/issues/new" class="toc-action"><i class="bi empty"></i>Teata probleemist</a></li></ul></div></div></div></footer></body></html>

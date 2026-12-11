@@ -2,13 +2,14 @@ body {
   font-size: 0.9em;
 }
 
-/* Raamatu sisu H1 ja H2 pealkirjad väiksemaks */
+/* Pealkirjade suurused */
+
 h1 {
-  font-size: 1.4rem;   /* vali endale sobiv suurus */
+  font-size: 1.4rem;
 }
 
 h1 .chapter-title {
-  font-size: 0.9em;   /* veel pisem pealkirja tekst */
+  font-size: 0.9em;
 }
 
 h2 {
@@ -19,7 +20,8 @@ h3 {
   font-size: 1.05rem;
 }
 
-/* Hide section numbers in right-hand TOC */
+/* Peida numbrid parempoolses sisukorras */
+
 #quarto-margin-sidebar #TOC .header-section-number {
   display: none;
 }

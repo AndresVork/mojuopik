@@ -215,7 +215,7 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./14-contdid.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Erinevuste vahe pideva sekkumise korral</span></span></a>
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Erinevuste erinevus pideva sekkumise korral</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -263,7 +263,7 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./09-synthdid.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Sünteetiline erinevuste-vahe meetod (SDID)</span></span></a>
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Sünteetiline erinevuste-erinevuse meetod (SDID)</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -302,25 +302,31 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./12-dml.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Kahekordne masinõpe (DML)</span></span></a>
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Kahekordne masinõpe (DML) üldisemalt</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./20-bayes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Bayesi meetodid mõju hindamisel</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./eesti_mojuhindamised.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Eestis tehtud põhjusliku mõju hindamise uuringud</span></span></a>
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Eestis tehtud põhjusliku mõju hindamise uuringud</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./pohimoistedkordamiseks.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Põhimõisted eksamiks kordamiseks</span></span></a>
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Põhimõisted eksamiks kordamiseks</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./lisa_eis_ettevotlusmeetmete_mojuhindamine.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Ettevõtlusmeetmete mõju hindamise näiteid</span></span></a>
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">Ettevõtlusmeetmete mõju hindamise näiteid</span></span></a>
   </div>
 </li>
       </ul>
@@ -375,7 +381,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Muudetud</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">24/10/2026</p>
+      <p class="date-modified">11/12/2026</p>
     </div>
   </div>
     
@@ -436,16 +442,16 @@ D_t =
 <p>Kui ilma reformita oleks tulemus aja jooksul lõikepunkti ümbruses sujuvalt muutunud, võib seda hüpet tõlgendada reformi lokaalse põhjusliku mõjuna.</p>
 <p>Potentsiaalsete tulemuste keeles vajame eeldust</p>
 <p><span class="math display">\[
-\lim_{t\downarrow c}E(Y_t^0\mid T_t=t)
+\lim_{t\downarrow c}E(Y_t(0)\mid T_t=t)
 =
-\lim_{t\uparrow c}E(Y_t^0\mid T_t=t).
+\lim_{t\uparrow c}E(Y_t(0)\mid T_t=t).
 \]</span></p>
 <p>See tähendab, et <strong>reformi puudumisel ei oleks tulemus täpselt hetkel</strong> <span class="math inline">\(c\)</span> hüppeliselt muutunud.</p>
 <p>Sellisel juhul:</p>
 <p><span class="math display">\[
 \tau^{RDiT}
 =
-E(Y_c^1-Y_c^0).
+E(Y_c(1)-Y_c(0)).
 \]</span></p>
 <p>Tegemist on lokaalse mõjuga reformi jõustumise ajahetkel.</p>
 </section>
@@ -537,8 +543,8 @@ E(Y_t\mid T_t)
 </table>
 <p>Mõlemal juhul püüame eristada kahte asja:</p>
 <ol type="1">
-<li>tulemuse <strong>sujuvat muutumist</strong> jooksva tunnuse suhtes;</li>
-<li><strong>diskreetset hüpet</strong> lõikepunktis.</li>
+<li>tulemuse sujuvat muutumist jooksva tunnuse suhtes;</li>
+<li>diskreetset hüpet lõikepunktis.</li>
 </ol>
 </section>
 <section id="mille-poolest-rdit-erineb-tavalisest-rdd-st" class="level3">
@@ -605,7 +611,7 @@ Y_t
 =
 \alpha
 +
-\delta D_t
+\tau D_t
 +
 \beta_0\widetilde T_t
 +
@@ -618,7 +624,7 @@ Y_t
 <ul>
 <li><span class="math inline">\(\alpha\)</span> – tulemuse tase vahetult enne reformi;</li>
 <li><span class="math inline">\(\beta_0\)</span> – reformieelne trend;</li>
-<li><span class="math inline">\(\delta\)</span> – vahetu taseme muutus reformi hetkel;</li>
+<li><span class="math inline">\(\tau\)</span> – vahetu taseme muutus reformi hetkel;</li>
 <li><span class="math inline">\(\beta_1\)</span> – trendi muutus pärast reformi.</li>
 </ul>
 <p>RDiT rõhutab tavaliselt rohkem <strong>lokaalset võrdlust lõikepunkti ümbruses</strong>, samas kui interrupted time series kasutab sageli pikemat reformieelset ja reformijärgset aegrida ning modelleerib eksplitsiitselt selle dünaamikat.</p>
@@ -760,7 +766,7 @@ Joonis&nbsp;9.1: Aegrea katkemise näide
 Y_t
 =
 \alpha+
-\delta D_t+
+\tau D_t+
 \beta_0\widetilde T_t+
 \beta_1D_t\widetilde T_t+
 \varepsilon_t.
@@ -934,17 +940,20 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 <span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(rd_time)</span></code></pre></div><button title="Kopeeri lõikelauale" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>Sharp RD estimates using local polynomial regression.
+<pre><code>Call: rdrobust
+
+Sharp RD estimates using local polynomial regression.
 
 Number of Obs.                  365
 BW type                       mserd
 Kernel                   Triangular
 VCE method                       NN
 
+                               Left        Right
 Number of Obs.                  181          184
 Eff. Number of Obs.              72           73
 Order est. (p)                    1            1
-Order bias  (q)                   2            2
+Order bias (q)                    2            2
 BW est. (h)                  72.840       72.840
 BW bias (b)                 112.373      112.373
 rho (h/b)                     0.648        0.648
