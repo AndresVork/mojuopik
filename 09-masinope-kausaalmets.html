@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>16&nbsp; Masinõppemeetodid mõju hindamisel: puust kausaalmetsani – Põhjuslike seoste hindamine majanduses</title>
+<title>17&nbsp; Masinõppemeetodid mõju hindamisel: puust kausaalmetsani – Põhjuslike seoste hindamine majanduses</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -66,7 +66,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
 <link href="./10-mllasso.html" rel="next">
-<link href="./09-synthascm.html" rel="prev">
+<link href="./12-dml.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
@@ -158,7 +158,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Lülita külgriba navigeerimist" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./09-masinope-kausaalmets.html"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Masinõppemeetodid mõju hindamisel: puust kausaalmetsani</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./09-masinope-kausaalmets.html"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Masinõppemeetodid mõju hindamisel: puust kausaalmetsani</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Lülita külgriba navigeerimist" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Otsi" onclick="window.quartoOpenSearch();">
@@ -284,14 +284,20 @@ window.Quarto = {
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./12-dml.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Kahekordne masinõpe (DML)</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./09-masinope-kausaalmets.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Masinõppemeetodid mõju hindamisel: puust kausaalmetsani</span></span></a>
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Masinõppemeetodid mõju hindamisel: puust kausaalmetsani</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./10-mllasso.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">LASSO mõju hindamisel</span></span></a>
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">LASSO mõju hindamisel</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -311,8 +317,8 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./12-dml.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Kahekordne masinõpe (DML) üldisemalt</span></span></a>
+  <a href="./21-paneeldml.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Kahekordne masinõpe paneelandmetel</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -351,8 +357,8 @@ window.Quarto = {
     <h2 id="toc-title">Sisukord</h2>
    
   <ul>
-  <li><a href="#ökonomeetria-ja-masinõpe" id="toc-ökonomeetria-ja-masinõpe" class="nav-link active" data-scroll-target="#ökonomeetria-ja-masinõpe"><span class="header-section-number">16.1</span> Ökonomeetria ja masinõpe</a></li>
-  <li><a href="#otsustuspuu" id="toc-otsustuspuu" class="nav-link" data-scroll-target="#otsustuspuu"><span class="header-section-number">16.2</span> Otsustuspuu</a>
+  <li><a href="#ökonomeetria-ja-masinõpe" id="toc-ökonomeetria-ja-masinõpe" class="nav-link active" data-scroll-target="#ökonomeetria-ja-masinõpe"><span class="header-section-number">17.1</span> Ökonomeetria ja masinõpe</a></li>
+  <li><a href="#otsustuspuu" id="toc-otsustuspuu" class="nav-link" data-scroll-target="#otsustuspuu"><span class="header-section-number">17.2</span> Otsustuspuu</a>
   <ul class="collapse">
   <li><a href="#põhiidee" id="toc-põhiidee" class="nav-link" data-scroll-target="#põhiidee">Põhiidee</a></li>
   <li><a href="#regressioonipuu" id="toc-regressioonipuu" class="nav-link" data-scroll-target="#regressioonipuu">Regressioonipuu</a></li>
@@ -363,7 +369,7 @@ window.Quarto = {
   <li><a href="#puu-põhiprobleem-suur-dispersioon" id="toc-puu-põhiprobleem-suur-dispersioon" class="nav-link" data-scroll-target="#puu-põhiprobleem-suur-dispersioon">Puu põhiprobleem: suur dispersioon</a></li>
   <li><a href="#treeningandmed-testandmed-ja-ristvalideerimine" id="toc-treeningandmed-testandmed-ja-ristvalideerimine" class="nav-link" data-scroll-target="#treeningandmed-testandmed-ja-ristvalideerimine">Treeningandmed, testandmed ja ristvalideerimine</a></li>
   </ul></li>
-  <li><a href="#r-i-näide-otsustuspuu" id="toc-r-i-näide-otsustuspuu" class="nav-link" data-scroll-target="#r-i-näide-otsustuspuu"><span class="header-section-number">16.3</span> R-i näide: otsustuspuu</a>
+  <li><a href="#r-i-näide-otsustuspuu" id="toc-r-i-näide-otsustuspuu" class="nav-link" data-scroll-target="#r-i-näide-otsustuspuu"><span class="header-section-number">17.3</span> R-i näide: otsustuspuu</a>
   <ul class="collapse">
   <li><a href="#paketid" id="toc-paketid" class="nav-link" data-scroll-target="#paketid">Paketid</a></li>
   <li><a href="#andmed" id="toc-andmed" class="nav-link" data-scroll-target="#andmed">Andmed</a></li>
@@ -372,7 +378,7 @@ window.Quarto = {
   <li><a href="#sügav-puu-ja-kärpimine" id="toc-sügav-puu-ja-kärpimine" class="nav-link" data-scroll-target="#sügav-puu-ja-kärpimine">Sügav puu ja kärpimine</a></li>
   <li><a href="#prognoos-testvalimile" id="toc-prognoos-testvalimile" class="nav-link" data-scroll-target="#prognoos-testvalimile">Prognoos testvalimile</a></li>
   </ul></li>
-  <li><a href="#juhumets" id="toc-juhumets" class="nav-link" data-scroll-target="#juhumets"><span class="header-section-number">16.4</span> Juhumets</a>
+  <li><a href="#juhumets" id="toc-juhumets" class="nav-link" data-scroll-target="#juhumets"><span class="header-section-number">17.4</span> Juhumets</a>
   <ul class="collapse">
   <li><a href="#bagging" id="toc-bagging" class="nav-link" data-scroll-target="#bagging">Bagging</a></li>
   <li><a href="#mis-teeb-juhumetsast-juhumetsa" id="toc-mis-teeb-juhumetsast-juhumetsa" class="nav-link" data-scroll-target="#mis-teeb-juhumetsast-juhumetsa">Mis teeb juhumetsast juhumetsa?</a></li>
@@ -380,14 +386,14 @@ window.Quarto = {
   <li><a href="#ausad-puud" id="toc-ausad-puud" class="nav-link" data-scroll-target="#ausad-puud">Ausad puud</a></li>
   <li><a href="#juhumetsa-tunnuste-olulisus" id="toc-juhumetsa-tunnuste-olulisus" class="nav-link" data-scroll-target="#juhumetsa-tunnuste-olulisus">Juhumetsa tunnuste olulisus</a></li>
   </ul></li>
-  <li><a href="#r-i-näide-juhumets-prognoosimiseks" id="toc-r-i-näide-juhumets-prognoosimiseks" class="nav-link" data-scroll-target="#r-i-näide-juhumets-prognoosimiseks"><span class="header-section-number">16.5</span> R-i näide: juhumets prognoosimiseks</a></li>
-  <li><a href="#juhumets-regressiooniga-kohandamise-meetodis" id="toc-juhumets-regressiooniga-kohandamise-meetodis" class="nav-link" data-scroll-target="#juhumets-regressiooniga-kohandamise-meetodis"><span class="header-section-number">16.6</span> Juhumets regressiooniga kohandamise meetodis</a></li>
-  <li><a href="#r-i-näide-kaks-juhumetsa" id="toc-r-i-näide-kaks-juhumetsa" class="nav-link" data-scroll-target="#r-i-näide-kaks-juhumetsa"><span class="header-section-number">16.7</span> R-i näide: kaks juhumetsa</a></li>
-  <li><a href="#heterogeenne-mõju" id="toc-heterogeenne-mõju" class="nav-link" data-scroll-target="#heterogeenne-mõju"><span class="header-section-number">16.8</span> Heterogeenne mõju</a>
+  <li><a href="#r-i-näide-juhumets-prognoosimiseks" id="toc-r-i-näide-juhumets-prognoosimiseks" class="nav-link" data-scroll-target="#r-i-näide-juhumets-prognoosimiseks"><span class="header-section-number">17.5</span> R-i näide: juhumets prognoosimiseks</a></li>
+  <li><a href="#juhumets-regressiooniga-kohandamise-meetodis" id="toc-juhumets-regressiooniga-kohandamise-meetodis" class="nav-link" data-scroll-target="#juhumets-regressiooniga-kohandamise-meetodis"><span class="header-section-number">17.6</span> Juhumets regressiooniga kohandamise meetodis</a></li>
+  <li><a href="#r-i-näide-kaks-juhumetsa" id="toc-r-i-näide-kaks-juhumetsa" class="nav-link" data-scroll-target="#r-i-näide-kaks-juhumetsa"><span class="header-section-number">17.7</span> R-i näide: kaks juhumetsa</a></li>
+  <li><a href="#heterogeenne-mõju" id="toc-heterogeenne-mõju" class="nav-link" data-scroll-target="#heterogeenne-mõju"><span class="header-section-number">17.8</span> Heterogeenne mõju</a>
   <ul class="collapse">
   <li><a href="#miks-mitte-lihtsalt-regressioon-interaktsioonidega" id="toc-miks-mitte-lihtsalt-regressioon-interaktsioonidega" class="nav-link" data-scroll-target="#miks-mitte-lihtsalt-regressioon-interaktsioonidega">Miks mitte lihtsalt regressioon interaktsioonidega?</a></li>
   </ul></li>
-  <li><a href="#kausaalmets-causal-forest" id="toc-kausaalmets-causal-forest" class="nav-link" data-scroll-target="#kausaalmets-causal-forest"><span class="header-section-number">16.9</span> Kausaalmets: causal forest</a>
+  <li><a href="#kausaalmets-causal-forest" id="toc-kausaalmets-causal-forest" class="nav-link" data-scroll-target="#kausaalmets-causal-forest"><span class="header-section-number">17.9</span> Kausaalmets: causal forest</a>
   <ul class="collapse">
   <li><a href="#mida-kausaalmets-prognoosib" id="toc-mida-kausaalmets-prognoosib" class="nav-link" data-scroll-target="#mida-kausaalmets-prognoosib">Mida kausaalmets prognoosib?</a></li>
   <li><a href="#kuidas-kausaalmets-puud-jagab" id="toc-kuidas-kausaalmets-puud-jagab" class="nav-link" data-scroll-target="#kuidas-kausaalmets-puud-jagab">Kuidas kausaalmets puud jagab?</a></li>
@@ -395,7 +401,7 @@ window.Quarto = {
   <li><a href="#seos-aipw-ga" id="toc-seos-aipw-ga" class="nav-link" data-scroll-target="#seos-aipw-ga">Seos AIPW-ga</a></li>
   <li><a href="#sama-idee-kausaalmetsas" id="toc-sama-idee-kausaalmetsas" class="nav-link" data-scroll-target="#sama-idee-kausaalmetsas">Sama idee kausaalmetsas</a></li>
   </ul></li>
-  <li><a href="#näide-ris---kausaalmets" id="toc-näide-ris---kausaalmets" class="nav-link" data-scroll-target="#näide-ris---kausaalmets"><span class="header-section-number">16.10</span> Näide Ris - kausaalmets</a>
+  <li><a href="#näide-ris---kausaalmets" id="toc-näide-ris---kausaalmets" class="nav-link" data-scroll-target="#näide-ris---kausaalmets"><span class="header-section-number">17.10</span> Näide Ris - kausaalmets</a>
   <ul class="collapse">
   <li><a href="#hindame-kausaalmetsa" id="toc-hindame-kausaalmetsa" class="nav-link" data-scroll-target="#hindame-kausaalmetsa">Hindame kausaalmetsa</a></li>
   <li><a href="#cate-prognoosid" id="toc-cate-prognoosid" class="nav-link" data-scroll-target="#cate-prognoosid">CATE prognoosid</a></li>
@@ -403,7 +409,7 @@ window.Quarto = {
   <li><a href="#att-ja-atu" id="toc-att-ja-atu" class="nav-link" data-scroll-target="#att-ja-atu">ATT ja ATU</a></li>
   <li><a href="#vaatame-aipw-skoore-otse" id="toc-vaatame-aipw-skoore-otse" class="nav-link" data-scroll-target="#vaatame-aipw-skoore-otse">Vaatame AIPW-skoore otse</a></li>
   </ul></li>
-  <li><a href="#kas-kausaalmets-leidis-mõju-heterogeensust" id="toc-kas-kausaalmets-leidis-mõju-heterogeensust" class="nav-link" data-scroll-target="#kas-kausaalmets-leidis-mõju-heterogeensust"><span class="header-section-number">16.11</span> Kas kausaalmets leidis mõju heterogeensust?</a>
+  <li><a href="#kas-kausaalmets-leidis-mõju-heterogeensust" id="toc-kas-kausaalmets-leidis-mõju-heterogeensust" class="nav-link" data-scroll-target="#kas-kausaalmets-leidis-mõju-heterogeensust"><span class="header-section-number">17.11</span> Kas kausaalmets leidis mõju heterogeensust?</a>
   <ul class="collapse">
   <li><a href="#fännidele---ülaltoodud-heterogeensuse-mõju-regressioonimudel-käsitsi" id="toc-fännidele---ülaltoodud-heterogeensuse-mõju-regressioonimudel-käsitsi" class="nav-link" data-scroll-target="#fännidele---ülaltoodud-heterogeensuse-mõju-regressioonimudel-käsitsi">Fännidele - ülaltoodud heterogeensuse mõju regressioonimudel käsitsi</a></li>
   <li><a href="#millised-tunnused-kirjeldavad-mõju-heterogeensust" id="toc-millised-tunnused-kirjeldavad-mõju-heterogeensust" class="nav-link" data-scroll-target="#millised-tunnused-kirjeldavad-mõju-heterogeensust">Millised tunnused kirjeldavad mõju heterogeensust?</a></li>
@@ -411,14 +417,14 @@ window.Quarto = {
   <li><a href="#heterogeense-mõju-hindamine-regressioonimudeliga" id="toc-heterogeense-mõju-hindamine-regressioonimudeliga" class="nav-link" data-scroll-target="#heterogeense-mõju-hindamine-regressioonimudeliga">Heterogeense mõju hindamine regressioonimudeliga</a></li>
   <li><a href="#kelle-jaoks-on-prognoositud-mõju-suurim" id="toc-kelle-jaoks-on-prognoositud-mõju-suurim" class="nav-link" data-scroll-target="#kelle-jaoks-on-prognoositud-mõju-suurim">Kelle jaoks on prognoositud mõju suurim?</a></li>
   </ul></li>
-  <li><a href="#kokkuvõte-kolm-erinevat-viisi-kasutada-metsa-mõju-hindamisel" id="toc-kokkuvõte-kolm-erinevat-viisi-kasutada-metsa-mõju-hindamisel" class="nav-link" data-scroll-target="#kokkuvõte-kolm-erinevat-viisi-kasutada-metsa-mõju-hindamisel"><span class="header-section-number">16.12</span> Kokkuvõte: Kolm erinevat viisi kasutada metsa mõju hindamisel</a>
+  <li><a href="#kokkuvõte-kolm-erinevat-viisi-kasutada-metsa-mõju-hindamisel" id="toc-kokkuvõte-kolm-erinevat-viisi-kasutada-metsa-mõju-hindamisel" class="nav-link" data-scroll-target="#kokkuvõte-kolm-erinevat-viisi-kasutada-metsa-mõju-hindamisel"><span class="header-section-number">17.12</span> Kokkuvõte: Kolm erinevat viisi kasutada metsa mõju hindamisel</a>
   <ul class="collapse">
   <li><a href="#juhumets-ainult-prognoosimiseks" id="toc-juhumets-ainult-prognoosimiseks" class="nav-link" data-scroll-target="#juhumets-ainult-prognoosimiseks">1. Juhumets ainult prognoosimiseks</a></li>
   <li><a href="#kaks-juhumetsa-potentsiaalsete-tulemuste-jaoks" id="toc-kaks-juhumetsa-potentsiaalsete-tulemuste-jaoks" class="nav-link" data-scroll-target="#kaks-juhumetsa-potentsiaalsete-tulemuste-jaoks">2. Kaks juhumetsa potentsiaalsete tulemuste jaoks</a></li>
   <li><a href="#kausaalmets" id="toc-kausaalmets" class="nav-link" data-scroll-target="#kausaalmets">3. Kausaalmets</a></li>
   <li><a href="#millal-võiks-kausaalmetsast-kasu-olla" id="toc-millal-võiks-kausaalmetsast-kasu-olla" class="nav-link" data-scroll-target="#millal-võiks-kausaalmetsast-kasu-olla">Millal võiks kausaalmetsast kasu olla?</a></li>
   </ul></li>
-  <li><a href="#viited-ja-lisalugemine" id="toc-viited-ja-lisalugemine" class="nav-link" data-scroll-target="#viited-ja-lisalugemine"><span class="header-section-number">16.13</span> Viited ja lisalugemine</a></li>
+  <li><a href="#viited-ja-lisalugemine" id="toc-viited-ja-lisalugemine" class="nav-link" data-scroll-target="#viited-ja-lisalugemine"><span class="header-section-number">17.13</span> Viited ja lisalugemine</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/AndresVork/mojuopik/blob/main/09-masinope-kausaalmets.qmd" class="toc-action"><i class="bi bi-github"></i>Vaata allikat</a></li><li><a href="https://github.com/AndresVork/mojuopik/issues/new" class="toc-action"><i class="bi empty"></i>Teata probleemist</a></li></ul></div></nav>
     </div>
@@ -427,7 +433,7 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Masinõppemeetodid mõju hindamisel: puust kausaalmetsani</span></h1>
+<h1 class="title"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Masinõppemeetodid mõju hindamisel: puust kausaalmetsani</span></h1>
 </div>
 
 
@@ -473,8 +479,8 @@ window.Quarto = {
 <li>näidata seost causal forest’i ja AIPW vahel;</li>
 <li>hinnata R-is <code>grf</code> paketiga keskmist ja heterogeenset mõju.</li>
 </ul>
-<section id="ökonomeetria-ja-masinõpe" class="level2" data-number="16.1">
-<h2 data-number="16.1" class="anchored" data-anchor-id="ökonomeetria-ja-masinõpe"><span class="header-section-number">16.1</span> Ökonomeetria ja masinõpe</h2>
+<section id="ökonomeetria-ja-masinõpe" class="level2" data-number="17.1">
+<h2 data-number="17.1" class="anchored" data-anchor-id="ökonomeetria-ja-masinõpe"><span class="header-section-number">17.1</span> Ökonomeetria ja masinõpe</h2>
 <p>Traditsioonilise ökonomeetria ja masinõppe rõhuasetused on sageli erinevad.</p>
 <table class="caption-top table">
 <colgroup>
@@ -580,8 +586,8 @@ window.Quarto = {
 </div>
 </div>
 </section>
-<section id="otsustuspuu" class="level2" data-number="16.2">
-<h2 data-number="16.2" class="anchored" data-anchor-id="otsustuspuu"><span class="header-section-number">16.2</span> Otsustuspuu</h2>
+<section id="otsustuspuu" class="level2" data-number="17.2">
+<h2 data-number="17.2" class="anchored" data-anchor-id="otsustuspuu"><span class="header-section-number">17.2</span> Otsustuspuu</h2>
 <section id="põhiidee" class="level3">
 <h3 class="anchored" data-anchor-id="põhiidee">Põhiidee</h3>
 <p>Otsustuspuu jagab andmestiku järjest väiksemateks ja võimalikult homogeenseteks rühmadeks.</p>
@@ -731,8 +737,8 @@ Y_i
 <p>Ri pakett <code>rpart</code> kontrollib puu keerukust muu hulgas parameeter <code>cp</code>. Väga väike <code>cp</code> lubab puul kasvada suuremaks. Seejärel võime suure puu <strong>kärpida</strong> (<em>prune</em>) selliseks, mille ristvalideerimise viga on väiksem.</p>
 </section>
 </section>
-<section id="r-i-näide-otsustuspuu" class="level2" data-number="16.3">
-<h2 data-number="16.3" class="anchored" data-anchor-id="r-i-näide-otsustuspuu"><span class="header-section-number">16.3</span> R-i näide: otsustuspuu</h2>
+<section id="r-i-näide-otsustuspuu" class="level2" data-number="17.3">
+<h2 data-number="17.3" class="anchored" data-anchor-id="r-i-näide-otsustuspuu"><span class="header-section-number">17.3</span> R-i näide: otsustuspuu</h2>
 <p>Kasutame tööturukoolituse andmeid. Tulemus on siin see, kas inimene töötab 24 kuud pärast töötuks jäämist.</p>
 <section id="paketid" class="level3">
 <h3 class="anchored" data-anchor-id="paketid">Paketid</h3>
@@ -1029,8 +1035,8 @@ prognoos    0    1
 </div>
 </section>
 </section>
-<section id="juhumets" class="level2" data-number="16.4">
-<h2 data-number="16.4" class="anchored" data-anchor-id="juhumets"><span class="header-section-number">16.4</span> Juhumets</h2>
+<section id="juhumets" class="level2" data-number="17.4">
+<h2 data-number="17.4" class="anchored" data-anchor-id="juhumets"><span class="header-section-number">17.4</span> Juhumets</h2>
 <p>Üksiku puu suur probleem on ebastabiilsus. Juhumetsa idee on väga lihtne:</p>
 <blockquote class="blockquote">
 <p>kui üks puu on mürarikas, teeme palju erinevaid puid ja keskmistame nende prognoosid.</p>
@@ -1103,8 +1109,8 @@ prognoos    0    1
 </ul>
 </section>
 </section>
-<section id="r-i-näide-juhumets-prognoosimiseks" class="level2" data-number="16.5">
-<h2 data-number="16.5" class="anchored" data-anchor-id="r-i-näide-juhumets-prognoosimiseks"><span class="header-section-number">16.5</span> R-i näide: juhumets prognoosimiseks</h2>
+<section id="r-i-näide-juhumets-prognoosimiseks" class="level2" data-number="17.5">
+<h2 data-number="17.5" class="anchored" data-anchor-id="r-i-näide-juhumets-prognoosimiseks"><span class="header-section-number">17.5</span> R-i näide: juhumets prognoosimiseks</h2>
 <p>Kasutame sama treening- ja testvalimit. Loome ühe mudelimaatriksi kogu andmestikule, et faktorite veerud oleksid treening- ja testvalimis samad.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>X_pred <span class="ot">&lt;-</span> <span class="fu">model.matrix</span>(</span>
@@ -1228,8 +1234,8 @@ Variable importance:
 <p>Siin on küsimus endiselt <strong>prognoosimises</strong>: kui hästi oskame ennustada, kas inimene hiljem töötab?</p>
 <p>Järgmine samm on kasutada samu paindlikke prognoosimeetodeid põhjusliku mõju hindamiseks.</p>
 </section>
-<section id="juhumets-regressiooniga-kohandamise-meetodis" class="level2" data-number="16.6">
-<h2 data-number="16.6" class="anchored" data-anchor-id="juhumets-regressiooniga-kohandamise-meetodis"><span class="header-section-number">16.6</span> Juhumets regressiooniga kohandamise meetodis</h2>
+<section id="juhumets-regressiooniga-kohandamise-meetodis" class="level2" data-number="17.6">
+<h2 data-number="17.6" class="anchored" data-anchor-id="juhumets-regressiooniga-kohandamise-meetodis"><span class="header-section-number">17.6</span> Juhumets regressiooniga kohandamise meetodis</h2>
 <p>Tuletame meelde regressiooniga kohandamise põhiideed.</p>
 <p>Kui suudame hinnata</p>
 <p><span class="math display">\[
@@ -1267,8 +1273,8 @@ Variable importance:
 <p>See on sama põhimõte, mida kasutasime regressioonimudeli korral. Ainult nüüd asendame lineaarse regressiooni paindlikuma juhumetsaga.</p>
 <p>Seda lähenemist nimetatakse masinõppes sageli <em>T-learner</em> lähenemiseks: üks mudel hinnatakse osalejatele ja teine mitteosalejatele. Mudelid prognoosivad inimese tunnustele vastavaid potentsiaalsete tulemuste tinglikke keskmisi. Nende vahe on CATE hinnang; see ei anna teada konkreetse inimese mõlemat tegelikku potentsiaalset tulemust, aga näitab keskmist mõju hinnangut nende selgitavate tunnuste korral.</p>
 </section>
-<section id="r-i-näide-kaks-juhumetsa" class="level2" data-number="16.7">
-<h2 data-number="16.7" class="anchored" data-anchor-id="r-i-näide-kaks-juhumetsa"><span class="header-section-number">16.7</span> R-i näide: kaks juhumetsa</h2>
+<section id="r-i-näide-kaks-juhumetsa" class="level2" data-number="17.7">
+<h2 data-number="17.7" class="anchored" data-anchor-id="r-i-näide-kaks-juhumetsa"><span class="header-section-number">17.7</span> R-i näide: kaks juhumetsa</h2>
 <p>Ehitame <span class="math inline">\(X\)</span> maatriksi ilma meetme tunnuseta <code>training</code>.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>X <span class="ot">&lt;-</span> <span class="fu">model.matrix</span>(</span>
@@ -1340,8 +1346,8 @@ Variable importance:
 </div>
 </div>
 </section>
-<section id="heterogeenne-mõju" class="level2" data-number="16.8">
-<h2 data-number="16.8" class="anchored" data-anchor-id="heterogeenne-mõju"><span class="header-section-number">16.8</span> Heterogeenne mõju</h2>
+<section id="heterogeenne-mõju" class="level2" data-number="17.8">
+<h2 data-number="17.8" class="anchored" data-anchor-id="heterogeenne-mõju"><span class="header-section-number">17.8</span> Heterogeenne mõju</h2>
 <p>Seni on põhiküsimus olnud</p>
 <blockquote class="blockquote">
 <p>kui suur on meetme <strong>keskmine</strong> mõju?</p>
@@ -1391,8 +1397,8 @@ Y_i
 <p>Kausaalse metsa eesmärk on otsida sellist heterogeensust andmetest paindlikumalt.</p>
 </section>
 </section>
-<section id="kausaalmets-causal-forest" class="level2" data-number="16.9">
-<h2 data-number="16.9" class="anchored" data-anchor-id="kausaalmets-causal-forest"><span class="header-section-number">16.9</span> Kausaalmets: causal forest</h2>
+<section id="kausaalmets-causal-forest" class="level2" data-number="17.9">
+<h2 data-number="17.9" class="anchored" data-anchor-id="kausaalmets-causal-forest"><span class="header-section-number">17.9</span> Kausaalmets: causal forest</h2>
 <section id="mida-kausaalmets-prognoosib" class="level3">
 <h3 class="anchored" data-anchor-id="mida-kausaalmets-prognoosib">Mida kausaalmets prognoosib?</h3>
 <p>Kolme mudeli erinevus on kasulik kokku võtta nii:</p>
@@ -1597,8 +1603,8 @@ Y_i-\hat\mu(X_i,D_i)
 <p><span class="math inline">\(\Gamma_i\)</span> on kasulik <strong>pseudo-tulemus</strong> või skoor. Selle keskmine annab ATE hinnangu ja seda saab kasutada mõju heterogeensuse kirjeldamiseks. Kuid üksiku inimese <span class="math inline">\(\Gamma_i\)</span> sisaldab suurt juhuslikku komponenti. Seda ei tohiks tõlgendada nii, nagu oleksime nüüd vaadelnud inimese tegelikku individuaalset põhjuslikku mõju.</p>
 </section>
 </section>
-<section id="näide-ris---kausaalmets" class="level2" data-number="16.10">
-<h2 data-number="16.10" class="anchored" data-anchor-id="näide-ris---kausaalmets"><span class="header-section-number">16.10</span> Näide Ris - kausaalmets</h2>
+<section id="näide-ris---kausaalmets" class="level2" data-number="17.10">
+<h2 data-number="17.10" class="anchored" data-anchor-id="näide-ris---kausaalmets"><span class="header-section-number">17.10</span> Näide Ris - kausaalmets</h2>
 <p>Kasutame eelpool toodud <span class="math inline">\(X\)</span>, <span class="math inline">\(Y\)</span> ja <span class="math inline">\(W\)</span> definitsiooni.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a>Y <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(atp2<span class="sc">$</span>y)</span>
@@ -1801,8 +1807,8 @@ Variable importance:
                     +--&gt; keskmine = ATE</code></pre>
 </section>
 </section>
-<section id="kas-kausaalmets-leidis-mõju-heterogeensust" class="level2" data-number="16.11">
-<h2 data-number="16.11" class="anchored" data-anchor-id="kas-kausaalmets-leidis-mõju-heterogeensust"><span class="header-section-number">16.11</span> Kas kausaalmets leidis mõju heterogeensust?</h2>
+<section id="kas-kausaalmets-leidis-mõju-heterogeensust" class="level2" data-number="17.11">
+<h2 data-number="17.11" class="anchored" data-anchor-id="kas-kausaalmets-leidis-mõju-heterogeensust"><span class="header-section-number">17.11</span> Kas kausaalmets leidis mõju heterogeensust?</h2>
 <p>Ainuüksi see, et <code>tau_hat</code> väärtused on erinevad, ei tõesta, et tegelik põhjuslik mõju on heterogeenne. Paindlik mudel leiab alati mingit varieeruvust. Erinevust peaks testima.</p>
 <p><code>grf</code> pakub diagnostikaks näiteks funktsiooni</p>
 <div class="cell">
@@ -2045,8 +2051,8 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 <p>Näeme, et suurima 10% mõjuga inimeste sekka kuulub võrreldes andmestiku keskmisega inimesi vanuess 50-64 (70% vs 20%), mehi (68% vs 50%), hüvitise saajaid (68% vs 47%).</p>
 </section>
 </section>
-<section id="kokkuvõte-kolm-erinevat-viisi-kasutada-metsa-mõju-hindamisel" class="level2" data-number="16.12">
-<h2 data-number="16.12" class="anchored" data-anchor-id="kokkuvõte-kolm-erinevat-viisi-kasutada-metsa-mõju-hindamisel"><span class="header-section-number">16.12</span> Kokkuvõte: Kolm erinevat viisi kasutada metsa mõju hindamisel</h2>
+<section id="kokkuvõte-kolm-erinevat-viisi-kasutada-metsa-mõju-hindamisel" class="level2" data-number="17.12">
+<h2 data-number="17.12" class="anchored" data-anchor-id="kokkuvõte-kolm-erinevat-viisi-kasutada-metsa-mõju-hindamisel"><span class="header-section-number">17.12</span> Kokkuvõte: Kolm erinevat viisi kasutada metsa mõju hindamisel</h2>
 <section id="juhumets-ainult-prognoosimiseks" class="level3">
 <h3 class="anchored" data-anchor-id="juhumets-ainult-prognoosimiseks">1. Juhumets ainult prognoosimiseks</h3>
 <p>Hindame</p>
@@ -2175,8 +2181,8 @@ E[Y\mid X].
 <!-- 7.  Võrdle kahe tavalise juhumetsa abil saadud RA-hinnangut ja causal forest + AIPW hinnangut. Miks ei pea need olema täpselt võrdsed? -->
 </section>
 </section>
-<section id="viited-ja-lisalugemine" class="level2" data-number="16.13">
-<h2 data-number="16.13" class="anchored" data-anchor-id="viited-ja-lisalugemine"><span class="header-section-number">16.13</span> Viited ja lisalugemine</h2>
+<section id="viited-ja-lisalugemine" class="level2" data-number="17.13">
+<h2 data-number="17.13" class="anchored" data-anchor-id="viited-ja-lisalugemine"><span class="header-section-number">17.13</span> Viited ja lisalugemine</h2>
 <p>Peatüki praktiline näide tugineb kursuse tööturukoolituse praktikumi näitele ning <code>grf</code> paketile.</p>
 <p>Põhilised metodoloogilised viited:</p>
 <ul>
@@ -2592,13 +2598,13 @@ E[Y\mid X].
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="./09-synthascm.html" class="pagination-link" aria-label="Kohandatud sünteetilise kontrolli meetod (ASCM)">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Kohandatud sünteetilise kontrolli meetod (ASCM)</span></span>
+      <a href="./12-dml.html" class="pagination-link" aria-label="Kahekordne masinõpe (DML)">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Kahekordne masinõpe (DML)</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
       <a href="./10-mllasso.html" class="pagination-link" aria-label="LASSO mõju hindamisel">
-        <span class="nav-page-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">LASSO mõju hindamisel</span></span> <i class="bi bi-arrow-right-short"></i>
+        <span class="nav-page-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">LASSO mõju hindamisel</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Lisa A — Kahekordne masinõpe (DML) üldisemalt – Põhjuslike seoste hindamine majanduses</title>
+<title>16&nbsp; Kahekordne masinõpe (DML) – Põhjuslike seoste hindamine majanduses</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -30,8 +30,8 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./20-bayes.html" rel="next">
-<link href="./references.html" rel="prev">
+<link href="./09-masinope-kausaalmets.html" rel="next">
+<link href="./09-synthascm.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
@@ -113,7 +113,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Lülita külgriba navigeerimist" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./12-dml.html">Lisad</a></li><li class="breadcrumb-item"><a href="./12-dml.html"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Kahekordne masinõpe (DML) üldisemalt</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./12-dml.html"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Kahekordne masinõpe (DML)</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Lülita külgriba navigeerimist" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Otsi" onclick="window.quartoOpenSearch();">
@@ -239,14 +239,20 @@ window.Quarto = {
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./12-dml.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Kahekordne masinõpe (DML)</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./09-masinope-kausaalmets.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Masinõppemeetodid mõju hindamisel: puust kausaalmetsani</span></span></a>
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Masinõppemeetodid mõju hindamisel: puust kausaalmetsani</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./10-mllasso.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">LASSO mõju hindamisel</span></span></a>
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">LASSO mõju hindamisel</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -266,8 +272,8 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./12-dml.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Kahekordne masinõpe (DML) üldisemalt</span></span></a>
+  <a href="./21-paneeldml.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Kahekordne masinõpe paneelandmetel</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -306,22 +312,38 @@ window.Quarto = {
     <h2 id="toc-title">Sisukord</h2>
    
   <ul>
-  <li><a href="#instrumentmuutuja-momenttingimus" id="toc-instrumentmuutuja-momenttingimus" class="nav-link active" data-scroll-target="#instrumentmuutuja-momenttingimus"><span class="header-section-number">A.1</span> Instrumentmuutuja momenttingimus</a></li>
-  <li><a href="#kui-mudelis-on-palju-selgitavaid-tunnuseid" id="toc-kui-mudelis-on-palju-selgitavaid-tunnuseid" class="nav-link" data-scroll-target="#kui-mudelis-on-palju-selgitavaid-tunnuseid"><span class="header-section-number">A.2</span> Kui mudelis on palju selgitavaid tunnuseid</a>
+  <li><a href="#prognoosimiselt-mõju-hindamisele" id="toc-prognoosimiselt-mõju-hindamisele" class="nav-link active" data-scroll-target="#prognoosimiselt-mõju-hindamisele"><span class="header-section-number">16.1</span> Prognoosimiselt mõju hindamisele</a></li>
+  <li><a href="#miks-prognoosime-kahte-tunnust" id="toc-miks-prognoosime-kahte-tunnust" class="nav-link" data-scroll-target="#miks-prognoosime-kahte-tunnust"><span class="header-section-number">16.2</span> Miks prognoosime kahte tunnust?</a>
   <ul class="collapse">
+  <li><a href="#kaks-prognoosi-ja-kaks-jääki" id="toc-kaks-prognoosi-ja-kaks-jääki" class="nav-link" data-scroll-target="#kaks-prognoosi-ja-kaks-jääki">Kaks prognoosi ja kaks jääki</a></li>
+  <li><a href="#kuidas-jääkidest-mõju-leida" id="toc-kuidas-jääkidest-mõju-leida" class="nav-link" data-scroll-target="#kuidas-jääkidest-mõju-leida">Kuidas jääkidest mõju leida?</a></li>
+  </ul></li>
+  <li><a href="#mida-tähendab-ortogonaalsus" id="toc-mida-tähendab-ortogonaalsus" class="nav-link" data-scroll-target="#mida-tähendab-ortogonaalsus"><span class="header-section-number">16.3</span> Mida tähendab ortogonaalsus?</a>
+  <ul class="collapse">
+  <li><a href="#miks-esimese-järgu-viga-kaob" id="toc-miks-esimese-järgu-viga-kaob" class="nav-link" data-scroll-target="#miks-esimese-järgu-viga-kaob">Miks esimese järgu viga kaob?</a></li>
+  </ul></li>
+  <li><a href="#miks-on-ülesobitamine-ohtlik" id="toc-miks-on-ülesobitamine-ohtlik" class="nav-link" data-scroll-target="#miks-on-ülesobitamine-ohtlik"><span class="header-section-number">16.4</span> Miks on ülesobitamine ohtlik?</a></li>
+  <li><a href="#kuidas-aitab-ristsobitamine-cross-fitting" id="toc-kuidas-aitab-ristsobitamine-cross-fitting" class="nav-link" data-scroll-target="#kuidas-aitab-ristsobitamine-cross-fitting"><span class="header-section-number">16.5</span> Kuidas aitab ristsobitamine (<em>cross-fitting</em>)?</a>
+  <ul class="collapse">
+  <li><a href="#mille-poolest-erineb-see-ristvalideerimisest" id="toc-mille-poolest-erineb-see-ristvalideerimisest" class="nav-link" data-scroll-target="#mille-poolest-erineb-see-ristvalideerimisest">Mille poolest erineb see ristvalideerimisest?</a></li>
+  </ul></li>
+  <li><a href="#dml-instrumentmuutuja-meetodis" id="toc-dml-instrumentmuutuja-meetodis" class="nav-link" data-scroll-target="#dml-instrumentmuutuja-meetodis"><span class="header-section-number">16.6</span> DML instrumentmuutuja meetodis</a>
+  <ul class="collapse">
+  <li><a href="#instrumentmuutuja-momenttingimus" id="toc-instrumentmuutuja-momenttingimus" class="nav-link" data-scroll-target="#instrumentmuutuja-momenttingimus">Instrumentmuutuja momenttingimus</a></li>
+  <li><a href="#kui-mudelis-on-palju-selgitavaid-tunnuseid" id="toc-kui-mudelis-on-palju-selgitavaid-tunnuseid" class="nav-link" data-scroll-target="#kui-mudelis-on-palju-selgitavaid-tunnuseid">Kui mudelis on palju selgitavaid tunnuseid</a></li>
   <li><a href="#ortogonaalne-iv-momenttingimus" id="toc-ortogonaalne-iv-momenttingimus" class="nav-link" data-scroll-target="#ortogonaalne-iv-momenttingimus">Ortogonaalne IV momenttingimus</a></li>
-  <li><a href="#rist-sobitamine-cross-fitting" id="toc-rist-sobitamine-cross-fitting" class="nav-link" data-scroll-target="#rist-sobitamine-cross-fitting">Rist-sobitamine (cross-fitting)</a></li>
   <li><a href="#tavalise-iv-ja-dml-iv-võrdlus" id="toc-tavalise-iv-ja-dml-iv-võrdlus" class="nav-link" data-scroll-target="#tavalise-iv-ja-dml-iv-võrdlus">Tavalise IV ja DML-IV võrdlus</a></li>
   </ul></li>
+  <li><a href="#kirjandus" id="toc-kirjandus" class="nav-link" data-scroll-target="#kirjandus"><span class="header-section-number">16.7</span> Kirjandus</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/AndresVork/mojuopik/blob/main/12-dml.qmd" class="toc-action"><i class="bi bi-github"></i>Vaata allikat</a></li><li><a href="https://github.com/AndresVork/mojuopik/issues/new" class="toc-action"><i class="bi empty"></i>Teata probleemist</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./12-dml.html">Lisad</a></li><li class="breadcrumb-item"><a href="./12-dml.html"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Kahekordne masinõpe (DML) üldisemalt</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Lisa A — Kahekordne masinõpe (DML) üldisemalt</h1>
+<h1 class="title"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Kahekordne masinõpe (DML)</span></h1>
 </div>
 
 
@@ -333,7 +355,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Muudetud</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">11/12/2026</p>
+      <p class="date-modified">23/12/2026</p>
     </div>
   </div>
     
@@ -344,18 +366,290 @@ window.Quarto = {
 </header>
 
 
-<p>Kahekordne masinõpe (<em>Double Machine Learning (DML)</em>) võimaldab ühendada põhjusliku mõju hindamise paindlike masinõppemeetoditega. Selle keskne idee on kasutada <strong>ortogonaalseid momenttingimusi</strong> (<em>Neyman orthogonal scores</em>), mis vähendavad masinõppega hinnatud abifunktsioonide (nt seos väljundtunnuse Y ja selgitavate tunnuste X, või meetmes osalemise tunnuse D ja selgitavate tunnuste X vahel) vigade mõju meid huvitava põhjusliku parameetri hinnangule (D mõju Y-le).</p>
-<p>DML tugineb kahele olulisele põhimõttele:</p>
-<ol type="1">
-<li><p><strong>Ortogonaalsus</strong> – põhjusliku parameetri hinnang on esimest järku vähetundlik abifunktsioonide väikeste hindamisvigade suhtes - st tähendab, et väikesed vead, kuidas X mõjutab Y-t ei ole nii tähtsad D mõju hindamisel</p></li>
-<li><p><strong>Rist-sobitamine (<em>cross-fitting</em>)</strong> – masinõppemudeli treenimiseks ja selle mudeli põhjal põhjusliku mõju hindamiseks kasutatakse erinevaid valimiosi - nt ühe osa andmestikuga hindame, kuidas Y sõltub Xst, kuid jääkliikmed arvutame teise osa andmestikuga. Nii väldime ülesobitamist.</p></li>
-</ol>
-<p>Näiteks, vaatame neid põhimõtteid instrumentmuutuja meetodi näitel.</p>
-<section id="instrumentmuutuja-momenttingimus" class="level2" data-number="A.1">
-<h2 data-number="A.1" class="anchored" data-anchor-id="instrumentmuutuja-momenttingimus"><span class="header-section-number">A.1</span> Instrumentmuutuja momenttingimus</h2>
+<p>Kahekordne masinõpe (<em>Double/Debiased Machine Learning</em>, DML) on meetodite raamistik, mis ühendab masinõppe põhjusliku mõju hindamisega.</p>
+<ul>
+<li><p><strong>Double Machine Learning</strong> – rõhutab, et masinõpet kasutatakse kahe või enama abifunktsiooni hindamiseks. Näiteks prognoosime nii tulemust Y kui ka meetmes osalemist D. Instrumentmuutuja meetodi korral on meil lausa kolm abifunktsiooni.</p></li>
+<li><p><strong>Debiased Machine Learning</strong> – rõhutab hindamisvigadest tuleneva nihke vähendamist ortogonaalse momenttingimuse ja ristsobitamise abil.</p></li>
+</ul>
+<p>Järgmistes peatükkides toodud LASSO meetod ja juhumets ongi näited kahekordse masinõppe rakendamisest mõju hindamisel.</p>
+<section id="prognoosimiselt-mõju-hindamisele" class="level2" data-number="16.1">
+<h2 data-number="16.1" class="anchored" data-anchor-id="prognoosimiselt-mõju-hindamisele"><span class="header-section-number">16.1</span> Prognoosimiselt mõju hindamisele</h2>
+<p>Vaatame alguses tavapärast prognoosimist masinõppega ja siis näitame, kuidas seda kasutame mõju hindamisel.</p>
+<p>Oletame, et meil on töötute kohta teada nende vanus, haridus, elukoht ning iga kuu töötasu ja töötamise staatus viimase kolme aasta jooksul. LASSO abil saame paljude tunnuste seast välja valida palga prognoosimiseks kasulikud tunnused. Juhumetsaga saame arvestada näiteks seda, et hiljutine tööpaus võib ennustada tulevast palka noortel ja vanemaealistel erinevalt.</p>
+<p>Nüüd küsime, kui palju suurendab tööturukoolitus inimese kuupalka aasta pärast. Loeme mittetöötava inimese kuupalga nulliks. Nii hõlmab mõju ka töötamise tõenäosuse muutust.</p>
+<p>Võiksime lisada koolitusel osalemise palga prognoosimudelisse. Kui mudel prognoosib palka hästi, kas saame siis ka koolituse mõju täpselt teada?</p>
+<p>Vaatame ühte tunnust, näiteks töötuna arvel oldud aega. See võib prognoosida väga hästi koolitusele suunamist, kuid lisada varasema palga kõrval tulevase palga prognoosile vähe. LASSO võib seetõttu selle tunnuse palgamudelist välja jätta. Kui pikem töötus vähendab ka tulevast palka ja pikemalt töötud osalevad sagedamini koolitusel, võime osa töötuse kestusega seotud palgaerinevusest ekslikult koolitusele omistada.</p>
+<p><strong>Kahekordne masinõpe</strong> (<em>Double/Debiased Machine Learning</em>, DML) on raamistik, milles kasutame masinõpet abifunktsioonide hindamiseks. Need kirjeldavad näiteks seda, kuidas sõltuvad inimese varasematest tunnustest tema tulevane palk ja koolitusel osalemise tõenäosus. Mõju hindamiseks ühendame prognoosid viisil, mis vähendab prognoosimudelite hindamisvigadest tulenevat nihet (Chernozhukov jt, 2018).</p>
+<p>Alustame näitest, kus piisab jälgitavate erinevuste arvestamisest. Peatüki lõpus vaatame, kuidas sama ideed rakendada instrumentmuutuja olemasolul.</p>
+</section>
+<section id="miks-prognoosime-kahte-tunnust" class="level2" data-number="16.2">
+<h2 data-number="16.2" class="anchored" data-anchor-id="miks-prognoosime-kahte-tunnust"><span class="header-section-number">16.2</span> Miks prognoosime kahte tunnust?</h2>
+<p>Tähistame kuupalga aasta pärast <span class="math inline">\(Y_i\)</span>, koolitusel osalemist <span class="math inline">\(D_i \in \{0,1\}\)</span> ja koolitusele eelnevaid tunnuseid <span class="math inline">\(X_i\)</span>. Oletame, et kehtib <strong>osaliselt lineaarne mudel</strong> (<em>partially linear regression</em>, PLR)</p>
+<p><span class="math display">\[
+Y_i = \theta_0 D_i + g_0(X_i) + U_i,
+\qquad E[U_i\mid D_i,X_i]=0.
+\]</span></p>
+<p>Koolituse mõju <span class="math inline">\(\theta_0\)</span> on selles mudelis kõigile ühesugune. Funktsioon <span class="math inline">\(g_0\)</span> võib olla mittelineaarne ja sisaldada tunnuste koosmõjusid.</p>
+<p>Põhjuslikuks tõlgenduseks eeldame, et samade <span class="math inline">\(X\)</span> väärtuste korral on osalejate ja mitteosalejate potentsiaalsed tulemused keskmiselt võrreldavad (CIA). Lisaks peab leiduma võimalus nii osaleda kui ka mitte osaleda (ühine tugi). Kui näiteks mõõtmata motivatsioon mõjutab nii osalemist kui ka tulevast palka, ei kõrvalda paindlikum prognoosimudel sellest tulenevat nihet, sellega tegeleme instrumentmuutuja meetodiga.</p>
+<section id="kaks-prognoosi-ja-kaks-jääki" class="level3">
+<h3 class="anchored" data-anchor-id="kaks-prognoosi-ja-kaks-jääki">Kaks prognoosi ja kaks jääki</h3>
+<p>Hindame kogu sihtrühma jaoks kaks abifunktsiooni (<em>nuisance functions</em>). Mõlemas mudelis kasutame prognoosimiseks ainult tunnuseid <span class="math inline">\(X\)</span>.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Mida prognoosime?</th>
+<th>Abifunktsioon</th>
+<th>Jääk</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Kuupalk</td>
+<td><span class="math inline">\(\ell_0(X)=E[Y\mid X]\)</span></td>
+<td><span class="math inline">\(\widetilde Y_i=Y_i-\hat\ell(X_i)\)</span></td>
+</tr>
+<tr class="even">
+<td>Koolitusel osalemine</td>
+<td><span class="math inline">\(m_0(X)=P(D=1\mid X)\)</span></td>
+<td><span class="math inline">\(\widetilde D_i=D_i-\hat m(X_i)\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Kas palgaprognoos näitab, kui palju inimene teeniks ilma koolituseta?</strong> Palgamudeli treenimisel kasutame nii osalejaid kui ka mitteosalejaid. Seetõttu sisaldab prognoos ka koolituse keskmist panust sarnaste tunnustega inimeste palka. Võttes algses palgamudelis tingliku keskväärtuse <span class="math inline">\(X_i\)</span> suhtes, saame</p>
+<p><span class="math display">\[
+\ell_0(X_i)=\theta_0 m_0(X_i)+g_0(X_i).
+\]</span></p>
+<p>Lahutame selle võrrandi algsest võrrandist. Liige <span class="math inline">\(g_0(X_i)\)</span> taandub välja ja saame</p>
+<p><span class="math display">\[
+Y_i-\ell_0(X_i)=\theta_0\big[D_i-m_0(X_i)\big]+U_i.
+\]</span></p>
+<p>Nüüd näeme, miks tuleb ka osalemisest lahutada selle prognoos. Palgast oleme juba lahutanud osa <span class="math inline">\(\theta_0 m_0(X_i)\)</span>, mis vastab prognoositavale osalemisele.</p>
+</section>
+<section id="kuidas-jääkidest-mõju-leida" class="level3">
+<h3 class="anchored" data-anchor-id="kuidas-jääkidest-mõju-leida">Kuidas jääkidest mõju leida?</h3>
+<p>Vaatame kahte inimest, kellele mudelid annavad samad prognoosid meetmes osalemise tõenäosusele (0.30) ja samad prognoosid ka palgale (1300). Samas on meetmes osaleja Mari palk 100 euro võrra suurem kui Jüri palk. Arvutame tabelis välja kõik suurused.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Inimene</th>
+<th style="text-align: right;"><span class="math inline">\(D_i\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\hat m(X_i)\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\widetilde D_i\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(Y_i\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\hat\ell(X_i)\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\widetilde Y_i\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Mari</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0,30</td>
+<td style="text-align: right;">0,70</td>
+<td style="text-align: right;">1370</td>
+<td style="text-align: right;">1300</td>
+<td style="text-align: right;">70</td>
+</tr>
+<tr class="even">
+<td>Jüri</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0,30</td>
+<td style="text-align: right;">−0,30</td>
+<td style="text-align: right;">1270</td>
+<td style="text-align: right;">1300</td>
+<td style="text-align: right;">−30</td>
+</tr>
+</tbody>
+</table>
+<p>Mari teenib prognoositust 70 eurot rohkem ja Jüri 30 eurot vähem. Mõlemad vaatlused sobivad sirgele <span class="math inline">\(\widetilde Y_i=100\widetilde D_i\)</span>. (Tegelikes andmetes on punktid hajutatud ja hindame sirge tõusu kõigi vaatluste põhjal.)</p>
+<p>Näitame, kuidas jääkide vaheline seos annab meile mõjuhinnangu. Asendame tegelikud abifunktsioonid hinnangutega ja hindame vähimruutude meetodil vabaliikmeta regressiooni, kus sõltuv tunnus on <span class="math inline">\(\widetilde Y_i\)</span> ja selgitav tunnus <span class="math inline">\(\widetilde D_i\)</span>. Meeldetuletuseks: regressioonimudeli kordaja, kui vabaliiget ei ole mudelis, avaldub järgmiselt:</p>
+<p><span class="math display">\[
+\hat\theta =
+\frac{\sum_i \widetilde D_i\widetilde Y_i}
+     {\sum_i \widetilde D_i^2}.
+\]</span></p>
+<p>Kahe näidisvaatluse korral on lugeja <span class="math inline">\(0{,}7\cdot70+(-0{,}3)\cdot(-30)=58\)</span> ja nimetaja <span class="math inline">\(0{,}49+0{,}09=0{,}58\)</span>. Hinnang on seega 100 eurot kuus. Ehk jääkidevaheline regressioonimudel leidiski tegeliku meetme mõju. (Kahe inimese andmed illustreerivad siin üksnes arvutuskäiku.)</p>
+<p>See võte on tuttav mitmesest regressioonist (<em>multiple regression</em>). Kui hindame mõlemad abimudelid samas valimis OLS-iga, kasutades samu kontrollmuutujaid ja vabaliiget, saame Frischi–Waugh’–Lovelli teoreemi järgi täpselt sama kordaja muutujale <span class="math inline">\(D\)</span> kui <span class="math inline">\(Y\)</span> regressioonis tunnustele <span class="math inline">\(D\)</span> ja <span class="math inline">\(X\)</span>.</p>
+<p>Kui lineaarse regressioonimudeli puhul on saadud hinnang arvutuslikult sama, siis paindlike masinõppemudelite puhul (juhumets, LASSO, <em>boosting</em>) vajame lähemat selgitust, miks jääkide kasutamine töötab ja kuidas neid arvutada.</p>
+</section>
+</section>
+<section id="mida-tähendab-ortogonaalsus" class="level2" data-number="16.3">
+<h2 data-number="16.3" class="anchored" data-anchor-id="mida-tähendab-ortogonaalsus"><span class="header-section-number">16.3</span> Mida tähendab ortogonaalsus?</h2>
+<p>Vaatame esmalt mõistet ortogonaalsus.</p>
+<p>Kujutame ette, et palgamudel alahindab vanemaealiste kuupalka süstemaatiliselt 20 euro võrra. Kui vanemaealised osalevad ka sagedamini koolitusel, võib see viga suurendada koolituse hinnangulist mõju. Arvame, et vanemaealiste kõrgem palk on tingitud koolitusest, aga tegelikult me ei suuda nende palka hästi prognoosida.</p>
+<p>Mis muutub, kui kasutame osalemise asemel osalemise jääki? Oletame, et mingis vanemaealiste rühmas on osalemise tõenäosus 0,8 ja osalemismudel prognoosib seda õigesti. Osaleja jaoks on vealiige ehk jääk 0,2 ja mitteosaleja jääk −0,8. Palgaprognoosi vea panus lugejasse on ühe inimese kohta keskmiselt</p>
+<p><span class="math display">\[
+0{,}8\cdot 0{,}2\cdot 20
++0{,}2\cdot(-0{,}8)\cdot 20=0.
+\]</span></p>
+<p>(Osalejaid on 80% nende jaoks on osalemise mudeli viga 0,2 ja palgamudeli viga 20 eurot. Mitteosalejaid on 20%, nende jaoks on osalemise mudeli viga -0,8 ja palgamudeli viga 20 eurot).</p>
+<p>Osalejaid on küll rohkem, ent iga mitteosaleja jääk on absoluutväärtuselt neli korda suurem. Sama palgaprognoosi viga saab osalejate ja mitteosalejate puhul vastasmärgilise kaalu. Need tasakaalustavad üksteist keskväärtuses. Seega palgamudeli viga kaob ära.</p>
+<section id="miks-esimese-järgu-viga-kaob" class="level3">
+<h3 class="anchored" data-anchor-id="miks-esimese-järgu-viga-kaob">Miks esimese järgu viga kaob?</h3>
+<p>Järgmisena on toodud formaalsem selgitus. Jätame lihtsuse huvides vaatlusindeksi ära. Tähistame tegelikku meetmes osalemise jääki <span class="math inline">\(V=D-m_0(X)\)</span>. Kuna <span class="math inline">\(E[V\mid X]=0\)</span>, siis ka iga sobiva funktsiooni <span class="math inline">\(h(X)\)</span> korral</p>
+<p><span class="math display">\[
+E[Vh(X)]=E\big[h(X)E[V\mid X]\big]=0.
+\]</span></p>
+<p>Selles mõttes on jääk <span class="math inline">\(V\)</span> ortogonaalne kõigi <span class="math inline">\(X\)</span> funktsioonidega. Eelmises näites oli <span class="math inline">\(h(X)\)</span> vanemaealiste puhul 20 ja teistel null. See jäägi omadus aitab mõista ka Neymani ortogonaalsust, mis kirjeldab terve hindamisvõrrandi tundlikkust abifunktsioonide vigade suhtes.</p>
+<p>Kirjutame jääkide regressioonile vastava momentfunktsiooni</p>
+<p><span class="math display">\[
+\psi(\theta,\ell,m)
+=(D-m(X))\big[Y-\ell(X)-\theta(D-m(X))\big].
+\]</span></p>
+<p>Tegelike funktsioonide ja õige mõju korral on <span class="math inline">\(\psi=VU\)</span>, seega <span class="math inline">\(E[\psi]=0\)</span>. Valimis otsimegi sellist <span class="math inline">\(\theta\)</span> väärtust, mille korral momentfunktsiooni keskmine on null. Sellest võrrandist saime eespool toodud jääkide regressiooni hinnangu.</p>
+<p>Nüüd muudame mõlemat abifunktsiooni veidi ja lubame vigasid funktsioonide hindamisel. Funktsioonid <span class="math inline">\(a(X)\)</span> ja <span class="math inline">\(b(X)\)</span> kirjeldavad, milliste inimeste puhul ja mis suunas prognoosid eksivad. Arv <span class="math inline">\(t\)</span> määrab vea suuruse. Hoiame mõju fikseerituna õigel väärtusel <span class="math inline">\(\theta_0\)</span> ja vaatame, kuidas muutub momentfunktsiooni keskväärtus</p>
+<p><span class="math display">\[
+M(t)=E[\psi(\theta_0,\ell_0+t a,m_0+t b)].
+\]</span></p>
+<p><strong>Neymani ortogonaalsuse tingimus on</strong> <span class="math inline">\(M'(0)=0\)</span> iga lubatud veasuuna korral. Kui alustame õigetest abifunktsioonidest, on kõvera <span class="math inline">\(M(t)\)</span> puutuja selles punktis horisontaalne. Kõver ise võib siiski kaarduda.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Tuletuskäik. Millised liikmed jäävad alles?">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Märkus</span>Tuletuskäik. Millised liikmed jäävad alles?
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Jätame kirjapildis ära argumentide <span class="math inline">\(X\)</span> tähised. Osalemise jäägiks saab <span class="math inline">\(V-tb\)</span> ja teise sulgavaldisse jääb <span class="math inline">\(U-ta+\theta_0tb\)</span>. Korrutades sulud lahti, saame</p>
+<p><span class="math display">\[
+\begin{aligned}
+M(t)
+&amp;=E[(V-tb)(U-ta+\theta_0tb)]\\
+&amp;=E[VU]+t\big(-E[Va]+\theta_0 E[Vb]-E[bU]\big)\\
+&amp;\quad + t^2\big(E[ab]-\theta_0 E[b^2]\big).
+\end{aligned}
+\]</span></p>
+<p>Esimene liige on null algse momenttingimuse tõttu. Kõik kolm <span class="math inline">\(t\)</span> kordajat on samuti nullid, sest <span class="math inline">\(E[V\mid X]=0\)</span> ja <span class="math inline">\(E[U\mid X]=0\)</span>. Alles jääb kolmas liige, kus on sees korrutis ja ruut</p>
+<p><span class="math display">\[
+M(t)=t^2\big(E[ab]-\theta_0 E[b^2]\big).
+\]</span></p>
+</div>
+</div>
+</div>
+<p>Kui mõlemad prognoosivead vähenevad poole võrra (kaks korda), väheneb nende tekitatud kõrvalekalle selles populatsiooni momenttingimuses neli korda. See ongi teist järku mõju. Üksiku inimese prognoosiviga võib samal ajal olla suur.</p>
+<p>Ortogonaalsus ei tähenda, et <span class="math inline">\(D\)</span> ja <span class="math inline">\(X\)</span> oleksid sõltumatud või et mõju hinnang oleks igas valimis nihketa. Ka teist järku viga võib olla oluline, eriti kui osalemist prognoositakse halvasti või kui osalemise jääkides on väga vähe varieeruvust.</p>
+</section>
+</section>
+<section id="miks-on-ülesobitamine-ohtlik" class="level2" data-number="16.4">
+<h2 data-number="16.4" class="anchored" data-anchor-id="miks-on-ülesobitamine-ohtlik"><span class="header-section-number">16.4</span> Miks on ülesobitamine ohtlik?</h2>
+<p>Eelmises tuletuskäigus käsitlesime prognoosiviga etteantud funktsioonina, mis sõltub inimese tunnustest <span class="math inline">\(X\)</span>. Tegelikult hindame selle funktsiooni andmete põhjal. Mis juhtub, kui kasutame Mari palka nii mudeli treenimiseks kui ka tema enda palgajäägi arvutamiseks?</p>
+<p>Oletame, et Mari sai vaatlusalusel kuul juhuslikult preemiat. Väga sügav regressioonipuu võib moodustada lehe, kus Mari on ainus vaatlus. Puu prognoosib siis Marile täpselt tema tegeliku palga koos preemiaga. Mari palgajääk on null, kuigi teiste sarnaste inimeste andmetest poleks saanud preemiat ette näha.</p>
+<p>Vaatame kahte äärmuslikku juhtu.</p>
+<ul>
+<li>Kui palgamudel jätab meelde kõigi palgad, on kõik <span class="math inline">\(\widetilde Y_i=0\)</span>. Kui osalemise jäägid varieeruvad, saame <span class="math inline">\(\hat\theta=0\)</span> ka siis, kui koolitus tegelikult suurendab palka.</li>
+<li>Kui ka osalemismudel jätab meelde kõik osalemisotsused, on kõik <span class="math inline">\(\widetilde D_i=0\)</span>. Hinnangu nimetaja on null ja mõju ei saa arvutada.</li>
+</ul>
+<p>Ka osalise ülesobitamise korral võib prognoosiviga sõltuda sama inimese juhuslikust palgašokist või osalemisotsusest. Siis ei saa enam põhjendada vigade tasakaalustumist valimis üksnes eespool kasutatud tingimusega <span class="math inline">\(E[V\mid X]=0\)</span>. Nihke suund sõltub sellest, kuidas kumbki mudel andmeid üle sobitab.</p>
+</section>
+<section id="kuidas-aitab-ristsobitamine-cross-fitting" class="level2" data-number="16.5">
+<h2 data-number="16.5" class="anchored" data-anchor-id="kuidas-aitab-ristsobitamine-cross-fitting"><span class="header-section-number">16.5</span> Kuidas aitab ristsobitamine (<em>cross-fitting</em>)?</h2>
+<p>Mari jaoks vajame vastust küsimusele, millist palka ja osalemise tõenäosust oleksime talle prognoosinud <strong>teiste inimeste andmete põhjal</strong>. Selleks võime jagada valimi juhuslikult kolmeks osaks.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 8%">
+<col style="width: 36%">
+<col style="width: 55%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Voor</th>
+<th>Mõlema mudeli treenimine</th>
+<th>Kellele arvutame prognoosid ja jäägid?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>B ja C</td>
+<td>A</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>A ja C</td>
+<td>B</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>A ja B</td>
+<td>C</td>
+</tr>
+</tbody>
+</table>
+<p>Kui Mari kuulub ossa A, kasutame tema jääkide arvutamiseks ainult esimese vooru prognoose. Teises ja kolmandas voorus aitab Mari teistele prognoose teha. Nii saab iga inimene ühe palgaprognoosi ja ühe osalemisprognoosi mudelitest, mille treenimisel tema andmeid ei kasutatud.</p>
+<p>Ühendame kolme osa jäägid ja hindame ühe jääkide regressiooni kogu valimil. Nii saame mõju hindamiseks kasutada kõiki vaatlusi. Ühekordse valimijaotuse korral, kus treeniksime mudelid osadel B ja C ning hindaksime mõju ainult osal A, jääks kaks kolmandikku vaatlustest viimases sammus kasutamata.</p>
+<p><strong>Miks see aitab?</strong> Sõltumatute vaatluste korral võime esimese vooru treeningandmed B ja C mõttes fikseerida. Osa A jaoks on mõlemad prognoosireeglid nüüd ette antud, täpselt nagu ortogonaalsuse tuletuskäigus. Mari juhuslik preemia ei saa enam mõjutada tema enda prognoosireeglit. Mudel võib endiselt treeningandmeid üle sobitada ja uutel inimestel halvasti prognoosida. Ristsobitamine kõrvaldab konkreetse probleemi, et vaatlus mõjutab iseenda prognoosi.</p>
+<section id="mille-poolest-erineb-see-ristvalideerimisest" class="level3">
+<h3 class="anchored" data-anchor-id="mille-poolest-erineb-see-ristvalideerimisest">Mille poolest erineb see ristvalideerimisest?</h3>
+<p>LASSO ja juhumetsa juures kasutasime samuti valimi osadeks jagamist. Erinevus seisneb selles, mida me igast voorust alles hoiame.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Meetod</th>
+<th>Eesmärk</th>
+<th>Mida kasutame järgmises sammus?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ristvalideerimine (<em>cross-validation</em>)</td>
+<td>Valida näiteks LASSO karistusparameeter <span class="math inline">\(\lambda\)</span></td>
+<td>Eri <span class="math inline">\(\lambda\)</span> väärtuste keskmisi prognoosivigu</td>
+</tr>
+<tr class="even">
+<td>Ristsobitamine (<em>cross-fitting</em>)</td>
+<td>Arvutada igale inimesele tema enda andmetest sõltumatu mudeli prognoos</td>
+<td>Iga inimese prognoose ja neist arvutatud jääke</td>
+</tr>
+</tbody>
+</table>
+<p>Neid võtteid saab kasutada koos. Esimeses voorus valime LASSO karistusparameetri ristvalideerimisega üksnes B ja C andmetel. Seejärel sobitame valitud parameetriga mudeli B ja C ühendatud andmetel ja prognoosime osa A. Kordame sama järgmistes voorudes. Kui ühe inimese kohta on mitu vaatlust, hoiame tema vaatlused samas osas.</p>
+<div class="callout callout-style-default callout-tip callout-titled" title="Miks vajame mõlemat võtet?">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Vihje</span>Miks vajame mõlemat võtet?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Ortogonaalsus</strong> vähendab mõju hindamise tundlikkust abimudelite väikeste süstemaatiliste vigade suhtes. <strong>Ristsobitamine</strong> hoiab ära selle, et inimese enda juhuslikud tulemused mõjutaksid talle tehtavaid prognoose. Ka koos kasutades eeldavad need võtted, et abimudelid prognoosivad uutel andmetel piisavalt hästi ja mõju identifitseerimise eeldused kehtivad.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="dml-instrumentmuutuja-meetodis" class="level2" data-number="16.6">
+<h2 data-number="16.6" class="anchored" data-anchor-id="dml-instrumentmuutuja-meetodis"><span class="header-section-number">16.6</span> DML instrumentmuutuja meetodis</h2>
+<p>Tuleme tagasi mõõtmata motivatsiooni juurde. Kui motiveeritumad töötud lähevad sagedamini koolitusele ja leiavad ka ilma koolituseta tasuvama töö, võib osalemise jääk olla seotud palgavõrrandi vealiikmega. Siis ei sobi <span class="math inline">\(\widetilde D_i\)</span> enam vealiikmega korrutatava tegurina momenttingimusse.</p>
+<p>Kui meil on sobiv instrument <span class="math inline">\(Z_i\)</span>, saame selle teguri asendada instrumendi jäägiga <span class="math inline">\(\widetilde Z_i\)</span>. Osalemise jääk jääb endiselt palgavõrrandisse. Vaatame kõigepealt lihtsat IV mudelit.</p>
+<section id="instrumentmuutuja-momenttingimus" class="level3">
+<h3 class="anchored" data-anchor-id="instrumentmuutuja-momenttingimus">Instrumentmuutuja momenttingimus</h3>
 <p>Oletame, et meid huvitab muutuja <span class="math inline">\(D_i\)</span> põhjuslik mõju tulemusele <span class="math inline">\(Y_i\)</span>:</p>
 <p><span class="math display">\[
-Y_i = \beta_0 + \beta_1 D_i + u_i,
+Y_i = \alpha + \beta_1 D_i + u_i,
 \]</span></p>
 <p>kus <span class="math inline">\(D_i\)</span> on endogeenne ning meil on olemas instrumentmuutuja <span class="math inline">\(Z_i\)</span>.</p>
 <p>Kui instrument on eksogeenne, siis</p>
@@ -365,19 +659,19 @@ E[Z_i u_i]=0,
 <p>eeldusel, et <span class="math inline">\(Z_i\)</span> on erinevus tema keskväärtuse suhtes või vabaliikme mõju on juba eemaldatud.</p>
 <p>Asendades vealiikme <span class="math inline">\(u_i\)</span> mudeli jäägiga, saame momenttingimuse:</p>
 <p><span class="math display">\[
-E[Z_i(Y_i-\beta_0-\beta_1D_i)]=0.
+E[Z_i(Y_i-\alpha-\beta_1D_i)]=0.
 \]</span></p>
 <p>Koos instrumendi relevantsuse tingimusega (st, et instrument mõjutab muutujat D) võimaldab see leida IV hinnangu.</p>
 </section>
-<section id="kui-mudelis-on-palju-selgitavaid-tunnuseid" class="level2" data-number="A.2">
-<h2 data-number="A.2" class="anchored" data-anchor-id="kui-mudelis-on-palju-selgitavaid-tunnuseid"><span class="header-section-number">A.2</span> Kui mudelis on palju selgitavaid tunnuseid</h2>
-<p>Oletame nüüd, et tulemust mõjutavad lisaks endogeensele muutujale <span class="math inline">\(D_i\)</span> ka hulk eksogeensed tunnused <span class="math inline">\(X_i\)</span>:</p>
+<section id="kui-mudelis-on-palju-selgitavaid-tunnuseid" class="level3">
+<h3 class="anchored" data-anchor-id="kui-mudelis-on-palju-selgitavaid-tunnuseid">Kui mudelis on palju selgitavaid tunnuseid</h3>
+<p>Oletame nüüd, et tulemust mõjutavad lisaks endogeensele muutujale <span class="math inline">\(D_i\)</span> ka hulk eksogeenseid tunnuseid <span class="math inline">\(X_i\)</span>:</p>
 <p><span class="math display">\[
 Y_i = \beta_1 D_i + g(X_i)+u_i,
 \]</span></p>
 <p>kus <span class="math inline">\(g(X_i)\)</span> kirjeldab kontrollmuutujate mõju tulemusele. See võib olla lineaarne või mittelineaarne funktsioon.</p>
 <p>Samuti võivad <span class="math inline">\(D_i\)</span> ja instrument <span class="math inline">\(Z_i\)</span> sõltuda tunnustest <span class="math inline">\(X_i\)</span>.</p>
-<p>Traditsioonilises lineaarses IV mudelis eemaldatakse kontrollmuutujate mõju lineaarse regressiooniga. DML võimaldab kasutada selleks kasutada aga paindlikumaid mudeleid, näiteks LASSO-t, juhumetsa või närvivõrke.</p>
+<p>Traditsioonilises lineaarses IV mudelis eemaldatakse kontrollmuutujate mõju lineaarse regressiooniga. DML võimaldab kasutada selleks paindlikumaid mudeleid, näiteks LASSO-t, juhumetsa või närvivõrke.</p>
 <p>Defineerime kolm tinglikku keskväärtust:</p>
 <p><span class="math display">\[
 \begin{aligned}
@@ -386,7 +680,7 @@ m(X_i) &amp;= E[D_i\mid X_i]\\
 r(X_i) &amp;= E[Z_i\mid X_i]
 \end{aligned}
 \]</span></p>
-<p>Hindame need funktsioonid masinõppega ning moodustame jäägid:</p>
+<p>Hindame kõik kolm funktsiooni ristsobitamisega, kasutades igas voorus samu treening- ja prognoosiosi ning moodustame jäägid:</p>
 <p><span class="math display">\[
 \begin{aligned}
 \widetilde Y_i &amp;= Y_i-\hat\ell(X_i)\\
@@ -395,9 +689,10 @@ r(X_i) &amp;= E[Z_i\mid X_i]
 \end{aligned}
 \]</span></p>
 <p>Need jäägid kirjeldavad muutujate varieeruvust, mida kontrollmuutujad <span class="math inline">\(X_i\)</span> ei selgita.</p>
+</section>
 <section id="ortogonaalne-iv-momenttingimus" class="level3">
 <h3 class="anchored" data-anchor-id="ortogonaalne-iv-momenttingimus">Ortogonaalne IV momenttingimus</h3>
-<p>DML-IV meetodis kasutatakse tavapärast momenttingimust:</p>
+<p>Eeldame, et <span class="math inline">\(E[u_i\mid Z_i,X_i]=0\)</span> ning <span class="math inline">\(E[(Z_i-r(X_i))(D_i-m(X_i))]\ne 0\)</span>. Tegelike abifunktsioonidega moodustatud jääkide korral kehtib</p>
 <p><span class="math display">\[
 E\left[
 \widetilde Z_i
@@ -435,34 +730,15 @@ Y_i-\ell(X_i)-\beta(D_i-m(X_i))
 <p><span class="math display">\[
 \left.
 \frac{\partial}{\partial t}
-E[\psi(W_i;\beta_0,\eta_0+t h)]
+E[\psi(W_i;\beta_1,\eta_0+t h)]
 \right|_{t=0}
 =0.
 \]</span></p>
-<p>Siin <span class="math inline">\(\beta_0\)</span> tähistab tegelikku põhjuslikku parameetrit, <span class="math inline">\(\eta_0\)</span> tegelikke abifunktsioone ning <span class="math inline">\(h\)</span> võimalikku väikest viga nende funktsioonide hindamisel.</p>
-<p><strong>Intuitsioon</strong> Kui masinõppemudel teeb väikese vea näiteks seoste <span class="math inline">\(E[Y\mid X]\)</span> või <span class="math inline">\(E[D\mid X]\)</span> hindamisel, siis ei muuda see momenttingimuse oodatavat väärtust.</p>
-<!-- TODO:! Vea mõju ilmneb alles kõrgemat järku liikmetes. Kui abifunktsioonide hindamisvead on suurusjärgus $\varepsilon$, võivad nende koosmõjust tekkivad vealiikmed olla suurusjärgus $\varepsilon^2$. -->
-<p>See võimaldab kasutada põhjusliku parameetri hindamiseks masinõppemudeleid, mille abifunktsioonide hinnangud ei pruugi olla sama täpsed kui klassikalistes parameetrilistes mudelites.</p>
-<!-- TODO!: Ortogonaalsus ei tähenda siiski, et ükskõik kui ebatäpne masinõppemudel annaks korrektse põhjusliku mõju hinnangu. Vajalikud on sobivad eeldused abifunktsioonide hinnangute koonduvuse kohta. -->
-</section>
-<section id="rist-sobitamine-cross-fitting" class="level3">
-<h3 class="anchored" data-anchor-id="rist-sobitamine-cross-fitting">Rist-sobitamine (cross-fitting)</h3>
-<p>Ortogonaalsusest üksi ei piisa. Masinõppemudelid võivad mudeleid üle sobitada (<em>overfitting</em>), eriti kui sama vaatlust kasutatakse nii mudeli treenimiseks kui ka põhjusliku parameetri hindamiseks.</p>
-<p>DML kasutab selle probleemi vähendamiseks rist-sobitamist (<em>cross-fitting</em>). Näiteks viieosalise rist-sobitamise korral:</p>
-<ol type="1">
-<li>Jagame valimi juhuslikult viieks osaks.</li>
-<li>Hindame masinõppemudelid neljal osal.</li>
-<li>Kasutame hinnatud mudeleid viienda osa vaatluste tinglike keskväärtuste ennustamiseks.</li>
-<li>Arvutame viienda osa vaatlustele jäägid <span class="math inline">\(\widetilde Y\)</span>, <span class="math inline">\(\widetilde D\)</span> ja <span class="math inline">\(\widetilde Z\)</span>.</li>
-<li>Kordame protsessi kõigi viie osa jaoks.</li>
-<li>Kasutame kõigi vaatluste rist-sobitatud jääke IV hinnangu arvutamiseks.</li>
-</ol>
-<p>Seega saadakse iga vaatluse jäägid mudeliga, mille treenimisel seda vaatlust ei kasutatud.</p>
-<p>Rist-sobitamine aitab vähendada ülesobitamisest tingitud nihet ja leevendada masinõppemudelite keerukusele seatavaid tingimusi.</p>
+<p>Siin <span class="math inline">\(\beta_1\)</span> tähistab tegelikku põhjuslikku parameetrit, <span class="math inline">\(\eta_0\)</span> tegelikke abifunktsioone ning <span class="math inline">\(h\)</span> võimalikku väikest viga nende funktsioonide hindamisel.</p>
+<p>Näiteks palgaprognoosi vea <span class="math inline">\(h_\ell(X)\)</span> kordaja on nüüd <span class="math inline">\(-E[(Z-r(X))h_\ell(X)]\)</span>. See on null, sest instrumendi jäägi tinglik keskväärtus on null. Sama põhjendus kehtib osalemisprognoosi vea puhul. Instrumendi prognoosi vea kordaja on <span class="math inline">\(-E[h_r(X)u]\)</span>, mis on samuti null, sest <span class="math inline">\(E[u\mid X]=0\)</span>.</p>
 </section>
 <section id="tavalise-iv-ja-dml-iv-võrdlus" class="level3">
 <h3 class="anchored" data-anchor-id="tavalise-iv-ja-dml-iv-võrdlus">Tavalise IV ja DML-IV võrdlus</h3>
-<p>Toome ka võrdluse tavalise ja DML meetodi vahel IV näitel</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -523,17 +799,20 @@ E[\psi(W_i;\beta_0,\eta_0+t h)]
 <div class="callout-body-container callout-body">
 <p><strong>Kahekordne masinõpe ühendab masinõppe ja ökonomeetrilise põhjusliku analüüsi.</strong></p>
 <ul>
-<li>Masinõpe hindab kontrollmuutujate (X) keerukad seosed uuritava tulemuse (Y) , poliitikameetme (D) ja instrumendi (Z) vahel.</li>
+<li>Masinõpe hindab kontrollmuutujate <span class="math inline">\(X\)</span> keerukaid seosed uuritava tulemuse <span class="math inline">\(Y\)</span>, osalemise <span class="math inline">\(D\)</span> ja instrumendi <span class="math inline">\(Z\)</span> vahel.</li>
 <li>Ortogonaalne momenttingimus vähendab nende hinnangute väikeste vigade mõju põhjusliku parameetri hinnangule.</li>
 <li>Cross-fitting aitab vältida sama vaatluse kasutamisest treenimisel ja hindamisel tekkivat ülesobitamise mõju.</li>
 </ul>
 <p>Sobivate eelduste korral võimaldab see saada asümptootiliselt normaaljaotusega põhjusliku mõju hinnanguid ka keerukate masinõppemudelite kasutamisel.</p>
 </div>
 </div>
+</section>
+</section>
+<section id="kirjandus" class="level2" data-number="16.7">
+<h2 data-number="16.7" class="anchored" data-anchor-id="kirjandus"><span class="header-section-number">16.7</span> Kirjandus</h2>
 <p>Chernozhukov, V., Chetverikov, D., Demirer, M., Duflo, E., Hansen, C., Newey, W., &amp; Robins, J. (2018). Double/debiased machine learning for treatment and structural parameters. <em>The Econometrics Journal</em>, 21(1), C1–C68. https://doi.org/10.1111/ectj.12097</p>
 
 
-</section>
 </section>
 
 </main> <!-- /main -->
@@ -939,13 +1218,13 @@ E[\psi(W_i;\beta_0,\eta_0+t h)]
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="./references.html" class="pagination-link" aria-label="Kasutatud kirjandus">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Kasutatud kirjandus</span>
+      <a href="./09-synthascm.html" class="pagination-link" aria-label="Kohandatud sünteetilise kontrolli meetod (ASCM)">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Kohandatud sünteetilise kontrolli meetod (ASCM)</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./20-bayes.html" class="pagination-link" aria-label="Bayesi meetodid mõju hindamisel">
-        <span class="nav-page-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Bayesi meetodid mõju hindamisel</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./09-masinope-kausaalmets.html" class="pagination-link" aria-label="Masinõppemeetodid mõju hindamisel: puust kausaalmetsani">
+        <span class="nav-page-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Masinõppemeetodid mõju hindamisel: puust kausaalmetsani</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

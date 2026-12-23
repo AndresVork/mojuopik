@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>17&nbsp; LASSO mõju hindamisel – Põhjuslike seoste hindamine majanduses</title>
+<title>18&nbsp; LASSO mõju hindamisel – Põhjuslike seoste hindamine majanduses</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -148,7 +148,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Lülita külgriba navigeerimist" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./10-mllasso.html"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">LASSO mõju hindamisel</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./10-mllasso.html"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">LASSO mõju hindamisel</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Lülita külgriba navigeerimist" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Otsi" onclick="window.quartoOpenSearch();">
@@ -274,14 +274,20 @@ window.Quarto = {
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./12-dml.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Kahekordne masinõpe (DML)</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./09-masinope-kausaalmets.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Masinõppemeetodid mõju hindamisel: puust kausaalmetsani</span></span></a>
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Masinõppemeetodid mõju hindamisel: puust kausaalmetsani</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./10-mllasso.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">LASSO mõju hindamisel</span></span></a>
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">LASSO mõju hindamisel</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -301,8 +307,8 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./12-dml.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Kahekordne masinõpe (DML) üldisemalt</span></span></a>
+  <a href="./21-paneeldml.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Kahekordne masinõpe paneelandmetel</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -341,60 +347,60 @@ window.Quarto = {
     <h2 id="toc-title">Sisukord</h2>
    
   <ul>
-  <li><a href="#regulariseeritud-regressioon-üldine-raamistik" id="toc-regulariseeritud-regressioon-üldine-raamistik" class="nav-link active" data-scroll-target="#regulariseeritud-regressioon-üldine-raamistik"><span class="header-section-number">17.1</span> Regulariseeritud regressioon: üldine raamistik</a></li>
-  <li><a href="#lineaarne-mudel-ja-ols" id="toc-lineaarne-mudel-ja-ols" class="nav-link" data-scroll-target="#lineaarne-mudel-ja-ols"><span class="header-section-number">17.2</span> Lineaarne mudel ja OLS</a></li>
-  <li><a href="#regulariseeritud-regressiooni-üldkuju" id="toc-regulariseeritud-regressiooni-üldkuju" class="nav-link" data-scroll-target="#regulariseeritud-regressiooni-üldkuju"><span class="header-section-number">17.3</span> Regulariseeritud regressiooni üldkuju</a></li>
-  <li><a href="#kantregressioon" id="toc-kantregressioon" class="nav-link" data-scroll-target="#kantregressioon"><span class="header-section-number">17.4</span> Kantregressioon</a>
+  <li><a href="#regulariseeritud-regressioon-üldine-raamistik" id="toc-regulariseeritud-regressioon-üldine-raamistik" class="nav-link active" data-scroll-target="#regulariseeritud-regressioon-üldine-raamistik"><span class="header-section-number">18.1</span> Regulariseeritud regressioon: üldine raamistik</a></li>
+  <li><a href="#lineaarne-mudel-ja-ols" id="toc-lineaarne-mudel-ja-ols" class="nav-link" data-scroll-target="#lineaarne-mudel-ja-ols"><span class="header-section-number">18.2</span> Lineaarne mudel ja OLS</a></li>
+  <li><a href="#regulariseeritud-regressiooni-üldkuju" id="toc-regulariseeritud-regressiooni-üldkuju" class="nav-link" data-scroll-target="#regulariseeritud-regressiooni-üldkuju"><span class="header-section-number">18.3</span> Regulariseeritud regressiooni üldkuju</a></li>
+  <li><a href="#kantregressioon" id="toc-kantregressioon" class="nav-link" data-scroll-target="#kantregressioon"><span class="header-section-number">18.4</span> Kantregressioon</a>
   <ul class="collapse">
   <li><a href="#mudeli-definitsioon" id="toc-mudeli-definitsioon" class="nav-link" data-scroll-target="#mudeli-definitsioon">Mudeli definitsioon</a></li>
   <li><a href="#regularisatsiooniparameetri-valik" id="toc-regularisatsiooniparameetri-valik" class="nav-link" data-scroll-target="#regularisatsiooniparameetri-valik">Regularisatsiooniparameetri valik</a></li>
   <li><a href="#millal-kasutada-kantregressiooni" id="toc-millal-kasutada-kantregressiooni" class="nav-link" data-scroll-target="#millal-kasutada-kantregressiooni">Millal kasutada kantregressiooni</a></li>
   </ul></li>
-  <li><a href="#lasso-regressioon" id="toc-lasso-regressioon" class="nav-link" data-scroll-target="#lasso-regressioon"><span class="header-section-number">17.5</span> LASSO regressioon</a>
+  <li><a href="#lasso-regressioon" id="toc-lasso-regressioon" class="nav-link" data-scroll-target="#lasso-regressioon"><span class="header-section-number">18.5</span> LASSO regressioon</a>
   <ul class="collapse">
   <li><a href="#mudeli-definitsioon-1" id="toc-mudeli-definitsioon-1" class="nav-link" data-scroll-target="#mudeli-definitsioon-1">Mudeli definitsioon</a></li>
   </ul></li>
-  <li><a href="#elastic-net" id="toc-elastic-net" class="nav-link" data-scroll-target="#elastic-net"><span class="header-section-number">17.6</span> Elastic net</a></li>
-  <li><a href="#post-lasso" id="toc-post-lasso" class="nav-link" data-scroll-target="#post-lasso"><span class="header-section-number">17.7</span> Post-LASSO</a></li>
-  <li><a href="#tavaline-lasso-versus-teooriapõhine-lasso" id="toc-tavaline-lasso-versus-teooriapõhine-lasso" class="nav-link" data-scroll-target="#tavaline-lasso-versus-teooriapõhine-lasso"><span class="header-section-number">17.8</span> Tavaline LASSO versus teooriapõhine LASSO</a>
+  <li><a href="#elastic-net" id="toc-elastic-net" class="nav-link" data-scroll-target="#elastic-net"><span class="header-section-number">18.6</span> Elastic net</a></li>
+  <li><a href="#post-lasso" id="toc-post-lasso" class="nav-link" data-scroll-target="#post-lasso"><span class="header-section-number">18.7</span> Post-LASSO</a></li>
+  <li><a href="#tavaline-lasso-versus-teooriapõhine-lasso" id="toc-tavaline-lasso-versus-teooriapõhine-lasso" class="nav-link" data-scroll-target="#tavaline-lasso-versus-teooriapõhine-lasso"><span class="header-section-number">18.8</span> Tavaline LASSO versus teooriapõhine LASSO</a>
   <ul class="collapse">
   <li><a href="#tavaline-lasso-glmnet-cv-põhine" id="toc-tavaline-lasso-glmnet-cv-põhine" class="nav-link" data-scroll-target="#tavaline-lasso-glmnet-cv-põhine">Tavaline LASSO (glmnet, CV-põhine)</a></li>
   <li><a href="#teooriapõhine-lasso-rigorous-lasso" id="toc-teooriapõhine-lasso-rigorous-lasso" class="nav-link" data-scroll-target="#teooriapõhine-lasso-rigorous-lasso">Teooriapõhine LASSO (rigorous LASSO)</a></li>
   </ul></li>
-  <li><a href="#jääkide-meetod-partialling-out" id="toc-jääkide-meetod-partialling-out" class="nav-link" data-scroll-target="#jääkide-meetod-partialling-out"><span class="header-section-number">17.9</span> Jääkide meetod (<em>partialling out</em>)</a>
+  <li><a href="#jääkide-meetod-partialling-out" id="toc-jääkide-meetod-partialling-out" class="nav-link" data-scroll-target="#jääkide-meetod-partialling-out"><span class="header-section-number">18.9</span> Jääkide meetod (<em>partialling out</em>)</a>
   <ul class="collapse">
   <li><a href="#fwl-teoreem-ja-jääkliikmete-regressioonimudel" id="toc-fwl-teoreem-ja-jääkliikmete-regressioonimudel" class="nav-link" data-scroll-target="#fwl-teoreem-ja-jääkliikmete-regressioonimudel">FWL-teoreem ja jääkliikmete regressioonimudel</a></li>
   </ul></li>
-  <li><a href="#jääkide-meetod-lassoga" id="toc-jääkide-meetod-lassoga" class="nav-link" data-scroll-target="#jääkide-meetod-lassoga"><span class="header-section-number">17.10</span> Jääkide meetod LASSOga</a>
+  <li><a href="#jääkide-meetod-lassoga" id="toc-jääkide-meetod-lassoga" class="nav-link" data-scroll-target="#jääkide-meetod-lassoga"><span class="header-section-number">18.10</span> Jääkide meetod LASSOga</a>
   <ul class="collapse">
   <li><a href="#sammud" id="toc-sammud" class="nav-link" data-scroll-target="#sammud">Sammud</a></li>
   </ul></li>
-  <li><a href="#topeltvaliku-meetod-double-selection" id="toc-topeltvaliku-meetod-double-selection" class="nav-link" data-scroll-target="#topeltvaliku-meetod-double-selection"><span class="header-section-number">17.11</span> Topeltvaliku meetod (double selection)</a>
+  <li><a href="#topeltvaliku-meetod-double-selection" id="toc-topeltvaliku-meetod-double-selection" class="nav-link" data-scroll-target="#topeltvaliku-meetod-double-selection"><span class="header-section-number">18.11</span> Topeltvaliku meetod (double selection)</a>
   <ul class="collapse">
   <li><a href="#sammud-1" id="toc-sammud-1" class="nav-link" data-scroll-target="#sammud-1">Sammud</a></li>
   </ul></li>
-  <li><a href="#instrumentmuutuja-meetod-lassoga" id="toc-instrumentmuutuja-meetod-lassoga" class="nav-link" data-scroll-target="#instrumentmuutuja-meetod-lassoga"><span class="header-section-number">17.12</span> Instrumentmuutuja meetod LASSOga</a>
+  <li><a href="#instrumentmuutuja-meetod-lassoga" id="toc-instrumentmuutuja-meetod-lassoga" class="nav-link" data-scroll-target="#instrumentmuutuja-meetod-lassoga"><span class="header-section-number">18.12</span> Instrumentmuutuja meetod LASSOga</a>
   <ul class="collapse">
   <li><a href="#endogeensus-ja-iv-raamistik" id="toc-endogeensus-ja-iv-raamistik" class="nav-link" data-scroll-target="#endogeensus-ja-iv-raamistik">Endogeensus ja IV-raamistik</a></li>
   <li><a href="#jääkide-meetod-iv-kontekstis" id="toc-jääkide-meetod-iv-kontekstis" class="nav-link" data-scroll-target="#jääkide-meetod-iv-kontekstis">Jääkide meetod IV-kontekstis</a></li>
   <li><a href="#millal-kasutada-lassoga-iv-lähenemist" id="toc-millal-kasutada-lassoga-iv-lähenemist" class="nav-link" data-scroll-target="#millal-kasutada-lassoga-iv-lähenemist">Millal kasutada LASSOga IV-lähenemist</a></li>
   </ul></li>
-  <li><a href="#lasso-kui-kahekordne-masinõppe-meetod" id="toc-lasso-kui-kahekordne-masinõppe-meetod" class="nav-link" data-scroll-target="#lasso-kui-kahekordne-masinõppe-meetod"><span class="header-section-number">17.13</span> LASSO kui kahekordne masinõppe meetod</a>
+  <li><a href="#lasso-kui-kahekordne-masinõppe-meetod" id="toc-lasso-kui-kahekordne-masinõppe-meetod" class="nav-link" data-scroll-target="#lasso-kui-kahekordne-masinõppe-meetod"><span class="header-section-number">18.13</span> LASSO kui kahekordne masinõppe meetod</a>
   <ul class="collapse">
   <li><a href="#praktilised-soovitused-lasso-kasutamiseks-mõju-hindamisel" id="toc-praktilised-soovitused-lasso-kasutamiseks-mõju-hindamisel" class="nav-link" data-scroll-target="#praktilised-soovitused-lasso-kasutamiseks-mõju-hindamisel">Praktilised soovitused LASSO kasutamiseks mõju hindamisel</a></li>
   </ul></li>
-  <li><a href="#näide" id="toc-näide" class="nav-link" data-scroll-target="#näide"><span class="header-section-number">17.14</span> Näide</a>
+  <li><a href="#näide" id="toc-näide" class="nav-link" data-scroll-target="#näide"><span class="header-section-number">18.14</span> Näide</a>
   <ul class="collapse">
   <li><a href="#vajalikud-paketid" id="toc-vajalikud-paketid" class="nav-link" data-scroll-target="#vajalikud-paketid">Vajalikud paketid</a></li>
   <li><a href="#lassoga-prognoosimine" id="toc-lassoga-prognoosimine" class="nav-link" data-scroll-target="#lassoga-prognoosimine">LASSOga prognoosimine</a></li>
   </ul></li>
-  <li><a href="#optimaalne-mudel-ristvalideerimisega" id="toc-optimaalne-mudel-ristvalideerimisega" class="nav-link" data-scroll-target="#optimaalne-mudel-ristvalideerimisega"><span class="header-section-number">17.15</span> Optimaalne mudel ristvalideerimisega</a></li>
-  <li><a href="#post-lasso-1" id="toc-post-lasso-1" class="nav-link" data-scroll-target="#post-lasso-1"><span class="header-section-number">17.16</span> post-LASSO</a></li>
-  <li><a href="#näide-paketiga-hdm" id="toc-näide-paketiga-hdm" class="nav-link" data-scroll-target="#näide-paketiga-hdm"><span class="header-section-number">17.17</span> Näide paketiga hdm</a></li>
-  <li><a href="#meetme-mõju-hindamine" id="toc-meetme-mõju-hindamine" class="nav-link" data-scroll-target="#meetme-mõju-hindamine"><span class="header-section-number">17.18</span> Meetme mõju hindamine</a></li>
-  <li><a href="#jääkliikmete-meetod-olsiga" id="toc-jääkliikmete-meetod-olsiga" class="nav-link" data-scroll-target="#jääkliikmete-meetod-olsiga"><span class="header-section-number">17.19</span> Jääkliikmete meetod OLSiga</a></li>
-  <li><a href="#mõju-hindamine-lassoga---jääkide-meetod" id="toc-mõju-hindamine-lassoga---jääkide-meetod" class="nav-link" data-scroll-target="#mõju-hindamine-lassoga---jääkide-meetod"><span class="header-section-number">17.20</span> Mõju hindamine LASSOga - jääkide meetod</a></li>
-  <li><a href="#mõju-hindamine-lassoga---topeltvaliku-meetod" id="toc-mõju-hindamine-lassoga---topeltvaliku-meetod" class="nav-link" data-scroll-target="#mõju-hindamine-lassoga---topeltvaliku-meetod"><span class="header-section-number">17.21</span> Mõju hindamine LASSOga - topeltvaliku meetod</a>
+  <li><a href="#optimaalne-mudel-ristvalideerimisega" id="toc-optimaalne-mudel-ristvalideerimisega" class="nav-link" data-scroll-target="#optimaalne-mudel-ristvalideerimisega"><span class="header-section-number">18.15</span> Optimaalne mudel ristvalideerimisega</a></li>
+  <li><a href="#post-lasso-1" id="toc-post-lasso-1" class="nav-link" data-scroll-target="#post-lasso-1"><span class="header-section-number">18.16</span> post-LASSO</a></li>
+  <li><a href="#näide-paketiga-hdm" id="toc-näide-paketiga-hdm" class="nav-link" data-scroll-target="#näide-paketiga-hdm"><span class="header-section-number">18.17</span> Näide paketiga hdm</a></li>
+  <li><a href="#meetme-mõju-hindamine" id="toc-meetme-mõju-hindamine" class="nav-link" data-scroll-target="#meetme-mõju-hindamine"><span class="header-section-number">18.18</span> Meetme mõju hindamine</a></li>
+  <li><a href="#jääkliikmete-meetod-olsiga" id="toc-jääkliikmete-meetod-olsiga" class="nav-link" data-scroll-target="#jääkliikmete-meetod-olsiga"><span class="header-section-number">18.19</span> Jääkliikmete meetod OLSiga</a></li>
+  <li><a href="#mõju-hindamine-lassoga---jääkide-meetod" id="toc-mõju-hindamine-lassoga---jääkide-meetod" class="nav-link" data-scroll-target="#mõju-hindamine-lassoga---jääkide-meetod"><span class="header-section-number">18.20</span> Mõju hindamine LASSOga - jääkide meetod</a></li>
+  <li><a href="#mõju-hindamine-lassoga---topeltvaliku-meetod" id="toc-mõju-hindamine-lassoga---topeltvaliku-meetod" class="nav-link" data-scroll-target="#mõju-hindamine-lassoga---topeltvaliku-meetod"><span class="header-section-number">18.21</span> Mõju hindamine LASSOga - topeltvaliku meetod</a>
   <ul class="collapse">
   <li><a href="#instrument-muutuja-meetod" id="toc-instrument-muutuja-meetod" class="nav-link" data-scroll-target="#instrument-muutuja-meetod">Instrument-muutuja meetod</a></li>
   </ul></li>
@@ -406,7 +412,7 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">LASSO mõju hindamisel</span></h1>
+<h1 class="title"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">LASSO mõju hindamisel</span></h1>
 </div>
 
 
@@ -429,8 +435,8 @@ window.Quarto = {
 </header>
 
 
-<section id="regulariseeritud-regressioon-üldine-raamistik" class="level2" data-number="17.1">
-<h2 data-number="17.1" class="anchored" data-anchor-id="regulariseeritud-regressioon-üldine-raamistik"><span class="header-section-number">17.1</span> Regulariseeritud regressioon: üldine raamistik</h2>
+<section id="regulariseeritud-regressioon-üldine-raamistik" class="level2" data-number="18.1">
+<h2 data-number="18.1" class="anchored" data-anchor-id="regulariseeritud-regressioon-üldine-raamistik"><span class="header-section-number">18.1</span> Regulariseeritud regressioon: üldine raamistik</h2>
 <p>Selles peatükis käsitleme LASSO-regressioonimudelit ja kantregressiooni (<em>ridge</em>), mis kuuluvad regulariseeritud regressioonimeetodite hulka. Need meetodid on kasulikud olukordades, kus meil on palju selgitavaid tunnuseid, sh nende polünoomid ja interaktsioonid, selgitavate tunnuste vahel on tugev multikollineaarsus ning me soovime automatiseerida mudelisse kaasatavate tunnuste valikut. Eriti kasulik on see meetod makromajandusandmete puhul, kus meil vaatluste arv on tavaliselt väike. Sellistes tingimustes ei tööta klassikaline vähimruutude meetod (OLS) hästi, samuti ei ole otstarbekas kasutada põhjuslikku metsa (<em>causal forest</em>) väikeste vaatluste arvu tõttu.</p>
 <p>LASSO ja kantregressioon on kasutusel prognoosimiseks, kuid neid saab kasutada ka põhjuslike mõjude hindamiseks olukordades, kus:</p>
 <ul>
@@ -444,8 +450,8 @@ window.Quarto = {
 <li>instrumentmuutuja meetod koos LASSO-põhise tunnuste valikuga.</li>
 </ul>
 </section>
-<section id="lineaarne-mudel-ja-ols" class="level2" data-number="17.2">
-<h2 data-number="17.2" class="anchored" data-anchor-id="lineaarne-mudel-ja-ols"><span class="header-section-number">17.2</span> Lineaarne mudel ja OLS</h2>
+<section id="lineaarne-mudel-ja-ols" class="level2" data-number="18.2">
+<h2 data-number="18.2" class="anchored" data-anchor-id="lineaarne-mudel-ja-ols"><span class="header-section-number">18.2</span> Lineaarne mudel ja OLS</h2>
 <p>Lähtume klassikalisest lineaarsest mudelist:</p>
 <p><span class="math display">\[
 Y_i = X_i'\beta + \varepsilon_i,\quad i = 1,\dots,n,
@@ -467,8 +473,8 @@ Y = X\beta + \varepsilon,
 </ul>
 <p>Regulariseeritud regressioonimudeli idee on lisada optimeerimiskriteeriumile karistustermin, mis surub parameetreid nulli suunas ja vähendab mudeli keerukust. Seega me eelistame lihtsamat mudelit, kus oleks vähem selgitavaid tunnuseid.</p>
 </section>
-<section id="regulariseeritud-regressiooni-üldkuju" class="level2" data-number="17.3">
-<h2 data-number="17.3" class="anchored" data-anchor-id="regulariseeritud-regressiooni-üldkuju"><span class="header-section-number">17.3</span> Regulariseeritud regressiooni üldkuju</h2>
+<section id="regulariseeritud-regressiooni-üldkuju" class="level2" data-number="18.3">
+<h2 data-number="18.3" class="anchored" data-anchor-id="regulariseeritud-regressiooni-üldkuju"><span class="header-section-number">18.3</span> Regulariseeritud regressiooni üldkuju</h2>
 <p>Regulariseeritud regressiooni üldine eesmärk on leida:</p>
 <p><span class="math display">\[
 \hat{\beta} = \arg\min_{\beta}
@@ -484,8 +490,8 @@ Y = X\beta + \varepsilon,
 </ul>
 <p>Regulariseerimise eelduseks on tavaliselt, et tunnused <span class="math inline">\(X\)</span> standardiseeritakse eelnevalt, st lahutatakse nende keskväärtust ja jagatakse läbi standardhälbega, nii saame igale tunnusele keskväärtuse nulli ja dispersioon võrdseks ühega. Sellisel juhul on karistus erinevate tunnuste vahel võrreldav.</p>
 </section>
-<section id="kantregressioon" class="level2" data-number="17.4">
-<h2 data-number="17.4" class="anchored" data-anchor-id="kantregressioon"><span class="header-section-number">17.4</span> Kantregressioon</h2>
+<section id="kantregressioon" class="level2" data-number="18.4">
+<h2 data-number="18.4" class="anchored" data-anchor-id="kantregressioon"><span class="header-section-number">18.4</span> Kantregressioon</h2>
 <section id="mudeli-definitsioon" class="level3">
 <h3 class="anchored" data-anchor-id="mudeli-definitsioon">Mudeli definitsioon</h3>
 <p>Kantregressioon (<em>ridge regression</em>) kasutab niinimetatud L2-karistust, st et parameetrid on karistusliikmes ruudus:</p>
@@ -535,8 +541,8 @@ Y = X\beta + \varepsilon,
 <p>Põhjusliku mõju hindamise juures kasutatakse ridge’i harvem, pigem eelistame LASSOt (järgmine alapunkt), sest see teeb valiku tunnuste vahel.</p>
 </section>
 </section>
-<section id="lasso-regressioon" class="level2" data-number="17.5">
-<h2 data-number="17.5" class="anchored" data-anchor-id="lasso-regressioon"><span class="header-section-number">17.5</span> LASSO regressioon</h2>
+<section id="lasso-regressioon" class="level2" data-number="18.5">
+<h2 data-number="18.5" class="anchored" data-anchor-id="lasso-regressioon"><span class="header-section-number">18.5</span> LASSO regressioon</h2>
 <section id="mudeli-definitsioon-1" class="level3">
 <h3 class="anchored" data-anchor-id="mudeli-definitsioon-1">Mudeli definitsioon</h3>
 <p>LASSO (Least Absolute Shrinkage and Selection Operator) kasutab L1-karistust (parameetrite absoluutväärtust):</p>
@@ -565,8 +571,8 @@ Y = X\beta + \varepsilon,
 </ul>
 </section>
 </section>
-<section id="elastic-net" class="level2" data-number="17.6">
-<h2 data-number="17.6" class="anchored" data-anchor-id="elastic-net"><span class="header-section-number">17.6</span> Elastic net</h2>
+<section id="elastic-net" class="level2" data-number="18.6">
+<h2 data-number="18.6" class="anchored" data-anchor-id="elastic-net"><span class="header-section-number">18.6</span> Elastic net</h2>
 <p><em>Elastic net</em> mudel ühendab ridge’i ja LASSO karistused:</p>
 <p><span class="math display">\[
 \hat{\beta}^{\text{EN}}
@@ -584,8 +590,8 @@ Y = X\beta + \varepsilon,
 </ul>
 <p><em>Elastic net</em> on kasulik, kui tunnused on tugevalt korreleeritud: puhas LASSO kaldub valima ühe tunnuse grupist ja teised välja jätma, <em>elastic net</em> võimaldab „grupivalikut“, st et jäävad sisse ka omavahel tugevalt korreleerunud tunnused.</p>
 </section>
-<section id="post-lasso" class="level2" data-number="17.7">
-<h2 data-number="17.7" class="anchored" data-anchor-id="post-lasso"><span class="header-section-number">17.7</span> Post-LASSO</h2>
+<section id="post-lasso" class="level2" data-number="18.7">
+<h2 data-number="18.7" class="anchored" data-anchor-id="post-lasso"><span class="header-section-number">18.7</span> Post-LASSO</h2>
 <p>LASSO koefitsiendid on nihkega nulli suunas, kui <span class="math inline">\(\lambda &gt; 0\)</span>. See on prognoosimisel aktsepteeritav, kuid mõju interpreteerimisel võib nihe häirida. Post-LASSO lähenemine koosneb järgmistest sammudest:</p>
 <ol type="1">
 <li>hinda LASSO mudel ja vali allesjäänud tunnuste hulk <span class="math inline">\(\hat(S)\)</span>, mis sisaldab kõiki neid tunnuseid, mille kordaja ei olnud null.</li>
@@ -598,8 +604,8 @@ Y_i = X_{i,\hat{S}}'\beta_{\hat{S}} + u_i.
 \]</span></p>
 <p>Nii saadud OLS-kordajaid nimetatakse Post-LASSO hinnanguteks. Need on endiselt mõjutatud tunnuste valikust eelmisel sammul ja seega nihkega, kuid see nihe on väiksem kui algsed LASSO koefitsiendid ise olid. (Sest LASSO sisaldas veel karitusliiget kordajatele.)</p>
 </section>
-<section id="tavaline-lasso-versus-teooriapõhine-lasso" class="level2" data-number="17.8">
-<h2 data-number="17.8" class="anchored" data-anchor-id="tavaline-lasso-versus-teooriapõhine-lasso"><span class="header-section-number">17.8</span> Tavaline LASSO versus teooriapõhine LASSO</h2>
+<section id="tavaline-lasso-versus-teooriapõhine-lasso" class="level2" data-number="18.8">
+<h2 data-number="18.8" class="anchored" data-anchor-id="tavaline-lasso-versus-teooriapõhine-lasso"><span class="header-section-number">18.8</span> Tavaline LASSO versus teooriapõhine LASSO</h2>
 <section id="tavaline-lasso-glmnet-cv-põhine" class="level3">
 <h3 class="anchored" data-anchor-id="tavaline-lasso-glmnet-cv-põhine">Tavaline LASSO (glmnet, CV-põhine)</h3>
 <p>Tüüpiline LASSO rakendus prognoosimisel (nt pakett glmnet) kasutab ristvalideerimist:</p>
@@ -643,8 +649,8 @@ Y_i = X_{i,\hat{S}}'\beta_{\hat{S}} + u_i.
 <p>Järgnevalt vaatame kahte erinevat võimalust, kuidas leida meid huvitava poliitikameetme mõju</p>
 </section>
 </section>
-<section id="jääkide-meetod-partialling-out" class="level2" data-number="17.9">
-<h2 data-number="17.9" class="anchored" data-anchor-id="jääkide-meetod-partialling-out"><span class="header-section-number">17.9</span> Jääkide meetod (<em>partialling out</em>)</h2>
+<section id="jääkide-meetod-partialling-out" class="level2" data-number="18.9">
+<h2 data-number="18.9" class="anchored" data-anchor-id="jääkide-meetod-partialling-out"><span class="header-section-number">18.9</span> Jääkide meetod (<em>partialling out</em>)</h2>
 <p>Esimesena vaatame LASSO kasutamist jääkide meetodiga, aga tuletame selleks meelde, kuidas see töötas. Vaatasime seda juba instrumentmuutuja meetodi juures.</p>
 <section id="fwl-teoreem-ja-jääkliikmete-regressioonimudel" class="level3">
 <h3 class="anchored" data-anchor-id="fwl-teoreem-ja-jääkliikmete-regressioonimudel">FWL-teoreem ja jääkliikmete regressioonimudel</h3>
@@ -675,8 +681,8 @@ Y_i = \alpha D_i + X_i'\beta + u_i
 <p>Kui aga <span class="math inline">\(X\)</span>-e on väga palju, ei sobi lihtne OLS selle seose hindamiseks. Jääkide meetod LASSOga asendab OLS-põhise regressiooni <span class="math inline">\(Y\)</span>, <span class="math inline">\(D\)</span> ja <span class="math inline">\(X\)</span> vahel prognoosimismudelitega, mis on hinnatud LASSO abil.</p>
 </section>
 </section>
-<section id="jääkide-meetod-lassoga" class="level2" data-number="17.10">
-<h2 data-number="17.10" class="anchored" data-anchor-id="jääkide-meetod-lassoga"><span class="header-section-number">17.10</span> Jääkide meetod LASSOga</h2>
+<section id="jääkide-meetod-lassoga" class="level2" data-number="18.10">
+<h2 data-number="18.10" class="anchored" data-anchor-id="jääkide-meetod-lassoga"><span class="header-section-number">18.10</span> Jääkide meetod LASSOga</h2>
 <p>Eeldame, et meil on:</p>
 <ul>
 <li><span class="math inline">\(Y\)</span> – tulemusmuutuja,</li>
@@ -719,8 +725,8 @@ Y_i = \alpha D_i + X_i'\beta + u_i
 <p>Endiselt on jääkide meetodi puhul võtme-eeldus, et prognoosid <span class="math inline">\(\hat{m}_Y(X_i)\)</span> ja <span class="math inline">\(\hat{m}_D(X_i)\)</span> on piisavalt täpsed, ning et CIA (tingimuslik sõltumatus) kehtib: pärast <span class="math inline">\(X\)</span>-de arvessevõttu ei ole meede <span class="math inline">\(D\)</span> korreleeritud potentsiaalsete tulemustega.</p>
 </section>
 </section>
-<section id="topeltvaliku-meetod-double-selection" class="level2" data-number="17.11">
-<h2 data-number="17.11" class="anchored" data-anchor-id="topeltvaliku-meetod-double-selection"><span class="header-section-number">17.11</span> Topeltvaliku meetod (double selection)</h2>
+<section id="topeltvaliku-meetod-double-selection" class="level2" data-number="18.11">
+<h2 data-number="18.11" class="anchored" data-anchor-id="topeltvaliku-meetod-double-selection"><span class="header-section-number">18.11</span> Topeltvaliku meetod (double selection)</h2>
 <p>Järgnevalt vaatame alternatiivset võimalust meetme mõju hindamiseks LASSO meetodiga. Seda nimetame topeltvaliku meetodiks.</p>
 <p>Jääkide meetod eeldab vaikimisi, et samad kontrollmuutujad (X) on olulised nii (Y) kui (D) jaoks, ning et LASSO valib need piisavalt hästi välja prognoosimise sammudes. Praktikas võib juhtuda, et:</p>
 <ul>
@@ -762,8 +768,8 @@ Y_i = \alpha D_i + X_i'\beta + u_i
 <p>Intuitsioon: kui mingi <span class="math inline">\(X_j\)</span> on oluline meetme <span class="math inline">\(D\)</span> jaoks, siis jõuab see mudelisse vähemalt meetme-võrrandi kaudu, isegi kui <span class="math inline">\(Y\)</span>-võrrandi LASSO teda ei valinud.</p>
 </section>
 </section>
-<section id="instrumentmuutuja-meetod-lassoga" class="level2" data-number="17.12">
-<h2 data-number="17.12" class="anchored" data-anchor-id="instrumentmuutuja-meetod-lassoga"><span class="header-section-number">17.12</span> Instrumentmuutuja meetod LASSOga</h2>
+<section id="instrumentmuutuja-meetod-lassoga" class="level2" data-number="18.12">
+<h2 data-number="18.12" class="anchored" data-anchor-id="instrumentmuutuja-meetod-lassoga"><span class="header-section-number">18.12</span> Instrumentmuutuja meetod LASSOga</h2>
 <p>Järgmisena näitama, et LASSOt saab kasutada ka instrumentmuutuja meetodi jaoks.</p>
 <section id="endogeensus-ja-iv-raamistik" class="level3">
 <h3 class="anchored" data-anchor-id="endogeensus-ja-iv-raamistik">Endogeensus ja IV-raamistik</h3>
@@ -818,8 +824,8 @@ Y_i = \alpha D_i + X_i'\beta + u_i
 </ul>
 </section>
 </section>
-<section id="lasso-kui-kahekordne-masinõppe-meetod" class="level2" data-number="17.13">
-<h2 data-number="17.13" class="anchored" data-anchor-id="lasso-kui-kahekordne-masinõppe-meetod"><span class="header-section-number">17.13</span> LASSO kui kahekordne masinõppe meetod</h2>
+<section id="lasso-kui-kahekordne-masinõppe-meetod" class="level2" data-number="18.13">
+<h2 data-number="18.13" class="anchored" data-anchor-id="lasso-kui-kahekordne-masinõppe-meetod"><span class="header-section-number">18.13</span> LASSO kui kahekordne masinõppe meetod</h2>
 <p>Jääkide meetod ja topeltvalik on erijuhud üldisemast kahekordsest masinõppe raamistikust (double machine learning, DML), kus:</p>
 <ul>
 <li><span class="math inline">\(Y\)</span> ja <span class="math inline">\(D\)</span> seosed <span class="math inline">\(X\)</span>-dega modelleeritakse masinõppega (LASSO, juhumetsad, boosting, närvivõrgud),</li>
@@ -882,8 +888,8 @@ Y_i = \alpha D_i + X_i'\beta + u_i
 </ul>
 </section>
 </section>
-<section id="näide" class="level2" data-number="17.14">
-<h2 data-number="17.14" class="anchored" data-anchor-id="näide"><span class="header-section-number">17.14</span> Näide</h2>
+<section id="näide" class="level2" data-number="18.14">
+<h2 data-number="18.14" class="anchored" data-anchor-id="näide"><span class="header-section-number">18.14</span> Näide</h2>
 <section id="vajalikud-paketid" class="level3">
 <h3 class="anchored" data-anchor-id="vajalikud-paketid">Vajalikud paketid</h3>
 <div class="cell">
@@ -1073,8 +1079,8 @@ min  0.265    73  387543 3187      15
 </div>
 </section>
 </section>
-<section id="optimaalne-mudel-ristvalideerimisega" class="level2" data-number="17.15">
-<h2 data-number="17.15" class="anchored" data-anchor-id="optimaalne-mudel-ristvalideerimisega"><span class="header-section-number">17.15</span> Optimaalne mudel ristvalideerimisega</h2>
+<section id="optimaalne-mudel-ristvalideerimisega" class="level2" data-number="18.15">
+<h2 data-number="18.15" class="anchored" data-anchor-id="optimaalne-mudel-ristvalideerimisega"><span class="header-section-number">18.15</span> Optimaalne mudel ristvalideerimisega</h2>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Kordajad valitud lambda korral</span></span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">coef</span>(cv_model, <span class="at">s =</span> <span class="st">"lambda.1se"</span>), <span class="dv">5</span>)</span></code></pre></div><button title="Kopeeri lõikelauale" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1100,8 +1106,8 @@ benefit           157.31639</code></pre>
 </div>
 </div>
 </section>
-<section id="post-lasso-1" class="level2" data-number="17.16">
-<h2 data-number="17.16" class="anchored" data-anchor-id="post-lasso-1"><span class="header-section-number">17.16</span> post-LASSO</h2>
+<section id="post-lasso-1" class="level2" data-number="18.16">
+<h2 data-number="18.16" class="anchored" data-anchor-id="post-lasso-1"><span class="header-section-number">18.16</span> post-LASSO</h2>
 <p>LASSO kordajad on teoreetiliselt nihkega nulli suunas. Teeme Post-LASSO.</p>
 <p>Teeme käsitsi OLS ainult kordajatega, mis jäid alles. Et ei peaks käsitsi trükkima võtame nimed automaatselt.</p>
 <div class="cell">
@@ -1187,8 +1193,8 @@ benefit       157.31639  172.44432</code></pre>
 </div>
 <p>Ülesanne: leidke sarnaselt tööturukoolituse mõju töötamise tõenäosusele 24 kuud peale töötust.</p>
 </section>
-<section id="näide-paketiga-hdm" class="level2" data-number="17.17">
-<h2 data-number="17.17" class="anchored" data-anchor-id="näide-paketiga-hdm"><span class="header-section-number">17.17</span> Näide paketiga hdm</h2>
+<section id="näide-paketiga-hdm" class="level2" data-number="18.17">
+<h2 data-number="18.17" class="anchored" data-anchor-id="näide-paketiga-hdm"><span class="header-section-number">18.17</span> Näide paketiga hdm</h2>
 <p><code>rlasso</code> teeb nii LASSO kui post-LASSO. Lubab nii homoskedastiiseid kui heteroskedastiivseid vigu (<em>default homoscedastic = FALSE</em>). Lambda valik ei kasuta ristvalideerimist, vaid andmepõhist lähenemist. (Kel huvi, vaadake lähemalt paketi manuaali ja kaasnevat artiklit.)</p>
 <p>Hindame mudeli alguses kõik koos, ilma eristamata tunnuse D rolli.</p>
 <div class="cell">
@@ -1313,8 +1319,8 @@ benefit          89497.41 197009.25</code></pre>
 </div>
 </div>
 </section>
-<section id="meetme-mõju-hindamine" class="level2" data-number="17.18">
-<h2 data-number="17.18" class="anchored" data-anchor-id="meetme-mõju-hindamine"><span class="header-section-number">17.18</span> Meetme mõju hindamine</h2>
+<section id="meetme-mõju-hindamine" class="level2" data-number="18.18">
+<h2 data-number="18.18" class="anchored" data-anchor-id="meetme-mõju-hindamine"><span class="header-section-number">18.18</span> Meetme mõju hindamine</h2>
 <p>Nüüd aga nõuame, et meetme mõju hindamist.</p>
 <p>OLS-ga ette võrdluseks</p>
 <div class="cell">
@@ -1377,8 +1383,8 @@ F-statistic:   111 on 15 and 7124 DF,  p-value: &lt; 2.2e-16</code></pre>
 </div>
 <p>Koolituses osalemine tõstab hilisemat palka 116 eurot</p>
 </section>
-<section id="jääkliikmete-meetod-olsiga" class="level2" data-number="17.19">
-<h2 data-number="17.19" class="anchored" data-anchor-id="jääkliikmete-meetod-olsiga"><span class="header-section-number">17.19</span> Jääkliikmete meetod OLSiga</h2>
+<section id="jääkliikmete-meetod-olsiga" class="level2" data-number="18.19">
+<h2 data-number="18.19" class="anchored" data-anchor-id="jääkliikmete-meetod-olsiga"><span class="header-section-number">18.19</span> Jääkliikmete meetod OLSiga</h2>
 <p>Teeme alguses käsitsi OLS-ga, et saaksite aru ideest. Leiame selgitavate muutujate nimed ilma training muutujata</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> xw[, <span class="fu">colnames</span>(xw) <span class="sc">!=</span> <span class="st">"training"</span>, drop <span class="ot">=</span> <span class="cn">FALSE</span>]</span>
@@ -1438,8 +1444,8 @@ F-statistic:  45.8 on 1 and 7138 DF,  p-value: 1.415e-11</code></pre>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Täpselt sama, mis oli OLS kõik koos (!)</span></span></code></pre></div><button title="Kopeeri lõikelauale" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
-<section id="mõju-hindamine-lassoga---jääkide-meetod" class="level2" data-number="17.20">
-<h2 data-number="17.20" class="anchored" data-anchor-id="mõju-hindamine-lassoga---jääkide-meetod"><span class="header-section-number">17.20</span> Mõju hindamine LASSOga - jääkide meetod</h2>
+<section id="mõju-hindamine-lassoga---jääkide-meetod" class="level2" data-number="18.20">
+<h2 data-number="18.20" class="anchored" data-anchor-id="mõju-hindamine-lassoga---jääkide-meetod"><span class="header-section-number">18.20</span> Mõju hindamine LASSOga - jääkide meetod</h2>
 <p>Leiame esmalt post-LASSOga jääkliikmed.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Y seos X-ga ning seejärel post-LASSO ja siis võtame jääkliikmed</span></span>
@@ -1468,8 +1474,8 @@ F-statistic:  45.8 on 1 and 7138 DF,  p-value: 1.415e-11</code></pre>
 </div>
 <p><strong>Leidke ise mõju töötamise tõenäosusele.</strong></p>
 </section>
-<section id="mõju-hindamine-lassoga---topeltvaliku-meetod" class="level2" data-number="17.21">
-<h2 data-number="17.21" class="anchored" data-anchor-id="mõju-hindamine-lassoga---topeltvaliku-meetod"><span class="header-section-number">17.21</span> Mõju hindamine LASSOga - topeltvaliku meetod</h2>
+<section id="mõju-hindamine-lassoga---topeltvaliku-meetod" class="level2" data-number="18.21">
+<h2 data-number="18.21" class="anchored" data-anchor-id="mõju-hindamine-lassoga---topeltvaliku-meetod"><span class="header-section-number">18.21</span> Mõju hindamine LASSOga - topeltvaliku meetod</h2>
 <ol type="1">
 <li>Vali Lasso abil kontrollmuutujad <span class="math inline">\(X_{i}\)</span>, mis ennustavad väljundtunnust <span class="math inline">\(Y_i\)</span>.</li>
 <li>Vali Lasso abil kontrollmuutujad <span class="math inline">\(X_{i}\)</span>, mis ennustavad meedet <span class="math inline">\(D_i\)</span>.</li>
@@ -2045,7 +2051,7 @@ Wald test: 0.1099 on 1 and 7138 DF,  p-value: 0.7403 </code></pre>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
       <a href="./09-masinope-kausaalmets.html" class="pagination-link" aria-label="Masinõppemeetodid mõju hindamisel: puust kausaalmetsani">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Masinõppemeetodid mõju hindamisel: puust kausaalmetsani</span></span>
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Masinõppemeetodid mõju hindamisel: puust kausaalmetsani</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
